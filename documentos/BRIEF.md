@@ -262,8 +262,6 @@ Entidades del MER (`mer-v2.html`, actualizado el 22-11-2026 con `users`, permiso
 ## 11. Stack tecnológico
 
 **Stack confirmado: Laravel + PHP + MySQL.** No se usarán otros frameworks ni motores de base de datos.
-(El Avance 1 todavía dice que la selección de tecnologías "deberá evaluarse"; actualizar ese texto en el próximo informe.)
-
 | Capa | Tecnología |
 |---|---|
 | Framework | **Laravel** |

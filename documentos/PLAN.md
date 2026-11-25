@@ -2,7 +2,7 @@
 
 > Plan de trabajo para construir la plataforma descrita en [BRIEF.md](BRIEF.md). El diseño del frontend está en [DESIGN.md](DESIGN.md).
 > Stack: **Laravel + PHP + MySQL**.
-> Las fechas van en semanas relativas; deben ajustarse al calendario del curso **[A definir: fecha del Entregable N°3]**.
+> Las fechas van en semanas relativas; deben ajustarse al calendario acordado con el establecimiento **[A definir]**.
 > Los responsables son una propuesta según el rol de cada integrante **[A confirmar con el equipo]**.
 
 ---
@@ -11,21 +11,19 @@
 
 | Hito | Contenido | Estado / fecha |
 |---|---|---|
-| Entregable N°1 — Diagnóstico | Problemáticas, ficha de requerimientos, MER, flujo, simulación | Entregado (01-11-2026) |
 | H1 — Entorno listo | Proyecto Laravel funcionando con MySQL y Git | Fin semana 1 |
 | H2 — Base del sistema | Inicio de sesión, roles configurables (7 roles base), base de datos completa, datos de prueba | Fin semana 2 |
-| Entregable N°2 — Diseño de solución | Análisis de soluciones por problemática, bocetos, decisiones técnicas y evidencia del entorno | Entregado (22-11-2026) |
 | H3 — Núcleo documental | Carga, descarga protegida, bitácora y papelera funcionando | Fin semana 3 |
 | H4 — Módulos completos | HU-02 a HU-06 implementadas, y HU-09 si alcanza el tiempo | Fin semana 6 |
 | H5 — Búsqueda y auditoría | HU-07 y HU-08 implementadas | Fin semana 7 |
 | H6 — Validación | Pruebas automáticas + prueba de usabilidad con la directora y los futuros usuarios | Fin semana 8 |
-| Entregable N°3 — Solución final | Plataforma desplegada, manuales, informe final | **[A definir]** (propuesto: fin semana 9) |
+| H7 — Puesta en marcha | Plataforma desplegada, manuales y capacitación | **[A definir]** (propuesto: fin semana 9) |
 
 ## 2. Equipo y responsabilidades
 
 | Integrante | Rol | Foco en el plan |
 |---|---|---|
-| Matías Martínez | Líder | Coordinación, contacto con la directora, cronograma, informes y entregables |
+| Matías Martínez | Líder | Coordinación, contacto con la directora, cronograma |
 | Ignacio Billeke | Desarrollador | Entorno, arquitectura, base de datos, implementación de módulos |
 | Natalia Jaime | Analista | Validación de requerimientos, casos de prueba, trazabilidad HU ↔ funcionalidad, manual de usuario |
 
@@ -167,8 +165,6 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
   - Manual técnico (instalación, respaldo y restauración).
   - Capacitación práctica por rol: cada persona registra y busca sus propios documentos de ejemplo.
   - Acompañamiento durante las primeras semanas de uso (canal de consultas y una visita de seguimiento) **[A definir con el equipo]**.
-- [ ] Informe final y presentación del Entregable N°3.
-
 **Criterio de término:** el equipo directivo usa la plataforma con sus propias cuentas.
 
 ---
@@ -255,7 +251,6 @@ Ninguno impide empezar: las Fases 0, 2 y 3 se pueden hacer sin respuestas de la 
 - **Git:** rama `main` estable; una rama por módulo (`hu-02-correspondencia`, etc.); se integra con pull request revisado por otro integrante.
 - **Reunión de equipo semanal:** avance, bloqueos y tareas de la semana siguiente.
 - **Reunión con la directora:** miércoles 17:00–19:00, con una agenda corta enviada antes.
-- **Registro de trabajo mensual:** actualizar el entregable con las evidencias de cada fase (capturas, pruebas y commits).
 - **Definición de terminado (para cada módulo):**
   1. Cumple los criterios de aceptación de su HU.
   2. Respeta la matriz de permisos.
