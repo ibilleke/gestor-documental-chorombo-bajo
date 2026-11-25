@@ -6,7 +6,7 @@ Además, se contempla un acceso acotado para docentes y un portal en el que cada
 
 Proyecto desarrollado en el marco de la asignatura Clínicas Tecnológicas del Instituto Profesional San Sebastián.
 
-> **Estado:** Fase 2 (base del sistema, HU-01). Entorno de desarrollo completo (Fase 0). Implementados: roles, permisos, usuarios e inicio y cierre de sesión. Los módulos documentales aún no están implementados.
+> **Estado:** Fase 2 en curso (base del sistema, HU-01). Entorno de desarrollo completo (Fase 0). Implementados: tablas, modelos y datos base de usuarios, roles y permisos, e inicio y cierre de sesión con bloqueo de usuarios inactivos. Pendientes de HU-01: gestión de usuarios, configuración y asignación de roles. Los módulos documentales aún no están implementados.
 
 ## Módulos previstos
 
@@ -35,6 +35,201 @@ El detalle de cada historia, sus criterios de aceptación y las reglas de negoci
 | Node.js | 26 LTS |
 | Gestor de paquetes de JavaScript | pnpm 12 |
 | Pruebas | PHPUnit |
+
+## Justificación del stack
+
+La elección responde a las necesidades del establecimiento: una sola escuela, un equipo pequeño que hoy trabaja en papel, información sensible de menores, presupuesto sin licencias pagadas y un desarrollo a cargo de una sola persona que debe dejar una plataforma fácil de mantener.
+
+| Tecnología | Por qué se eligió | Alternativas descartadas |
+|---|---|---|
+| **Laravel 13 (PHP 8.5)** | Incluye de forma nativa lo que exige el proyecto: autenticación, autorización con Gates y Policies (control de acceso por roles), validación con Form Requests, almacenamiento de archivos en disco privado, migraciones, seeders y pruebas automáticas. Esto evita depender de paquetes externos en funciones de seguridad. Tiene documentación oficial extensa, una comunidad amplia y una estructura estándar que facilita que otra persona continúe el proyecto. PHP 8.5 está dentro de la política de soporte de Laravel 13. | Otros frameworks y lenguajes de backend quedan fuera por decisión del proyecto; Laravel cubre el alcance completo sin herramientas adicionales. |
+| **MySQL 8.4 LTS** | Motor relacional, de código abierto y sin costo, adecuado para un modelo de datos con relaciones y restricciones (folio único por clase y año escolar, RUN único, claves foráneas). La versión LTS recibe soporte prolongado, lo que reduce las actualizaciones obligatorias. Es el motor más disponible en servidores de bajo costo, lo que facilita el despliegue. | MariaDB (incluida en XAMPP): se prefirió MySQL oficial para que el desarrollo, las pruebas y la producción usen el mismo motor. SQLite: no se usa ni en pruebas, que ocupan una base MySQL separada para comportarse igual que la producción. |
+| **Blade** | Motor de plantillas de Laravel: las pantallas se generan en el servidor, con protección CSRF y escape de salida por defecto, y sin una segunda aplicación que mantener. Suficiente para una interfaz de formularios, listados y buscador. | Frameworks de JavaScript (React, Vue, Svelte): agregan complejidad y otra capa que mantener sin aportar valor a este alcance. |
+| **Tailwind CSS 4** | Viene configurado en los proyectos nuevos de Laravel 13 (con Vite), por lo que no agrega dependencias. Permite construir componentes Blade propios, simples y accesibles, según DESIGN.md. | Bootstrap: agrega una dependencia y un estilo predefinido menos ajustado al diseño. |
+| **pnpm 12 (Node.js 26 LTS)** | Solo se usa para compilar los estilos. Instala las dependencias de forma más rápida y ordenada que npm y deja un archivo de bloqueo versionado (`pnpm-lock.yaml`). | npm y yarn. |
+| **PHPUnit** | Incluido en Laravel; cubre pruebas unitarias y de funcionalidad (rutas, permisos por rol, bitácora y archivos) sin instalar nada más. | Pest: requiere un paquete adicional sin una ventaja relevante para el proyecto. |
+
+Criterios comunes: todas las herramientas son de código abierto y sin costo de licencias, se privilegian las funciones nativas de Laravel antes que paquetes externos (por ejemplo, el control de acceso por roles es propio y no usa `spatie/laravel-permission`) y cada instalación se aprueba y se verifica contra su documentación oficial. El detalle de cada decisión, con fechas y fuentes, está en [documentos/PLAN.md](documentos/PLAN.md) (§5).
+
+## Modelo entidad-relación
+
+Modelo de datos vigente (versión 2, actualizada el 22-11-2026 con la tabla `users` de Laravel, los permisos y las tablas pivote). Las tablas ya implementadas son `users`, `roles`, `permisos`, `permiso_rol` y `rol_user`; el resto se crea en las fases siguientes del [PLAN](documentos/PLAN.md). No se incluyen las tablas internas de Laravel (`sessions`, `password_reset_tokens`, `cache` y `jobs`) ni las columnas `created_at` y `updated_at`, presentes en todas las tablas.
+
+```mermaid
+erDiagram
+  USERS ||--o{ ROL_USER : "tiene"
+  ROLES ||--o{ ROL_USER : "se asigna en"
+  ROLES ||--o{ PERMISO_ROL : "agrupa"
+  PERMISOS ||--o{ PERMISO_ROL : "se otorga en"
+  USERS ||--o{ SOLICITUDES_ROL : "es afectado por"
+  ROLES ||--o{ SOLICITUDES_ROL : "se solicita en"
+  USERS ||--o{ DOCUMENTOS : "registra"
+  ROLES ||--o{ DOCUMENTOS : "emite"
+  USERS ||--o{ BITACORAS : "genera"
+  DOCUMENTOS ||--o{ BITACORAS : "registra"
+  DOCUMENTOS ||--o| CORRESPONDENCIAS : "detalla"
+  DOCUMENTOS ||--o| PERMISOS_ADMINISTRATIVOS : "respalda"
+  FUNCIONARIOS ||--o{ PERMISOS_ADMINISTRATIVOS : "solicita"
+  DOCUMENTOS ||--o| CITACIONES : "respalda"
+  USERS ||--o{ CITACIONES : "emite"
+  ESTUDIANTES ||--o{ CITACIONES : "motiva"
+  DOCUMENTOS ||--o| ACUERDOS_APODERADOS : "respalda"
+  ESTUDIANTES ||--o{ ACUERDOS_APODERADOS : "involucra"
+  APODERADOS ||--o{ ESTUDIANTES : "representa"
+  USERS |o--o| APODERADOS : "accede como"
+  APODERADOS ||--o{ SOLICITUDES_DOCUMENTO : "solicita"
+  ESTUDIANTES ||--o{ SOLICITUDES_DOCUMENTO : "se refiere a"
+  DOCUMENTOS ||--o| REUNIONES_COMUNALES : "respalda"
+  REUNIONES_COMUNALES ||--o{ COMPROMISOS : "genera"
+
+  USERS {
+    bigint id PK
+    string name
+    string email UK
+    datetime email_verified_at
+    string password "hash"
+    bool activo
+    string remember_token
+  }
+  ROLES {
+    bigint id PK
+    string nombre UK
+    string descripcion
+    bool delicado "marca manual"
+  }
+  PERMISOS {
+    bigint id PK
+    string nombre UK "modulo.accion"
+    string descripcion
+    bool sensible
+  }
+  PERMISO_ROL {
+    bigint permiso_id PK, FK
+    bigint rol_id PK, FK
+  }
+  ROL_USER {
+    bigint rol_id PK, FK
+    bigint user_id PK, FK
+  }
+  SOLICITUDES_ROL {
+    bigint id PK
+    bigint user_id FK "usuario afectado"
+    bigint rol_id FK
+    string accion "asignar o retirar"
+    bigint solicitante_id FK
+    string estado
+    bigint resuelto_por_id FK
+    datetime resuelto_en
+  }
+  DOCUMENTOS {
+    bigint id PK
+    bigint user_id FK "quien registra"
+    bigint rol_id FK "rol emisor"
+    string tipo
+    string titulo
+    date fecha
+    string archivo_ruta
+    int tamano_kb
+    bool confidencial
+    datetime eliminado_en
+  }
+  BITACORAS {
+    bigint id PK
+    bigint user_id FK
+    string accion
+    bigint documento_id FK "opcional"
+    bigint usuario_afectado_id FK "opcional"
+    bigint rol_id FK "opcional"
+    bigint estudiante_id FK "opcional"
+    bool reservado "solo Direccion"
+    datetime fecha_hora
+  }
+  CORRESPONDENCIAS {
+    bigint documento_id PK, FK
+    string clase UK "memo u oficio"
+    int folio UK
+    int anio_escolar UK
+    string emisor
+    string destinatario
+    string materia
+  }
+  FUNCIONARIOS {
+    bigint id PK
+    string run UK
+    string nombre
+    string cargo
+  }
+  PERMISOS_ADMINISTRATIVOS {
+    bigint id PK
+    bigint funcionario_id FK
+    bigint documento_id FK
+    date fecha_inicio
+    date fecha_termino
+    decimal dias
+    string estado
+  }
+  ESTUDIANTES {
+    bigint id PK
+    bigint apoderado_id FK
+    string run UK
+    string nombre
+    string curso
+  }
+  APODERADOS {
+    bigint id PK
+    bigint user_id FK "opcional"
+    string run UK
+    string nombre
+    string telefono
+  }
+  SOLICITUDES_DOCUMENTO {
+    bigint id PK
+    bigint apoderado_id FK
+    bigint estudiante_id FK
+    string tipo_documento
+    string estado
+    bigint atendido_por_id FK
+  }
+  CITACIONES {
+    bigint id PK
+    bigint documento_id FK
+    bigint estudiante_id FK
+    bigint user_id FK
+    datetime fecha_hora
+    string motivo
+    string estado
+  }
+  ACUERDOS_APODERADOS {
+    bigint id PK
+    bigint documento_id FK
+    bigint estudiante_id FK
+    string ambito
+    date fecha_firma
+  }
+  REUNIONES_COMUNALES {
+    bigint id PK
+    bigint documento_id FK
+    string tipo_red
+    date fecha
+  }
+  COMPROMISOS {
+    bigint id PK
+    bigint reunion_comunal_id FK
+    string descripcion
+    date fecha_limite
+    string estado
+  }
+```
+
+Notas del modelo:
+
+- `CORRESPONDENCIAS`: la combinación `clase` + `folio` + `anio_escolar` es única (no se repite un folio de memo u oficio en el mismo año escolar).
+- `PERMISO_ROL` y `ROL_USER` son tablas pivote de muchos a muchos: un usuario puede tener varios roles y sus permisos son la suma de los de todos sus roles.
+- No se puede eliminar un rol mientras tenga usuarios asignados (`ROL_USER.rol_id` con restricción `restrict`).
+- La eliminación de documentos es lógica (`DOCUMENTOS.eliminado_en`) y permite restaurarlos desde la papelera.
+- `BITACORAS.reservado` marca los registros de gestión de roles y de vínculos con apoderados, visibles solo para Dirección.
+
+El propósito de cada tabla se describe en [documentos/BRIEF.md](documentos/BRIEF.md) (§10).
 
 ## Requisitos
 
