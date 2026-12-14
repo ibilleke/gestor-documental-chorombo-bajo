@@ -2,11 +2,11 @@
 
 Plataforma web de gestión documental para el equipo directivo de la **Escuela Básica G733 Chorombo Bajo** (María Pinto). Permite registrar, consultar y resguardar de forma ordenada los documentos que hoy se administran en papel: memos, oficios, permisos administrativos, citaciones y acuerdos con apoderados, y documentos de reuniones comunales.
 
-Además, se contempla un acceso acotado para docentes y un portal en el que cada apoderado consulta solo la información de sus propios pupilos (en validación con la dirección del establecimiento).
+Además, se contempla un acceso acotado para docentes. El portal de apoderados queda para una segunda versión.
 
 Proyecto desarrollado en el marco de la asignatura Clínicas Tecnológicas del Instituto Profesional San Sebastián.
 
-> **Estado:** Fase 2 en curso (base del sistema, HU-01). Entorno de desarrollo completo (Fase 0). Implementados: tablas, modelos y datos base de usuarios, roles y permisos, e inicio y cierre de sesión con bloqueo de usuarios inactivos. Pendientes de HU-01: gestión de usuarios, configuración y asignación de roles. Los módulos documentales aún no están implementados.
+> **Estado:** Fase 3 en curso (núcleo documental). Entorno de desarrollo completo (Fase 0). Implementada HU-01: inicio de sesión, gestión de usuarios, roles configurables, solicitudes de roles delicados con aprobación de Dirección y bitácora de estas acciones. Incluye el cambio obligatorio de contraseña en el primer ingreso. Implementado el núcleo documental: archivos privados, descarga controlada, confidencialidad y eliminación lógica. Las pantallas de cada módulo aún no están implementadas.
 
 ## Módulos previstos
 
@@ -20,7 +20,7 @@ Proyecto desarrollado en el marco de la asignatura Clínicas Tecnológicas del I
 | HU-06 | Reuniones comunales |
 | HU-07 | Buscador |
 | HU-08 | Bitácora y papelera |
-| HU-09 | Portal de apoderados (en validación) |
+| HU-09 | Portal de apoderados (segunda versión) |
 
 El detalle de cada historia, sus criterios de aceptación y las reglas de negocio está en [documentos/BRIEF.md](documentos/BRIEF.md).
 
@@ -67,11 +67,13 @@ erDiagram
   ROLES ||--o{ DOCUMENTOS : "emite"
   USERS ||--o{ BITACORAS : "genera"
   DOCUMENTOS ||--o{ BITACORAS : "registra"
-  DOCUMENTOS ||--o| CORRESPONDENCIAS : "detalla"
+  DOCUMENTOS |o--o| CORRESPONDENCIAS : "detalla"
   DOCUMENTOS ||--o| PERMISOS_ADMINISTRATIVOS : "respalda"
   FUNCIONARIOS ||--o{ PERMISOS_ADMINISTRATIVOS : "solicita"
   DOCUMENTOS ||--o| CITACIONES : "respalda"
-  USERS ||--o{ CITACIONES : "emite"
+  FUNCIONARIOS ||--o{ CITACIONES : "emite"
+  APODERADOS ||--o{ CITACIONES : "es citado en"
+  USERS |o--o| FUNCIONARIOS : "accede como"
   ESTUDIANTES ||--o{ CITACIONES : "motiva"
   DOCUMENTOS ||--o| ACUERDOS_APODERADOS : "respalda"
   ESTUDIANTES ||--o{ ACUERDOS_APODERADOS : "involucra"
@@ -89,6 +91,8 @@ erDiagram
     datetime email_verified_at
     string password "hash"
     bool activo
+    bool pendiente_aprobacion
+    bool debe_cambiar_clave
     string remember_token
   }
   ROLES {
@@ -116,10 +120,10 @@ erDiagram
     bigint user_id FK "usuario afectado"
     bigint rol_id FK
     string accion "asignar o retirar"
-    bigint solicitante_id FK
+    bigint solicitada_por FK
     string estado
-    bigint resuelto_por_id FK
-    datetime resuelto_en
+    bigint resuelta_por FK
+    datetime resuelta_en
   }
   DOCUMENTOS {
     bigint id PK
@@ -128,36 +132,44 @@ erDiagram
     string tipo
     string titulo
     date fecha
-    string archivo_ruta
-    int tamano_kb
+    string archivo_ruta "opcional"
+    string archivo_nombre "opcional"
+    int tamano_kb "opcional"
     bool confidencial
     datetime eliminado_en
+    bigint eliminado_por FK "opcional"
+    string motivo_eliminacion "opcional"
   }
   BITACORAS {
     bigint id PK
     bigint user_id FK
     string accion
     bigint documento_id FK "opcional"
-    bigint usuario_afectado_id FK "opcional"
+    bigint user_afectado_id FK "opcional"
     bigint rol_id FK "opcional"
     bigint estudiante_id FK "opcional"
     bool reservado "solo Direccion"
-    datetime fecha_hora
+    datetime created_at
   }
   CORRESPONDENCIAS {
-    bigint documento_id PK, FK
+    bigint id PK
+    bigint documento_id FK "vacio si esta reservado"
     string clase UK "memo u oficio"
     int folio UK
     int anio_escolar UK
     string emisor
     string destinatario
     string materia
+    string motivo_reserva "opcional"
+    bigint reservada_por FK "opcional"
   }
   FUNCIONARIOS {
     bigint id PK
     string run UK
     string nombre
     string cargo
+    decimal dias_permiso_anuales
+    bigint user_id FK "opcional"
   }
   PERMISOS_ADMINISTRATIVOS {
     bigint id PK
@@ -167,6 +179,9 @@ erDiagram
     date fecha_termino
     decimal dias
     string estado
+    bool autorizado_por_sostenedor
+    bigint resuelto_por FK "opcional"
+    datetime resuelto_en
   }
   ESTUDIANTES {
     bigint id PK
@@ -194,7 +209,8 @@ erDiagram
     bigint id PK
     bigint documento_id FK
     bigint estudiante_id FK
-    bigint user_id FK
+    bigint apoderado_id FK "apoderado citado"
+    bigint funcionario_id FK "quien cita"
     datetime fecha_hora
     string motivo
     string estado
@@ -203,6 +219,7 @@ erDiagram
     bigint id PK
     bigint documento_id FK
     bigint estudiante_id FK
+    string tipo
     string ambito
     date fecha_firma
   }
@@ -223,6 +240,7 @@ erDiagram
 
 Notas del modelo:
 
+- `SOLICITUDES_DOCUMENTO` corresponde a la segunda versión (HU-09) y aún no existe en la base de datos.
 - `CORRESPONDENCIAS`: la combinación `clase` + `folio` + `anio_escolar` es única (no se repite un folio de memo u oficio en el mismo año escolar).
 - `PERMISO_ROL` y `ROL_USER` son tablas pivote de muchos a muchos: un usuario puede tener varios roles y sus permisos son la suma de los de todos sus roles.
 - No se puede eliminar un rol mientras tenga usuarios asignados (`ROL_USER.rol_id` con restricción `restrict`).
@@ -234,6 +252,7 @@ El propósito de cada tabla se describe en [documentos/BRIEF.md](documentos/BRIE
 ## Requisitos
 
 - PHP 8.5 con las extensiones `curl`, `fileinfo`, `mbstring`, `openssl`, `pdo_mysql` y `zip` activadas, además de las que PHP incluye por defecto.
+- En `php.ini`: `upload_max_filesize = 15M` y `post_max_size = 20M`, para recibir archivos de hasta 15 MB.
 - Composer 2.
 - MySQL Community Server 8.4 LTS.
 - Node.js LTS y pnpm (para compilar los estilos del frontend).
@@ -300,6 +319,7 @@ Cada funcionalidad incluye pruebas unitarias (`tests/Unit`) y de funcionalidad (
 | Documento | Contenido |
 |---|---|
 | [documentos/BRIEF.md](documentos/BRIEF.md) | Contexto, roles, alcance, historias de usuario, reglas de negocio y modelo de datos |
+| [documentos/MATRIZ_PERMISOS.md](documentos/MATRIZ_PERMISOS.md) | Permisos iniciales de cada rol y condiciones adicionales |
 | [documentos/PLAN.md](documentos/PLAN.md) | Fases, cronograma, decisiones técnicas, pendientes y riesgos |
 | [documentos/DESIGN.md](documentos/DESIGN.md) | Diseño de la interfaz: usuarios, pantallas, componentes, estilo y textos |
 

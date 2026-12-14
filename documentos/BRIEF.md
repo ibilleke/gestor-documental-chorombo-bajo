@@ -3,7 +3,7 @@
 > Documento base para el desarrollo. Resume qué se construye, para quién, con qué reglas y con qué tecnología.
 > Fuentes: Ficha VcM Actor Externo, Ficha A.I. Requerimientos (HU-01 a HU-08), Informe de Avance (19-10-2026), Informe formal del taller — Avance 1 (versión final, 08-11-2026, **incluye la entrevista con la directora**) y evidencias técnicas (MER, diagrama de flujo y simulación).
 > Cuando la entrevista contradice o precisa a las fichas, prevalece la entrevista.
-> Los puntos marcados **[A validar]** deben confirmarse con la directora antes de darlos por cerrados.
+> Los puntos que estaban pendientes con la directora se resolvieron por decisión del equipo el 14-12-2026 (sección 15, D1 a D18). No están validados por ella.
 
 ---
 
@@ -23,7 +23,7 @@
 
 ## 2. Contexto
 
-La escuela es un establecimiento público pequeño (208 estudiantes según la ficha VcM; la directora mencionó 209 en la entrevista **[A validar]**; prekínder a 8° básico), administrado por la Corporación Municipal de María Pinto. El equipo directivo gestiona documentación interna y externa (DAEM/SLEP, redes comunales, Mesa Comunal de Convivencia, Superintendencia de Educación).
+La escuela es un establecimiento público pequeño (208 estudiantes según la ficha VcM; la directora mencionó 209 en la entrevista, sin confirmar; prekínder a 8° básico), administrado por la Corporación Municipal de María Pinto. El equipo directivo gestiona documentación interna y externa (DAEM/SLEP, redes comunales, Mesa Comunal de Convivencia, Superintendencia de Educación).
 
 Situación actual (confirmada en la entrevista):
 - Gran parte de la documentación administrativa es **física**, en carpetas y archivadores; los antecedentes de años anteriores se guardan en archivos separados.
@@ -31,7 +31,7 @@ Situación actual (confirmada en la entrevista):
 - La escuela usa **Lirmi Familia** para matrícula, calificaciones y accidentes escolares, pero no tiene un sistema integral de gestión documental. La plataforma es "una idea nueva".
 - La documentación se reparte entre Dirección, Inspectoría General, Coordinación Académica, Secretaría y Convivencia Escolar.
 - Procesos manuales (ej.: paso de lista).
-- No hay sistemas ni servidores a los que dar acceso, no hay protocolos de seguridad de la información y no hay credenciales de administración para entregar al proyecto. Equipos computacionales y conectividad disponibles **[A validar]**.
+- No hay sistemas ni servidores a los que dar acceso, no hay protocolos de seguridad de la información y no hay credenciales de administración para entregar al proyecto. Equipos computacionales y conectividad disponibles: sin confirmar.
 - Restricción presupuestaria: no hay presupuesto para adquirir software, por lo que la solución debe ser de **bajo costo y sin licencias pagadas**.
 
 ## 3. Problema
@@ -42,7 +42,7 @@ Confirmado en la entrevista:
 - Ha habido **extravío y duplicación** de documentos.
 - Buscar un documento importante toma hoy entre **5 y 10 minutos** (estimación de la directora; es la línea base).
 - La necesidad **prioritaria** es sistematizar la documentación de **Convivencia Escolar**: expedientes, entrevistas y protocolos, algunos de los cuales pueden requerir intervención de organismos externos.
-- Pendiente: el volumen documental mensual **[A validar]**.
+- Pendiente: el volumen documental mensual (sin confirmar).
 
 Problemas detectados:
 
@@ -66,8 +66,8 @@ Desarrollar una plataforma web que centralice la documentación del equipo direc
 | **Secretaría** | Correspondencia oficial y citaciones | Carga, edición y foliación de memos, oficios y citaciones. |
 | **Jefatura de UTP** | Gestión técnico-pedagógica | Documentos pedagógicos, reuniones comunales técnicas, memos/oficios generales. |
 | **Convivencia Escolar** | Casos de convivencia y apoderados | Carga y lectura de acuerdos con apoderados, citaciones y casos de convivencia (confidencial). |
-| **Docente** (rol no delicado) | Profesores que no integran el equipo directivo | Por definir con la directora **[A validar]**. Mientras tanto, el rol existe sin permisos. |
-| **Apoderado** (rol no delicado) | Padres, madres o tutores | Solo consulta datos de **sus propios pupilos** (portal de apoderados, HU-09). |
+| **Docente** (rol no delicado) | Profesores que no integran el equipo directivo | Solicita sus propios permisos administrativos y ve solo los suyos (D13). |
+| **Apoderado** (rol no delicado) | Padres, madres o tutores | Solo consulta datos de **sus propios pupilos** (portal de apoderados, HU-09, segunda versión). |
 
 Cambio de alcance (21-11-2026): docentes y apoderados pasan a ser usuarios de la plataforma (antes estaban fuera). Los estudiantes siguen fuera del alcance como usuarios.
 
@@ -83,22 +83,22 @@ Cambio de alcance (21-11-2026): docentes y apoderados pasan a ser usuarios de la
   - El subdirector recibe el rol **Dirección**, con los mismos permisos que la directora (incluido el acceso a documentos confidenciales). Quien tiene el rol Dirección puede asignar y configurar roles sin aprobación.
   - Permisos de asignación: `roles.asignar` (cualquier rol, sin aprobación; solo Dirección), `roles.asignar_no_delicados` (Administración) y `roles.solicitar` (Administración). Los tres son permisos sensibles.
   - **Roles no delicados** (por ejemplo, Docente y Apoderado): Administración los asigna y retira directamente, sin aprobación.
-  - **Roles delicados:** Administración (permiso `roles.solicitar` y, si se define, otra persona con rango, como Recursos Humanos **[A validar]**) solo puede **solicitarlos**. El cambio se aplica cuando Dirección lo aprueba.
+  - **Roles delicados:** Administración (permiso `roles.solicitar`, D2) solo puede **solicitarlos**. El cambio se aplica cuando Dirección lo aprueba.
   - Todo cambio en los **propios roles** de quien no es Dirección requiere la aprobación de Dirección, aunque el rol no sea delicado. Nadie aprueba su propia solicitud.
   - Un usuario nuevo con un rol delicado queda **inactivo** hasta que Dirección lo apruebe, y no puede activarse antes. Con un rol no delicado queda activo de inmediato.
   - No se puede retirar el rol Dirección ni desactivar al último usuario activo con ese rol, para que la plataforma nunca quede sin nadie que apruebe.
   - **Registro reservado:** cada creación o modificación de rol, solicitud, aprobación, rechazo, asignación y retiro queda en la bitácora con quién lo hizo y cuándo. Estos registros **solo los ve Dirección**; Administración no los ve, aunque tenga acceso al resto de la bitácora.
   - La aprobación debe ser rápida y simple para Dirección (aviso de pendientes y botones Aprobar/Rechazar), sin perder seguridad. Su diseño detallado se define más adelante (DESIGN §5).
 - **Acceso de apoderados:** además del rol, las Policies verifican el vínculo entre el apoderado y el estudiante. Un apoderado ve **únicamente** a los estudiantes registrados como sus pupilos. Cada estudiante tiene un apoderado, y un apoderado puede tener varios pupilos, a quienes ve en la misma cuenta.
-- **Vínculo entre cuenta y apoderado:** el rol Apoderado es no delicado, pero vincular una cuenta con un apoderado da acceso a datos de menores. Por eso cada vínculo, y cada cambio de apoderado de un estudiante, queda en la bitácora reservada a Dirección, y nadie puede vincular su propia cuenta como apoderado. Si se exigirá aprobación de Dirección para estos vínculos está por definir **[A validar]**.
+- **Vínculo entre cuenta y apoderado:** el rol Apoderado es no delicado, pero vincular una cuenta con un apoderado da acceso a datos de menores. Por eso cada vínculo, y cada cambio de apoderado de un estudiante, queda en la bitácora reservada a Dirección, y nadie puede vincular su propia cuenta como apoderado. Estos vínculos requieren la aprobación de Dirección (D3).
 
-Nota: los "documentos pedagógicos" de UTP y los "casos de convivencia" vienen de la ficha, pero no están entre los 6 tipos de documento del alcance. Si se incluyen, falta definirlo **[A validar]** (relacionado con la pregunta 4 de la sección 15).
+Nota: los "documentos pedagógicos" de UTP y los "casos de convivencia" vienen de la ficha, pero no están entre los 6 tipos de documento del alcance. Los casos de convivencia se incluyen como tipos de HU-05 (D7); los documentos pedagógicos quedan fuera de esta versión.
 
-> **Importante: los perfiles no coinciden con los cargos reales [A validar].** En la entrevista aparecieron **Inspectoría General** y **Coordinación Académica**, que no existen en la ficha. Según la directora, Dirección, Inspectoría General y Coordinación Académica tienen acceso amplio a la documentación. Hay que definir con ella cómo se relacionan estos cargos con Administración y UTP. Por eso los roles se guardarán en una tabla editable y no en el código.
+> **Importante: los perfiles no coinciden con los cargos reales (resuelto en D1).** En la entrevista aparecieron **Inspectoría General** y **Coordinación Académica**, que no existen en la ficha. Según la directora, Dirección, Inspectoría General y Coordinación Académica tienen acceso amplio a la documentación. Por eso los roles se guardarán en una tabla editable y no en el código.
 
 ### Matriz preliminar de carga y consulta
 
-Es una propuesta del equipo (Avance 1, probada en la simulación), no una definición de la escuela **[A validar]**.
+Es una propuesta del equipo (Avance 1, probada en la simulación), no una definición de la escuela. El detalle vigente por permiso está en [MATRIZ_PERMISOS.md](MATRIZ_PERMISOS.md).
 
 | Rol | Puede cargar | Puede consultar |
 |---|---|---|
@@ -107,12 +107,12 @@ Es una propuesta del equipo (Avance 1, probada en la simulación), no una defini
 | Secretaría | Memos, oficios, citaciones y permisos | Memos, oficios, citaciones y reuniones comunales |
 | Jefatura de UTP | Reuniones comunales y permisos | Memos, oficios y reuniones comunales |
 | Convivencia Escolar | Citaciones, acuerdos y permisos | Citaciones, acuerdos (confidenciales) y reuniones comunales |
-| Docente | Por definir **[A validar]** | Por definir **[A validar]** |
-| Apoderado | Solo solicitudes de documentos | Solo datos, citaciones y acuerdos **[A validar]** de sus propios pupilos (HU-09) |
+| Docente | Sus solicitudes de permiso administrativo | Solo sus propios permisos (D13) |
+| Apoderado | Solo solicitudes de documentos | Solo datos, citaciones y acuerdos de sus propios pupilos (HU-09, segunda versión) |
 
-Supuestos de esta matriz que hay que confirmar:
+Reglas de esta matriz (decididas el 14-12-2026):
 - Dirección otorga el V°B° de los permisos; Administración los registra y controla.
-- Cualquier integrante puede solicitar un permiso. Falta definir si puede ver el estado de su propia solicitud.
+- Cualquier integrante puede solicitar un permiso y ver el estado de sus propias solicitudes (D4).
 - Un documento lo puede eliminar quien lo cargó o Dirección.
 - UTP **no** ve acuerdos en esta versión.
 
@@ -120,7 +120,6 @@ Supuestos de esta matriz que hay que confirmar:
 
 ### Incluye (primera versión)
 - Autenticación y control de acceso por roles configurables (5 roles del equipo directivo, más Docente y Apoderado).
-- Portal de apoderados (HU-09), al final de la Fase 4; si falta tiempo, pasa a una segunda versión.
 - Carga, registro, clasificación, consulta y descarga de **6 tipos de documento**:
   memos, oficios, citaciones, acuerdos con apoderados, documentos de reuniones comunales y permisos administrativos.
 - Buscador con filtros.
@@ -128,15 +127,16 @@ Supuestos de esta matriz que hay que confirmar:
 
 ### No incluye (por ahora)
 - Acceso para estudiantes.
-- Pagos o mensualidades: en evaluación **[A validar]** (ver HU-09).
+- Portal de apoderados (HU-09): pasa a una segunda versión (D14).
+- Pagos o mensualidades (D15).
 - Firma electrónica avanzada.
 - Integración con sistemas del Mineduc u otras plataformas.
-- Registro de asistencia / paso de lista **[A validar con la directora]**.
-- Digitalización del archivo histórico en papel (escanear y cargar los documentos de años anteriores). La plataforma permitirá hacerlo, pero el escaneo masivo no es parte del proyecto **[A validar]**.
+- Registro de asistencia / paso de lista (D15).
+- Digitalización del archivo histórico en papel (escanear y cargar los documentos de años anteriores). La plataforma permitirá hacerlo, pero el escaneo masivo no es parte del proyecto (D15).
 
 ## 7. Módulos e historias de usuario
 
-La prioridad viene de la matriz de necesidades del Avance 1, actualizada después de la entrevista. Es provisional **[A validar]**.
+La prioridad viene de la matriz de necesidades del Avance 1, actualizada después de la entrevista. Es provisional.
 
 | # | Módulo | Qué resuelve | HU | Prioridad |
 |---|---|---|---|---|
@@ -147,7 +147,7 @@ La prioridad viene de la matriz de necesidades del Avance 1, actualizada despué
 | 5 | Acuerdos con apoderados / Convivencia | Actas confidenciales (Convivencia y Dirección) | HU-05 | **Alta (prioridad de la directora)** |
 | 6 | Reuniones comunales | Minutas y orientaciones por tipo de red, con compromisos y plazos | HU-06 | Por determinar (la directora prioriza los procesos internos) |
 | 7 | Búsqueda y auditoría | Filtros multinivel y bitácora de quién hizo qué y cuándo | HU-07, HU-08 | Búsqueda: Alta · Bitácora: por determinar |
-| 8 | Portal de apoderados | Cada apoderado consulta la información de sus propios pupilos y solicita documentos | HU-09 | Media (al final de la Fase 4; agregado el 21-11-2026) |
+| 8 | Portal de apoderados | Cada apoderado consulta la información de sus propios pupilos y solicita documentos | HU-09 | Segunda versión (D14) |
 
 ### Detalle de criterios por HU
 
@@ -164,26 +164,26 @@ La prioridad viene de la matriz de necesidades del Avance 1, actualizada despué
 - Campos: folio/N° correlativo, clase (Memo/Oficio), fecha, emisor, destinatario, materia/asunto + archivo adjunto.
 - El documento queda almacenado, indexado y visible para los roles con lectura.
 - **Alerta si se repite el folio en el mismo año escolar**. Según el MER, la unicidad es por clase + folio + año escolar (un memo y un oficio pueden tener el mismo número).
-- Entrevista: se confirmó la **foliación automática y correlativa anual** de los oficios, con tratamiento de **números reservados** (por ejemplo, para documentación confidencial). Falta definir cómo funciona la reserva **[A validar]**.
+- Entrevista: se confirmó la **foliación automática y correlativa anual** de los oficios, con tratamiento de **números reservados** (por ejemplo, para documentación confidencial). La reserva funciona según D6.
 
 **HU-03 — Permisos administrativos**
 - Campos: funcionario, fecha inicio, fecha término, días o medias jornadas, respaldo firmado.
 - Estados: `Pendiente de V°B°` → `Aprobado` | `Rechazado`.
 - Alerta visual / notificación interna a Dirección y Administración por solicitudes pendientes.
 - Resumen acumulado de días tomados por funcionario en el año.
-- Entrevista: se confirmó la necesidad de ver los **días disponibles** por funcionario, lo que requiere conocer los días que corresponden a cada uno al año. Falta definir si solo se registran permisos ya autorizados o si también se solicitan y aprueban en la plataforma **[A validar]**.
+- Entrevista: se confirmó la necesidad de ver los **días disponibles** por funcionario, lo que requiere conocer los días que corresponden a cada uno al año. Se solicitan y aprueban en la plataforma (D4), con 6 días hábiles por año calendario, editables por funcionario (D5).
 
 **HU-04 — Citaciones**
 - Campos: RUN/nombre del estudiante, apoderado, funcionario que cita, fecha/hora, motivo (`Conductual`, `Pedagógico`, `Administrativo`).
 - Adjuntar citación firmada o colilla de recepción.
 - Estados: `Programada`, `Asistió`, `No asistió / Justificada`, `Reprogramada`.
-- Falta definir si solo se almacenan las citaciones o si también se emiten y se les hace seguimiento desde la plataforma **[A validar]**.
+- Se registran y se les hace seguimiento de estado, sin envío de avisos (D9).
 
 **HU-05 — Acuerdos con apoderados**
 - Siempre categorizados como **Confidencial**.
-- Lectura restringida a Convivencia Escolar y Dirección (UTP opcional si el compromiso es pedagógico **[A validar]**).
+- Lectura restringida a Convivencia Escolar y Dirección (UTP no los ve, D8).
 - Búsqueda rápida por nombre o RUN del estudiante.
-- Entrevista: Convivencia maneja también **expedientes, entrevistas y protocolos**, y su sistematización es la prioridad de la directora. Falta verificar si HU-05 basta o si se necesitan historias de usuario nuevas **[A validar]**.
+- Entrevista: Convivencia maneja también **expedientes, entrevistas y protocolos**, y su sistematización es la prioridad de la directora. HU-05 los cubre con un campo de tipo: acuerdo, entrevista, expediente o activación de protocolo (D7).
 
 **HU-06 — Reuniones comunales**
 - Material: minutas, orientaciones técnicas y presentaciones de reuniones comunales o de microcentro.
@@ -201,36 +201,37 @@ La prioridad viene de la matriz de necesidades del Avance 1, actualizada despué
 
 **HU-08 — Bitácora**
 - Registro automático de: usuario, acción (subir, editar, descargar, eliminar), documento y fecha/hora. El diagrama de flujo agrega también los accesos denegados.
-- Pueden ver la bitácora: Administración y Dirección. Para Administración, los documentos confidenciales aparecen sin título (propuesta del equipo, ver DESIGN §5.6) **[A validar]**. Los registros de gestión de roles solo los ve Dirección (§5).
+- Pueden ver la bitácora: Administración y Dirección. Para Administración, los documentos confidenciales aparecen sin título (D10, ver DESIGN §5.6). Los registros de gestión de roles solo los ve Dirección (§5).
 - Eliminación con confirmación; los documentos van a una **papelera** (borrado lógico) accesible solo por Administración.
 - Entrevista: se identificó la necesidad de **recuperar documentos eliminados por error**, así que la papelera debe permitir restaurarlos. La restauración también queda en la bitácora (propuesta del equipo).
 
-**HU-09 — Portal de apoderados** (agregada el 21-11-2026; falta validarla con la directora **[A validar]**)
-- **Posible duplicación con Lirmi Familia:** la escuela ya usa Lirmi Familia (matrícula, calificaciones y accidentes escolares; ver DESIGN §1), que tiene un portal para apoderados. Hay que confirmar con la directora qué cubre ya Lirmi y qué aportaría este portal, para no duplicar funciones ni datos **[A validar]**.
+**HU-09 — Portal de apoderados** (agregada el 21-11-2026; **segunda versión**, D14)
+- Los puntos siguientes quedan como referencia para esa versión y deben validarse antes de construirla.
+- **Posible duplicación con Lirmi Familia:** la escuela ya usa Lirmi Familia (matrícula, calificaciones y accidentes escolares; ver DESIGN §1), que tiene un portal para apoderados. Hay que confirmar con la directora qué cubre ya Lirmi y qué aportaría este portal, para no duplicar funciones ni datos.
 - El apoderado inicia sesión y ve solo a sus pupilos. Si tiene varios, elige a cuál consultar.
 - Por cada pupilo puede ver:
   - **Datos del estudiante:** nombre, curso y datos de contacto registrados.
   - **Citaciones:** fecha, motivo y estado.
-  - **Acuerdos firmados:** solo los acuerdos de su pupilo. Hoy son confidenciales (Dirección y Convivencia), así que esta excepción debe confirmarse con Convivencia Escolar **[A validar]**.
-- **Solicitar un documento adicional** (por ejemplo, un certificado): la solicitud queda con estado `Pendiente`, `En proceso`, `Entregada` o `Rechazada`, y el apoderado ve en qué estado va. Qué documentos se pueden solicitar y quién los atiende está por definir **[A validar]**.
-- **Mensualidades y pagos [A validar]:** la escuela es municipal y en Chile la educación municipal es gratuita, por lo que normalmente no cobra mensualidades. Hay que confirmar con la directora a qué se refiere (por ejemplo, cuotas voluntarias del Centro de Padres). Además, un módulo de pagos va más allá de la gestión documental y requiere tratar datos financieros. No se diseña hasta tener esa respuesta.
+  - **Acuerdos firmados:** solo los acuerdos de su pupilo. Hoy son confidenciales (Dirección y Convivencia), así que esta excepción debe confirmarse con Convivencia Escolar.
+- **Solicitar un documento adicional** (por ejemplo, un certificado): la solicitud queda con estado `Pendiente`, `En proceso`, `Entregada` o `Rechazada`, y el apoderado ve en qué estado va. Qué documentos se pueden solicitar y quién los atiende está por definir.
+- **Mensualidades y pagos (fuera de alcance, D15):** la escuela es municipal y en Chile la educación municipal es gratuita, por lo que normalmente no cobra mensualidades. Hay que confirmar con la directora a qué se refiere (por ejemplo, cuotas voluntarias del Centro de Padres). Además, un módulo de pagos va más allá de la gestión documental y requiere tratar datos financieros. No se diseña hasta tener esa respuesta.
 - Un apoderado nunca ve datos de otros estudiantes, ni por el menú ni escribiendo la URL. Todo acceso a datos de un pupilo queda en la bitácora.
 
 ## 8. Reglas de negocio clave
 
-1. **Archivos permitidos**: PDF o Word (`.pdf`, `.doc`, `.docx`), máximo **15 MB**. Conflicto con HU-06, que menciona "presentaciones": definir si se aceptan `.ppt`/`.pptx` **[A validar]**.
+1. **Archivos permitidos**: PDF o Word (`.pdf`, `.doc`, `.docx`), máximo **15 MB**. Se revisan la extensión y el contenido. Las presentaciones de HU-06 se convierten antes a PDF (D12).
 2. **Folio único** por clase (memo/oficio), folio y año escolar.
-3. **Confidencialidad**: los acuerdos con apoderados (y, si se incorporan, los expedientes de Convivencia) solo son visibles para Dirección y Convivencia Escolar, con una excepción propuesta: el apoderado ve los acuerdos de su propio pupilo (HU-09) **[A validar]**. Las citaciones no son confidenciales: también las ve Secretaría, según la matriz de la sección 5. Los criterios para guardar la documentación reservada siguen pendientes **[A validar]**.
+3. **Confidencialidad**: los acuerdos con apoderados (y, si se incorporan, los expedientes de Convivencia) solo son visibles para Dirección y Convivencia Escolar, con una excepción propuesta: el apoderado ve los acuerdos de su propio pupilo (HU-09, segunda versión). Las citaciones no son confidenciales: también las ve Secretaría, según la matriz de la sección 5. No se registran datos de salud (D17).
 4. **Permiso administrativo aprobado** suma días al acumulado anual del funcionario; uno rechazado no.
 5. **Toda acción** sobre un documento queda en bitácora, incluidos los intentos de acceso denegado.
-6. **Borrado lógico** (`eliminado_en`); no se eliminan archivos físicamente desde la interfaz de usuario. Puede eliminar quien cargó el documento o Dirección (supuesto) **[A validar]**.
+6. **Borrado lógico** (`eliminado_en`); no se eliminan archivos físicamente desde la interfaz de usuario. Puede eliminar quien cargó el documento o Dirección, con un motivo obligatorio (D10).
 7. La visibilidad de cada documento se determina por la **matriz de roles** (sección 5).
 
 ## 9. Flujo principal (registro y consulta de un documento)
 
 1. **Acceso**: el usuario inicia sesión → se cargan sus roles, sus permisos y los módulos permitidos → elige tipo de documento → si ninguno de sus roles puede cargar ese tipo: acceso denegado + bitácora.
 2. **Validación**: completa metadatos y adjunta archivo → valida formato/tamaño → si es memo u oficio, valida folio duplicado → define visibilidad (confidencial o según matriz de roles).
-3. **Registro**: guarda e indexa → registra en bitácora → si es permiso administrativo, queda pendiente de V°B° y alerta a Dirección/Administración → Dirección aprueba o rechaza (supuesto **[A validar]**) → queda disponible en el buscador.
+3. **Registro**: guarda e indexa → registra en bitácora → si es permiso administrativo, queda pendiente de V°B° y alerta a Dirección/Administración → Dirección aprueba o rechaza (D4) → queda disponible en el buscador.
 
 Diagrama completo: `flujo.html` (carpeta `Evidencias técnicas/`, fuera del repositorio).
 
@@ -243,19 +244,19 @@ Entidades del MER (`mer-v2.html`, actualizado el 22-11-2026 con `users`, permiso
 | `roles` | Roles del sistema: los 7 roles base (5 del equipo directivo, Docente y Apoderado) y los que cree Dirección. Nombre editable y marca `delicado` |
 | `permisos` | Acciones con nombre, por ejemplo `correspondencia.crear`, con la marca `sensible` (un rol con un permiso sensible es delicado) |
 | `permiso_rol` | Permisos asignados a cada rol (muchos a muchos) |
-| `users` | Usuarios de la plataforma: equipo directivo, docentes y apoderados (email único, contraseña hasheada, activo). Decidido el 21-11-2026: se usa la tabla `users` de Laravel en lugar de `usuarios` del MER (ver PLAN §5) |
+| `users` | Usuarios de la plataforma: equipo directivo, docentes y apoderados (email único, contraseña hasheada, activo, pendiente de aprobación, debe cambiar la contraseña). Decidido el 21-11-2026: se usa la tabla `users` de Laravel en lugar de `usuarios` del MER (ver PLAN §5) |
 | `rol_user` | Roles asignados a cada usuario (muchos a muchos: un usuario puede tener varios roles) |
 | `solicitudes_rol` | Solicitudes de asignación o retiro de rol: usuario afectado, rol, acción, quién solicita, estado (`Pendiente`, `Aprobada`, `Rechazada`), quién resuelve y fechas |
-| `documentos` | Tabla base: tipo, título, fecha, ruta del archivo, tamaño, confidencial, usuario que lo registró, rol emisor, eliminado_en |
+| `documentos` | Tabla base: tipo, título, fecha, ruta, nombre original y tamaño del archivo (opcional), confidencial, usuario que lo registró, rol emisor, eliminado_en, quién lo eliminó y el motivo |
 | `bitacoras` | Usuario, acción, fecha/hora y el registro afectado: un documento; en la gestión de usuarios y roles, el usuario y el rol involucrados; en el portal de apoderados, el estudiante consultado (por eso el documento es opcional). Marca de registro reservado (solo visible para Dirección) |
-| `correspondencias` | Detalle de memo/oficio (1:1 con documento). Único: clase + folio + año escolar |
-| `funcionarios` | Personal que solicita permisos (RUN único) |
-| `permisos_administrativos` | Funcionario, fechas, días, estado |
+| `correspondencias` | Detalle de memo/oficio (1:1 con documento). Único: clase + folio + año escolar. Un folio reservado todavía no tiene documento |
+| `funcionarios` | Personal que solicita permisos (RUN único, días de permiso por año y cuenta de usuario opcional) |
+| `permisos_administrativos` | Documento, funcionario, fechas, días, estado, autorización del sostenedor, quién resuelve y cuándo |
 | `estudiantes` | RUN único, nombre, curso, apoderado |
 | `apoderados` | RUN único, nombre, teléfono y la cuenta de usuario con que entra al portal (opcional: un apoderado puede no tener cuenta) |
-| `solicitudes_documento` | Solicitudes de documentos de un apoderado: apoderado, estudiante, tipo de documento, estado (`Pendiente`, `En proceso`, `Entregada`, `Rechazada`), quién la atiende y fechas (HU-09) |
-| `citaciones` | Documento, estudiante, usuario que cita, fecha/hora, motivo, estado |
-| `acuerdos_apoderados` | Documento, estudiante, ámbito, fecha de firma |
+| `solicitudes_documento` | **Segunda versión.** Solicitudes de documentos de un apoderado: apoderado, estudiante, tipo de documento, estado (`Pendiente`, `En proceso`, `Entregada`, `Rechazada`), quién la atiende y fechas (HU-09) |
+| `citaciones` | Documento, estudiante, apoderado citado, funcionario que cita, fecha/hora, motivo, estado |
+| `acuerdos_apoderados` | Documento, estudiante, tipo (acuerdo, entrevista, expediente, activación de protocolo), ámbito, fecha de firma |
 | `reuniones_comunales` | Documento, tipo de red, fecha |
 | `compromisos` | Reunión, descripción, fecha límite, estado |
 
@@ -275,14 +276,14 @@ Frontend: Blade (confirmado) + Tailwind CSS 4 (decidido el 21-11-2026, PLAN §5)
 
 Entorno de desarrollo (completado el 22-11-2026, PLAN §5): instalación manual de PHP, Composer y MySQL, sin Herd. Versiones instaladas: **Laravel Framework 13.43.0**, **PHP 8.5.12**, Composer 2.11.2, **MySQL Community Server 8.4.13 LTS**, Node.js 26.13.1 LTS, pnpm 12.21.0, Tailwind CSS 4.3.5 y Git 2.56.1. Iconos: Heroicons v2.2.0, copiados como SVG sin instalar paquetes.
 
-Pendiente de definir **[A validar]**: hosting (servidor de la Corporación Municipal u otro), estrategia de respaldos.
+Pendiente de definir: hosting (servidor de la Corporación Municipal u otro), estrategia de respaldos.
 
 ## 12. Requisitos no funcionales
 
 - **Seguridad**: RBAC en cada ruta y acción; archivos servidos solo a través de la aplicación tras verificar permisos; protección CSRF; validación de entradas.
 - **Privacidad**: datos de estudiantes y apoderados tratados como sensibles.
 - **Usabilidad**: interfaz muy simple en español, pensada para personas que hasta hoy trabajan solo en papel: lenguaje profesional y claro (sin jerga informática), pasos guiados, botones grandes con texto y ayuda en cada pantalla (detalle en DESIGN.md).
-- **Rendimiento**: encontrar un documento con el buscador en menos de 1 minuto, frente a los 5–10 minutos de hoy (meta propuesta por el equipo **[A validar]**).
+- **Rendimiento**: encontrar un documento con el buscador en menos de 1 minuto, frente a los 5–10 minutos de hoy (meta propuesta por el equipo).
 - **Costo**: sin licencias pagadas; despliegue de bajo costo.
 - **Mantenibilidad**: código ordenado según convenciones de Laravel, migraciones y seeders versionados.
 
@@ -307,7 +308,43 @@ Las metas numéricas son una propuesta del equipo y se ajustarán con la directo
 - Las pruebas iniciales se harán con **datos ficticios**; no se cargarán datos reales de estudiantes durante el desarrollo.
 - Disponibilidad de la contraparte limitada a los miércoles.
 
-## 15. Preguntas abiertas para la directora
+## 15. Decisiones del equipo (14-12-2026)
+
+La directora no respondió las preguntas pendientes. Para no detener el desarrollo, el equipo las resolvió el 14-12-2026, después de revisar la normativa y las buenas prácticas. Son **decisiones del equipo, sin validar por la directora**: si ella responde más adelante, prevalece su respuesta.
+
+| N° | Tema | Decisión | Fundamento |
+|---|---|---|---|
+| D1 | Cargos reales | Se mantienen los 7 roles base. Coordinación Académica usa Jefatura de UTP. Inspectoría General recibe un rol que Dirección crea si lo necesita. La directora mencionó un acceso más amplio para ambos cargos: Dirección puede ampliarlo | [OWASP, menor privilegio](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) |
+| D2 | Solicitar roles delicados | Solo Administración | Menor privilegio |
+| D3 | Vincular una cuenta con un apoderado | Requiere aprobación de Dirección. Se aplica con HU-09 (D14) | Da acceso a datos de menores |
+| D4 | Permisos administrativos | Flujo completo en la plataforma. Aprueba Dirección. Cada solicitante ve solo sus solicitudes y nadie aprueba la propia. El permiso de la directora lo autoriza el sostenedor: la plataforma solo lo registra con su respaldo | Art. 40 del Estatuto Docente y reglamento, citados en [DT, Ord. 2515](https://www.dt.gob.cl/legislacion/1624/w3-article-112172.html) |
+| D5 | Días de permiso | 6 días hábiles por **año calendario**, en días o medios días, con un valor editable por funcionario | El mismo dictamen para docentes; [DT, Ord. 5585/330 de 1999](https://www.dt.gob.cl/legislacion/1624/w3-article-85079.html) para asistentes de la educación |
+| D6 | Folios reservados | Dirección o Secretaría reservan el siguiente número con un motivo y después le asocian el documento | Criterio del equipo: no se encontró una norma |
+| D7 | Alcance de Convivencia | HU-05 se amplía con un tipo: acuerdo, entrevista, expediente o activación de protocolo. Todo es confidencial. Los protocolos generales no se registran aquí, porque no son reservados | Prioridad de la directora; confidencialidad exigida por la [Ley 21.809](https://actualidadjuridica.doe.cl/ley-sobre-convivencia-buen-trato-y-bienestar-escolar/) |
+| D8 | UTP y acuerdos | UTP no los ve | Confidencialidad |
+| D9 | Citaciones | Registro y seguimiento del estado, sin envío de avisos | Lirmi ya ofrece [comunicación con las familias](https://www.lirmi.com/es-cl/comunicacion_cl) |
+| D10 | Eliminar y restaurar | Elimina el autor o Dirección, con un motivo obligatorio. Administración restaura, sin abrir los confidenciales ni ver sus títulos. No hay borrado definitivo desde la interfaz | Trazabilidad. Una fuente secundaria indica conservar los registros al menos 5 años |
+| D11 | Funcionarios, estudiantes y apoderados | Los mantiene Administración. Secretaría consulta | Un solo responsable de los datos |
+| D12 | Archivos | Solo PDF y Word (máximo 15 MB), revisando extensión y contenido. Las presentaciones y fotos se convierten antes a PDF | [OWASP, subida de archivos](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) y [Laravel, validación](https://laravel.com/docs/13.x/validation) |
+| D13 | Docente | Solicita sus permisos administrativos y ve los propios. Los de los asistentes sin cuenta los registra Administración | Acceso mínimo |
+| D14 | Portal de apoderados (HU-09) | Pasa a una **segunda versión**. Se conservan el rol y el modelo de datos previsto | Una sola persona desarrolla, hay datos de menores y Lirmi cubre parte de la función |
+| D15 | Paso de lista, mensualidades y archivo histórico | Fuera de alcance | Evitar el crecimiento del proyecto |
+| D16 | Tratamiento en la interfaz | "Usted" | Criterio del equipo: tono institucional |
+| D17 | Datos de salud | No hay campos de salud y los formularios advierten que no se adjunten certificados médicos | Art. 16 bis incorporado por la [Ley 21.719](https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf) |
+| D18 | Sostenedor | Su nombre es configurable y no va fijo en el código | María Pinto integra el [SLEP Melipilla](https://www.bcn.cl/leychile/navegar?idNorma=1184373), con inicio de funciones previsto para el 01-03-2027; el calendario de traspaso puede cambiar |
+
+**Marco legal (revisado el 14-12-2026):**
+- La **Ley 21.719** entra en vigencia el **15 de octubre de 2027**, según la [Ley 21.855](https://actualidadjuridica.doe.cl/ley-21-855-posterga-vigencia-de-nueva-ley-de-datos-personales/) (Diario Oficial del 23-11-2026). Hasta entonces se aplica la Ley 19.628. La plataforma se diseña para cumplir ambas.
+- Su art. 16 quáter exige el consentimiento de los padres o representantes para tratar datos de menores de 14 años, salvo que la ley lo autorice o mande, y fija una obligación especial de protección para los establecimientos educacionales.
+- La **Ley 21.809**, de convivencia educativa, rige desde el 01-07-2026.
+
+**Por confirmar antes de usar datos reales:**
+- El texto oficial de las leyes 21.855, 21.809 y 21.109 y la fecha de traspaso al SLEP. Se consultaron fuentes secundarias, porque LeyChile no permitió la lectura.
+- Quién autoriza los permisos de los asistentes de la educación. Mientras tanto, aprueba Dirección.
+- La autorización del establecimiento o del sostenedor, y una revisión legal.
+- El hosting, los equipos disponibles y el volumen mensual de documentos.
+
+### Preguntas originales para la directora (historial)
 
 Ya respondidas en la entrevista: cómo se guardan hoy los documentos (archivadores físicos) y cuánto se demora una búsqueda (5–10 min).
 

@@ -3,7 +3,7 @@
 > Guía de diseño del frontend: pantallas, navegación, componentes y estilo visual.
 > Se basa en [BRIEF.md](BRIEF.md) (roles, módulos y reglas) y [PLAN.md](PLAN.md) (stack).
 > Tecnología: **Blade** (motor de plantillas de Laravel) + **Tailwind CSS 4** (decidido el 21-11-2026, PLAN §5). No se usan frameworks de JavaScript; solo JavaScript mínimo donde sea necesario (confirmaciones, vista previa del archivo).
-> Lo marcado **[A validar]** debe revisarse con la directora en la prueba de usabilidad.
+> Los puntos pendientes se resolvieron por decisión del equipo el 14-12-2026 (BRIEF §15, D1 a D18) y conviene revisarlos en la prueba de usabilidad.
 
 ---
 
@@ -26,7 +26,7 @@ Qué significa esto en la práctica:
 | **Siempre se puede volver** | Botón "Volver" visible en todas las pantallas. "Cancelar" nunca borra nada sin preguntar. |
 | **Confirmaciones claras** | Después de guardar: "El oficio N° 15 fue registrado correctamente en Correspondencia." Antes de eliminar: una pregunta clara y la tranquilidad de que se puede recuperar. |
 | **Mensajes de error comprensibles** | Nunca mostrar códigos ni mensajes técnicos. Siempre decir qué pasó y qué hacer: "El archivo es muy grande (18 MB). El máximo es 15 MB. Prueba escaneándolo en menor calidad." |
-| **Los documentos en papel se escanean** | Muchos documentos vendrán **escaneados**. La pantalla de carga explica en una línea cómo hacerlo, y se prueba con PDF escaneados reales del tamaño habitual. Si también se aceptarán fotos tomadas con el celular, está pendiente **[A validar]**. |
+| **Los documentos en papel se escanean** | Muchos documentos vendrán **escaneados**. La pantalla de carga explica en una línea cómo hacerlo, y se prueba con PDF escaneados reales del tamaño habitual. Las fotos tomadas con el celular se convierten antes a PDF (D12). |
 | **Validación con usuarios reales** | Los bocetos y la prueba de usabilidad se realizan con **las personas que usarán la plataforma**, no solo con la directora. Si un usuario tiene dificultades, se ajusta el diseño. |
 | **Capacitación y acompañamiento** | Capacitación práctica por rol, un manual corto con capturas paso a paso y acompañamiento durante las primeras semanas de uso (ver PLAN, Fase 7). |
 
@@ -97,44 +97,46 @@ Los colores se definen como tema con la directiva `@theme` en `resources/css/app
 
 ## 4. Menú por rol
 
-Según la matriz preliminar del BRIEF §5 **[A validar: puede cambiar con los cargos reales]**.
+Según [MATRIZ_PERMISOS.md](MATRIZ_PERMISOS.md). El menú muestra solo los módulos ya construidos y permitidos para el usuario.
 
 | Opción del menú | Dirección | Administración | Secretaría | UTP | Convivencia |
 |---|---|---|---|---|---|
 | Inicio | ✔ | ✔ | ✔ | ✔ | ✔ |
 | Buscador | ✔ | ✔ | ✔ | ✔ | ✔ |
 | Correspondencia (memos y oficios) | ✔ | — | ✔ | ✔ (solo consulta) | — |
-| Permisos administrativos | ✔ (aprueba **[A validar]**) | ✔ | ✔ (solicita) | ✔ (solicita) | ✔ (solicita) |
+| Permisos administrativos | ✔ (aprueba) | ✔ | ✔ (solicita) | ✔ (solicita) | ✔ (solicita) |
 | Citaciones | ✔ | — | ✔ | — | ✔ |
 | Acuerdos con apoderados 🔒 | ✔ | — | — | — | ✔ |
 | Reuniones comunales | ✔ | ✔ | ✔ | ✔ | ✔ |
 | Bitácora | ✔ | ✔ | — | — | — |
 | Papelera | — | ✔ | — | — | — |
 | Usuarios y roles | ✔ (configura, asigna y aprueba roles) | ✔ (asigna roles no delicados; solicita los delicados) | — | — | — |
-| Funcionarios / Estudiantes / Apoderados | **[A validar: quién los administra]** | | | | |
+| Funcionarios / Estudiantes / Apoderados | ✔ | ✔ (administra) | ✔ (solo consulta) | — | — |
 
 Un usuario con varios roles ve la suma de las opciones de todos ellos, en un solo menú (sin cambiar de rol).
 
-"Solicita" significa que el rol puede cargar una solicitud de permiso. Si podrá ver el estado de sus propias solicitudes está pendiente **[A validar]**.
+"Solicita" significa que el rol puede cargar una solicitud de permiso. Cada persona ve el estado de sus propias solicitudes (D4).
 
-**Docente:** mientras la directora no defina sus permisos, solo ve "Inicio" **[A validar]**.
+**Docente:** ve "Inicio" y "Permisos administrativos", con sus propias solicitudes (D13).
 
-### 4.1 Portal de apoderados (HU-09)
+### 4.1 Portal de apoderados (HU-09, segunda versión)
 
 El apoderado no usa el menú del equipo directivo, sino un portal propio, más simple:
-- Diseñado primero para **celular**, porque es probable que muchos apoderados entren desde su teléfono **[A validar]**.
+- Diseñado primero para **celular**, porque es probable que muchos apoderados entren desde su teléfono.
 - Si tiene varios pupilos, al entrar elige a cuál consultar (tarjetas con nombre y curso). Si tiene uno, entra directo.
-- Opciones: "Datos del estudiante", "Citaciones", "Acuerdos" **[A validar]**, "Solicitar documento" y "Mis solicitudes" (con su estado).
+- Opciones: "Datos del estudiante", "Citaciones", "Acuerdos", "Solicitar documento" y "Mis solicitudes" (con su estado).
 - Lenguaje aún más simple que el del equipo directivo, sin términos internos (por ejemplo, "folio" o "bitácora").
-- Mensualidades: no se diseñan hasta que la directora confirme el alcance **[A validar]**.
+- Mensualidades: fuera de alcance (D15).
 
 ## 5. Pantallas
 
 ### 5.1 Inicio de sesión
 - Campos: correo y contraseña. Botón "Iniciar sesión".
 - Error genérico: "Correo o contraseña incorrectos" (no revela cuál de los dos falló).
-- Usuario desactivado: "Tu cuenta está desactivada. Contacta a Administración."
+- Usuario desactivado: "La cuenta está desactivada. Para habilitarla, se debe contactar a Administración."
 - Usuario nuevo pendiente de aprobación de un rol delicado: "Su cuenta está pendiente de aprobación por Dirección."
+
+- Primer ingreso o contraseña restablecida por otra persona: antes de continuar se muestra "Cambiar contraseña" (contraseña actual, nueva y su repetición). La misma pantalla está disponible para todos desde la barra superior.
 
 ### 5.2 Inicio (panel)
 Tarjetas según el rol:
@@ -156,7 +158,7 @@ Tarjetas según el rol:
 - Tres pasos numerados (ver "Punto de partida"): datos del documento, personas asociadas y archivo. Se puede volver al paso anterior sin perder lo escrito. Si el tipo de documento no tiene personas asociadas (por ejemplo, una minuta de reunión), el formulario tiene solo dos pasos.
 - Campos obligatorios marcados con `*` y con la palabra "(obligatorio)".
 - Rol emisor: si el usuario tiene más de un rol habilitado para cargar ese tipo de documento, el paso 1 incluye el campo obligatorio "Emitido como" con esos roles. Si tiene uno solo, el campo no se muestra y se asigna automáticamente.
-- Archivo: botón grande "Elegir archivo" (arrastrar es opcional, no la única forma), con el texto "PDF o Word, máximo 15 MB" y el nombre y tamaño del archivo elegido antes de enviarlo. Si se aceptan presentaciones en Reuniones comunales, el texto cambia en ese módulo **[A validar]**.
+- Archivo: botón grande "Elegir archivo" (arrastrar es opcional, no la única forma), con el texto "PDF o Word, máximo 15 MB" y el nombre y tamaño del archivo elegido antes de enviarlo. El formulario advierte: "No adjunte certificados médicos ni otros datos de salud." (D17).
 - Errores junto a cada campo, en rojo, y un resumen al inicio del formulario.
 - Botones: "Guardar" (primario) y "Cancelar" (secundario).
 
@@ -170,17 +172,17 @@ Tarjetas según el rol:
 
 | Módulo | Elementos específicos |
 |---|---|
-| **Correspondencia** (HU-02) | Selector Memo/Oficio. Folio sugerido automáticamente con el siguiente número del año; si se repite: alerta "El folio N° X ya existe para oficios de 2026". Manejo de números reservados **[A validar]**. |
-| **Permisos** (HU-03) | Funcionario, fechas de inicio y término, días o medias jornadas, respaldo. Resumen por funcionario: días usados / disponibles en el año. Para Dirección: botones "Aprobar" y "Rechazar" en las solicitudes pendientes, con confirmación (quién aprueba **[A validar]**). |
+| **Correspondencia** (HU-02) | Selector Memo/Oficio. Folio sugerido automáticamente con el siguiente número del año; si se repite: alerta "El folio N° X ya existe para oficios de 2026". Botón "Reservar número" (Dirección y Secretaría), con motivo obligatorio (D6). |
+| **Permisos** (HU-03) | Funcionario, fechas de inicio y término, días o medias jornadas, respaldo. Resumen por funcionario: días usados / disponibles en el año. Para Dirección: botones "Aprobar" y "Rechazar" en las solicitudes pendientes, con confirmación (D4). |
 | **Citaciones** (HU-04) | Estudiante (búsqueda por nombre o RUN), apoderado (se completa a partir del estudiante), motivo (Conductual, Pedagógico, Administrativo), fecha y hora. El estado (Asistió, No asistió, etc.) se actualiza desde el detalle de la citación, con un selector y confirmación, igual que las demás ediciones. |
 | **Acuerdos** (HU-05) | Franja roja "CONFIDENCIAL" arriba de la pantalla. Búsqueda por nombre o RUN del estudiante. Ámbito y fecha de firma. |
 | **Reuniones comunales** (HU-06) | Tipo de red, fecha y documento. Lista de compromisos con fecha límite y estado; los vencidos en rojo y los que vencen en menos de 7 días en dorado (plazo propuesto por el equipo). |
 | **Buscador** (HU-07) | Barra de texto + filtros: tipo, rango de fechas, rol emisor, estado, remitente y estudiante. Resultados de todos los tipos en una sola tabla con una insignia del tipo. Solo muestra lo que el usuario puede abrir. |
-| **Bitácora** (HU-08) | Tabla de solo lectura: fecha y hora, usuario, acción y documento. Filtros por usuario, acción y fechas. Para Administración, los documentos confidenciales aparecen como "Documento confidencial #ID", sin título, porque el título puede incluir el nombre de un estudiante **[A validar]**. Los registros de gestión de roles (quién creó, modificó, asignó, retiró, solicitó o aprobó un rol) solo aparecen para Dirección. |
-| **Papelera** (HU-08) | Documentos eliminados, quién y cuándo los eliminó. Botón "Restaurar" con confirmación. Administración puede restaurar los confidenciales, pero no abrirlos ni descargarlos; se muestran igual que en la bitácora **[A validar]**. |
+| **Bitácora** (HU-08) | Tabla de solo lectura: fecha y hora, usuario, acción y documento. Filtros por usuario, acción y fechas. Para Administración, los documentos confidenciales aparecen como "Documento confidencial #ID", sin título, porque el título puede incluir el nombre de un estudiante (D10). Los registros de gestión de roles (quién creó, modificó, asignó, retiró, solicitó o aprobó un rol) solo aparecen para Dirección. |
+| **Papelera** (HU-08) | Documentos eliminados, quién y cuándo los eliminó. Botón "Restaurar" con confirmación. Administración puede restaurar los confidenciales, pero no abrirlos ni descargarlos; se muestran igual que en la bitácora (D10). |
 | **Usuarios** (HU-01) | Tabla de usuarios con sus roles y estado. Formulario de alta y edición, con casillas para asignar uno o más roles (al menos uno es obligatorio; si falta, se muestra "Seleccione al menos un rol."). Botón "Activar/Desactivar" (no se borran usuarios). Si Administración asigna o retira un rol no delicado, el cambio se aplica de inmediato. Si el rol es delicado, la pantalla muestra "Solicitud enviada a Dirección" y el rol aparece como "Pendiente de aprobación". Los roles delicados se identifican con una marca visible. |
 | **Roles** (HU-01, solo Dirección) | Lista de roles con su marca de delicado. Formulario para crear o modificar un rol: nombre, casillas de permisos agrupadas por módulo y casilla "Rol delicado". Si el rol incluye un permiso sensible, la casilla aparece marcada y bloqueada, con el texto "Este rol es delicado porque incluye permisos sensibles". |
-| **Solicitudes de rol** (HU-01, solo Dirección) | Aviso con el número de solicitudes pendientes en la barra superior y en el panel de inicio, y una lista con usuario, rol, acción y quién solicita, con botones "Aprobar" y "Rechazar" (con confirmación). Debe resolverse en pocos clics **[Diseño detallado pendiente]**. |
+| **Solicitudes de rol** (HU-01, solo Dirección) | Aviso con el número de solicitudes pendientes en la barra superior y en el panel de inicio, y una lista con usuario, rol, acción y quién solicita, con botones "Aprobar" y "Rechazar" (con confirmación). Diseño (14-12-2026): pantalla "Solicitudes de rol" con una tarjeta por solicitud; cada botón abre una confirmación y la solicitud se resuelve en dos clics. Nadie ve botones en una solicitud propia. |
 
 ## 6. Componentes reutilizables (Blade)
 
@@ -201,14 +203,14 @@ Se crean como componentes en `resources/views/components/` para no repetir códi
 
 ## 7. Textos y mensajes
 
-- Tono profesional, cordial y directo. Tratamiento de "tú" o "usted" **[A validar con la directora]**; los ejemplos de este documento usan "tú" y se ajustarán cuando se decida.
+- Tono profesional, cordial y directo. Tratamiento de "usted" o redacción impersonal (D16).
 - Glosario de la interfaz: se usa siempre la misma palabra para lo mismo. "Registrar documento" para crear uno nuevo, "Adjuntar archivo" para el PDF o Word, "Módulo" para cada sección del menú y "Documento" para el registro completo.
 - Formato de fecha: `dd-mm-aaaa`; hora en 24 h (`14:30`).
 - RUN con puntos y guion: `12.345.678-9`.
 - Mensajes estándar:
   - Guardado: "El documento fue registrado correctamente en {módulo}."
   - Eliminación (confirmación): "¿Eliminar este documento? Irá a la papelera y Administración podrá restaurarlo."
-  - Sin permiso: "No tienes permiso para ver esta página." (página 403 con botón "Volver al inicio")
+  - Sin permiso: "No tiene permiso para ver esta página." (página 403 con botón "Volver al inicio")
   - Archivo inválido: "Solo se aceptan archivos PDF o Word de hasta 15 MB."
   - Folio duplicado: "El folio N° {folio} ya existe para {memos/oficios} de {año}."
 
