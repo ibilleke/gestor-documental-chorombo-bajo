@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Enums;
+
+enum AccionBitacora: string
+{
+    case AccesoDenegado = 'acceso_denegado';
+    case UsuarioCreado = 'usuario_creado';
+    case UsuarioEditado = 'usuario_editado';
+    case UsuarioActivado = 'usuario_activado';
+    case UsuarioDesactivado = 'usuario_desactivado';
+    case ClaveCambiada = 'clave_cambiada';
+    case DocumentoRegistrado = 'documento_registrado';
+    case DocumentoArchivoAdjuntado = 'documento_archivo_adjuntado';
+    case DocumentoDescargado = 'documento_descargado';
+    case DocumentoEliminado = 'documento_eliminado';
+    case RolCreado = 'rol_creado';
+    case RolEditado = 'rol_editado';
+    case RolAsignado = 'rol_asignado';
+    case RolRetirado = 'rol_retirado';
+    case RolSolicitado = 'rol_solicitado';
+    case SolicitudRolAprobada = 'solicitud_rol_aprobada';
+    case SolicitudRolRechazada = 'solicitud_rol_rechazada';
+
+    /**
+     * Los registros de gestión de roles solo los ve Dirección (BRIEF §5).
+     */
+    public function esReservada(): bool
+    {
+        return match ($this) {
+            self::AccesoDenegado,
+            self::UsuarioCreado,
+            self::UsuarioEditado,
+            self::UsuarioActivado,
+            self::UsuarioDesactivado,
+            self::ClaveCambiada,
+            self::DocumentoRegistrado,
+            self::DocumentoArchivoAdjuntado,
+            self::DocumentoDescargado,
+            self::DocumentoEliminado => false,
+            default => true,
+        };
+    }
+
+    /**
+     * Texto para la interfaz: 'documento_registrado' => 'Documento registrado'.
+     */
+    public function etiqueta(): string
+    {
+        return match ($this) {
+            self::DocumentoArchivoAdjuntado => 'Archivo adjuntado',
+            self::ClaveCambiada => 'Contraseña cambiada',
+            default => ucfirst(str_replace('_', ' ', $this->value)),
+        };
+    }
+}

@@ -56,7 +56,7 @@ class IniciarSesionRequest extends FormRequest
         $usuario = Auth::getLastAttempted();
 
         if (! $usuario->activo) {
-            throw ValidationException::withMessages(['email' => __('auth.inactivo')]);
+            throw ValidationException::withMessages(['email' => __($usuario->pendiente_aprobacion ? 'auth.pendiente' : 'auth.inactivo')]);
         }
 
         Auth::login($usuario);

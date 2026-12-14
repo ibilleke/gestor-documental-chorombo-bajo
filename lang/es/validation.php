@@ -195,9 +195,15 @@ return [
     */
 
     'attributes' => [
+        'clave_actual' => 'contraseña actual',
+        'delicado' => 'rol delicado',
+        'descripcion' => 'descripción',
         'email' => 'correo electrónico',
         'name' => 'nombre',
+        'nombre' => 'nombre',
         'password' => 'contraseña',
+        'permisos' => 'permisos',
+        'roles' => 'roles',
     ],
 
 ];

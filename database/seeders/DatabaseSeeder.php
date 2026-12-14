@@ -19,9 +19,13 @@ class DatabaseSeeder extends Seeder
             RolSeeder::class,
         ]);
 
-        // Los usuarios ficticios solo se cargan en desarrollo y pruebas
+        // Los datos ficticios solo se cargan en desarrollo y pruebas
         if (app()->environment(['local', 'testing'])) {
-            $this->call(UsuarioPruebaSeeder::class);
+            $this->call([
+                UsuarioPruebaSeeder::class,
+                PersonaPruebaSeeder::class,
+                DocumentoPruebaSeeder::class,
+            ]);
         }
     }
 }

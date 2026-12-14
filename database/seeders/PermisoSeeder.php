@@ -6,8 +6,8 @@ use App\Models\Permiso;
 use Illuminate\Database\Seeder;
 
 /**
- * Catálogo preliminar de permisos (formato modulo.accion), derivado de la matriz
- * del BRIEF §5 y del menú de DESIGN §4. Se ajustará con MATRIZ_PERMISOS.md.
+ * Catálogo de permisos (formato modulo.accion). La asignación por rol se describe
+ * en documentos/MATRIZ_PERMISOS.md.
  */
 class PermisoSeeder extends Seeder
 {
@@ -18,8 +18,8 @@ class PermisoSeeder extends Seeder
      */
     public const CATALOGO = [
         'usuarios.ver' => ['Ver usuarios', false],
-        'usuarios.crear' => ['Crear usuarios', false],
-        'usuarios.editar' => ['Editar, activar y desactivar usuarios', false],
+        'usuarios.crear' => ['Crear usuarios', true],
+        'usuarios.editar' => ['Editar, activar y desactivar usuarios', true],
         'roles.configurar' => ['Crear y configurar roles y sus permisos', true],
         'roles.asignar' => ['Asignar y retirar cualquier rol sin aprobación', true],
         'roles.asignar_no_delicados' => ['Asignar y retirar roles no delicados', true],
@@ -28,9 +28,11 @@ class PermisoSeeder extends Seeder
         'correspondencia.crear' => ['Registrar memos y oficios', false],
         'correspondencia.editar' => ['Editar memos y oficios', false],
         'correspondencia.eliminar' => ['Eliminar memos y oficios', false],
-        'permisos_administrativos.ver' => ['Consultar permisos administrativos', false],
-        'permisos_administrativos.crear' => ['Registrar solicitudes de permiso administrativo', false],
+        'correspondencia.reservar_folio' => ['Reservar números de folio', false],
+        'permisos_administrativos.ver' => ['Consultar los permisos administrativos de todo el personal', false],
+        'permisos_administrativos.crear' => ['Solicitar permisos administrativos y ver los propios', false],
         'permisos_administrativos.editar' => ['Editar permisos administrativos', false],
+        'permisos_administrativos.eliminar' => ['Eliminar permisos administrativos', false],
         'permisos_administrativos.aprobar' => ['Aprobar o rechazar permisos administrativos', true],
         'citaciones.ver' => ['Consultar citaciones', false],
         'citaciones.crear' => ['Registrar citaciones', false],
@@ -44,6 +46,8 @@ class PermisoSeeder extends Seeder
         'reuniones.crear' => ['Registrar reuniones comunales', false],
         'reuniones.editar' => ['Editar reuniones comunales y sus compromisos', false],
         'reuniones.eliminar' => ['Eliminar reuniones comunales', false],
+        'personas.ver' => ['Consultar funcionarios, estudiantes y apoderados', false],
+        'personas.gestionar' => ['Registrar y editar funcionarios, estudiantes y apoderados', false],
         'documentos.ver_confidenciales' => ['Ver documentos confidenciales', true],
         'bitacora.ver' => ['Consultar la bitácora', true],
         'bitacora.ver_reservada' => ['Consultar los registros reservados de gestión de roles', true],

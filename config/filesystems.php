@@ -38,6 +38,14 @@ return [
             'report' => false,
         ],
 
+        // Documentos de la escuela: sin URL ni enlaces temporales (solo DocumentoController los entrega)
+        'documentos' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/documentos'),
+            'visibility' => 'private',
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
