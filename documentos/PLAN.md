@@ -123,6 +123,20 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
 | — | Portal de apoderados (**segunda versión**, D14) | HU-09 | — | El apoderado ve solo a sus pupilos (Policy que verifica el vínculo apoderado ↔ estudiante, también por URL); datos del estudiante, citaciones, acuerdos firmados y solicitud de documentos con estado. Mensualidades fuera de alcance (D15). Revisar antes la posible duplicación con Lirmi Familia. |
 | 6 | Mantenedores | — | — | Funcionarios, estudiantes y apoderados (los administra Administración; Secretaría consulta, D11). Hasta la semana 6, los módulos usan los datos ficticios de los seeders |
 
+- [x] (14-12-2026) **Correspondencia (HU-02):** listado con filtros, registro en tres pasos, edición, números reservados y tarjeta de próximo folio en el inicio. El folio se sugiere (siguiente número por clase y año) y se puede cambiar, para continuar la numeración que la escuela ya usa en papel. Un folio reservado o de un documento eliminado no se reutiliza. El año es el año calendario de la fecha del documento. La restricción única de la base de datos evita duplicados cuando dos personas registran a la vez. Corregir un folio queda en la bitácora. Pruebas en `tests/Feature/CorrespondenciaTest.php`.
+- [x] (14-12-2026) **Correspondencia recibida (decidido):** se registra en el mismo módulo, con la columna `sentido` (Emitida o Recibida). La recibida guarda el número de la institución de origen en `numero_origen` y no usa los folios de la escuela. Se avisa si el mismo documento (emisor, tipo, número y año) se registra dos veces.
+- [x] (14-12-2026) **Permisos administrativos (HU-03):** solicitud, edición, V°B° de Dirección, listado con filtros, días por funcionario y aviso de pendientes en el encabezado. Pruebas en `tests/Feature/PermisosAdministrativosTest.php`. Criterios del equipo:
+  - Las solicitudes pendientes también ocupan días: no se pueden pedir más de los disponibles. Dos permisos no coinciden en fechas, salvo dos medias jornadas en un mismo día.
+  - El sistema cuenta los días de lunes a viernes. Los **feriados no se descuentan solos**: los resta quien registra. Cada solicitud corresponde a un solo año calendario.
+  - Un permiso resuelto no se edita. El autor puede retirar una solicitud pendiente; uno ya resuelto solo lo elimina Dirección, y así se recuperan los días.
+  - El rechazo exige un motivo, que ve el solicitante (columna nueva `motivo_rechazo`).
+  - Solo Dirección y Administración registran permisos de otras personas o de fechas pasadas.
+  - El permiso autorizado por el sostenedor solo se acepta para quien puede aprobar permisos, y exige adjuntar el respaldo.
+- [x] (14-12-2026) **Convivencia (HU-05):** registro de acuerdos, entrevistas, expedientes y activaciones de protocolo (D7), siempre confidenciales y solo para Convivencia Escolar y Dirección (D8). Búsqueda por nombre o RUN del estudiante, con o sin puntos y guion, e historial de cada estudiante. Franja "CONFIDENCIAL" en todas sus pantallas. Pruebas en `tests/Feature/ConvivenciaTest.php`. Criterios del equipo:
+  - Se guardan solo datos mínimos: tipo, estudiante, fecha, ámbito general y fecha de firma. Los detalles del caso van en el documento adjunto, que es obligatorio (Ley 21.719, minimización).
+  - La fecha de firma solo existe en acuerdos y entrevistas, y puede quedar pendiente.
+  - La bitácora guarda el estudiante de cada acción (registro, descarga, edición), para saber quién accedió a sus datos.
+  - El estudiante se elige de una lista. Si la matrícula crece mucho, conviene cambiarla por un buscador.
 - [ ] Validar el formato del RUN chileno (dígito verificador) en estudiantes, apoderados y funcionarios. La regla `RunValido` está creada y probada (14-12-2026); falta usarla en los formularios.
 
 **Criterio de término:** se cumplen todos los criterios de aceptación de HU-02 a HU-06 del BRIEF (HU-09 pasa a una segunda versión).

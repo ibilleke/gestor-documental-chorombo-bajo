@@ -6,7 +6,7 @@ Además, se contempla un acceso acotado para docentes. El portal de apoderados q
 
 Proyecto desarrollado en el marco de la asignatura Clínicas Tecnológicas del Instituto Profesional San Sebastián.
 
-> **Estado:** Fase 3 en curso (núcleo documental). Entorno de desarrollo completo (Fase 0). Implementada HU-01: inicio de sesión, gestión de usuarios, roles configurables, solicitudes de roles delicados con aprobación de Dirección y bitácora de estas acciones. Incluye el cambio obligatorio de contraseña en el primer ingreso. Implementado el núcleo documental: archivos privados, descarga controlada, confidencialidad y eliminación lógica. Las pantallas de cada módulo aún no están implementadas.
+> **Estado:** Fase 4 en curso (módulos de negocio). Entorno de desarrollo completo (Fase 0). Implementada HU-01: inicio de sesión, gestión de usuarios, roles configurables, solicitudes de roles delicados con aprobación de Dirección y bitácora de estas acciones. Incluye el cambio obligatorio de contraseña en el primer ingreso. Implementado el núcleo documental: archivos privados, descarga controlada, confidencialidad y eliminación lógica. Implementados los módulos de Correspondencia (HU-02), Permisos administrativos (HU-03) y Convivencia (HU-05). Los demás módulos aún no tienen pantallas.
 
 ## Módulos previstos
 
@@ -154,8 +154,10 @@ erDiagram
   CORRESPONDENCIAS {
     bigint id PK
     bigint documento_id FK "vacio si esta reservado"
+    string sentido "emitida o recibida"
     string clase UK "memo u oficio"
-    int folio UK
+    int folio UK "vacio si es recibida"
+    string numero_origen "opcional"
     int anio_escolar UK
     string emisor
     string destinatario
@@ -179,6 +181,7 @@ erDiagram
     date fecha_termino
     decimal dias
     string estado
+    string motivo_rechazo "opcional"
     bool autorizado_por_sostenedor
     bigint resuelto_por FK "opcional"
     datetime resuelto_en

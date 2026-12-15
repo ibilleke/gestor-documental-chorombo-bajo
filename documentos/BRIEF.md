@@ -164,6 +164,7 @@ La prioridad viene de la matriz de necesidades del Avance 1, actualizada despué
 - Campos: folio/N° correlativo, clase (Memo/Oficio), fecha, emisor, destinatario, materia/asunto + archivo adjunto.
 - El documento queda almacenado, indexado y visible para los roles con lectura.
 - **Alerta si se repite el folio en el mismo año escolar**. Según el MER, la unicidad es por clase + folio + año escolar (un memo y un oficio pueden tener el mismo número).
+- **Correspondencia recibida (decidido el 14-12-2026):** se registra en el mismo módulo con el número que puso quien la envió, sin usar los folios de la escuela.
 - Entrevista: se confirmó la **foliación automática y correlativa anual** de los oficios, con tratamiento de **números reservados** (por ejemplo, para documentación confidencial). La reserva funciona según D6.
 
 **HU-03 — Permisos administrativos**
@@ -222,7 +223,7 @@ La prioridad viene de la matriz de necesidades del Avance 1, actualizada despué
 1. **Archivos permitidos**: PDF o Word (`.pdf`, `.doc`, `.docx`), máximo **15 MB**. Se revisan la extensión y el contenido. Las presentaciones de HU-06 se convierten antes a PDF (D12).
 2. **Folio único** por clase (memo/oficio), folio y año escolar.
 3. **Confidencialidad**: los acuerdos con apoderados (y, si se incorporan, los expedientes de Convivencia) solo son visibles para Dirección y Convivencia Escolar, con una excepción propuesta: el apoderado ve los acuerdos de su propio pupilo (HU-09, segunda versión). Las citaciones no son confidenciales: también las ve Secretaría, según la matriz de la sección 5. No se registran datos de salud (D17).
-4. **Permiso administrativo aprobado** suma días al acumulado anual del funcionario; uno rechazado no.
+4. **Permiso administrativo aprobado** suma días al acumulado anual del funcionario; uno rechazado no. Los días de las solicitudes pendientes se descuentan al validar una nueva solicitud.
 5. **Toda acción** sobre un documento queda en bitácora, incluidos los intentos de acceso denegado.
 6. **Borrado lógico** (`eliminado_en`); no se eliminan archivos físicamente desde la interfaz de usuario. Puede eliminar quien cargó el documento o Dirección, con un motivo obligatorio (D10).
 7. La visibilidad de cada documento se determina por la **matriz de roles** (sección 5).
@@ -249,9 +250,9 @@ Entidades del MER (`mer-v2.html`, actualizado el 22-11-2026 con `users`, permiso
 | `solicitudes_rol` | Solicitudes de asignación o retiro de rol: usuario afectado, rol, acción, quién solicita, estado (`Pendiente`, `Aprobada`, `Rechazada`), quién resuelve y fechas |
 | `documentos` | Tabla base: tipo, título, fecha, ruta, nombre original y tamaño del archivo (opcional), confidencial, usuario que lo registró, rol emisor, eliminado_en, quién lo eliminó y el motivo |
 | `bitacoras` | Usuario, acción, fecha/hora y el registro afectado: un documento; en la gestión de usuarios y roles, el usuario y el rol involucrados; en el portal de apoderados, el estudiante consultado (por eso el documento es opcional). Marca de registro reservado (solo visible para Dirección) |
-| `correspondencias` | Detalle de memo/oficio (1:1 con documento). Único: clase + folio + año escolar. Un folio reservado todavía no tiene documento |
+| `correspondencias` | Detalle de memo/oficio (1:1 con documento). Único: clase + folio + año escolar. Un folio reservado todavía no tiene documento. La correspondencia recibida no usa folio: guarda el número de origen |
 | `funcionarios` | Personal que solicita permisos (RUN único, días de permiso por año y cuenta de usuario opcional) |
-| `permisos_administrativos` | Documento, funcionario, fechas, días, estado, autorización del sostenedor, quién resuelve y cuándo |
+| `permisos_administrativos` | Documento, funcionario, fechas, días, estado, motivo del rechazo, autorización del sostenedor, quién resuelve y cuándo |
 | `estudiantes` | RUN único, nombre, curso, apoderado |
 | `apoderados` | RUN único, nombre, teléfono y la cuenta de usuario con que entra al portal (opcional: un apoderado puede no tener cuenta) |
 | `solicitudes_documento` | **Segunda versión.** Solicitudes de documentos de un apoderado: apoderado, estudiante, tipo de documento, estado (`Pendiente`, `En proceso`, `Entregada`, `Rechazada`), quién la atiende y fechas (HU-09) |

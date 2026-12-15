@@ -55,7 +55,7 @@ El permiso es necesario, pero no siempre suficiente:
 - **Roles:** Administración aplica directamente los roles no delicados en cuentas ajenas. Los demás cambios quedan como solicitud.
 - **Solicitudes de rol:** nadie resuelve una solicitud propia.
 - **Último usuario de Dirección:** siempre debe quedar un usuario activo con `roles.asignar` y `roles.configurar`.
-- **Permisos administrativos:** con `permisos_administrativos.crear`, cada persona ve solo sus solicitudes. Nadie aprueba la propia (Fase 4).
+- **Permisos administrativos:** con `permisos_administrativos.crear`, cada persona ve solo sus solicitudes. Nadie aprueba la propia. Registrar el permiso de otra persona exige además `permisos_administrativos.editar`. Quien solicitó puede adjuntar el respaldo mientras está pendiente. Un permiso resuelto no se edita y solo lo elimina quien tiene `permisos_administrativos.eliminar`.
 - **Documentos confidenciales:** los de Convivencia exigen `acuerdos.ver`. En los demás módulos, un documento marcado como confidencial exige además `documentos.ver_confidenciales`, que solo tiene Dirección. Así, Convivencia Escolar ve sus acuerdos, pero no los confidenciales de otros módulos.
 - **Eliminar:** además de quien tiene el permiso, puede hacerlo el autor del documento, con un motivo y mientras pueda verlo.
 - **Papelera (Fase 5):** Administración restaura los documentos confidenciales sin abrirlos ni ver sus títulos. Dirección tiene además el permiso por su supervisión transversal.

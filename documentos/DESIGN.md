@@ -18,7 +18,7 @@ Qué significa esto en la práctica:
 | Regla | Cómo se aplica |
 |---|---|
 | **Lenguaje profesional y claro** | Usar el vocabulario administrativo formal de la escuela: "registrar documento", "adjuntar archivo", "folio", "oficio", "citación", "iniciar sesión". Evitar anglicismos y jerga informática ("upload", "dashboard", "login", "metadatos", "CRUD"). Ejemplos: "Registrar documento" en vez de "Subir archivo" e "Iniciar sesión" en vez de "Login". |
-| **Menú por módulos con nombres claros** | Cada opción del menú corresponde a un tipo de documento o proceso: Correspondencia, Permisos administrativos, Citaciones, Acuerdos con apoderados, Reuniones comunales. Con un icono y su nombre siempre visibles. |
+| **Menú por módulos con nombres claros** | Cada opción del menú corresponde a un tipo de documento o proceso: Correspondencia, Permisos administrativos, Citaciones, Convivencia, Reuniones comunales. Con un icono y su nombre siempre visibles. |
 | **Una tarea por pantalla** | Cada pantalla sirve para una sola cosa: consultar un módulo, registrar un documento o ver un documento. Sin ventanas sobre ventanas ni menús escondidos. |
 | **Registro paso a paso** | El formulario de carga va en **3 pasos numerados**: (1) qué documento es, (2) a quién corresponde, (3) elegir el archivo. Arriba siempre se ve en qué paso se está. |
 | **Botones grandes y con texto** | Botones de al menos 44 px de alto, con texto claro ("Registrar documento", "Buscar", "Volver"). No se utilizan iconos sin texto, clic derecho, doble clic ni gestos ocultos. |
@@ -106,7 +106,7 @@ Según [MATRIZ_PERMISOS.md](MATRIZ_PERMISOS.md). El menú muestra solo los módu
 | Correspondencia (memos y oficios) | ✔ | — | ✔ | ✔ (solo consulta) | — |
 | Permisos administrativos | ✔ (aprueba) | ✔ | ✔ (solicita) | ✔ (solicita) | ✔ (solicita) |
 | Citaciones | ✔ | — | ✔ | — | ✔ |
-| Acuerdos con apoderados 🔒 | ✔ | — | — | — | ✔ |
+| Convivencia 🔒 | ✔ | — | — | — | ✔ |
 | Reuniones comunales | ✔ | ✔ | ✔ | ✔ | ✔ |
 | Bitácora | ✔ | ✔ | — | — | — |
 | Papelera | — | ✔ | — | — | — |
@@ -172,10 +172,10 @@ Tarjetas según el rol:
 
 | Módulo | Elementos específicos |
 |---|---|
-| **Correspondencia** (HU-02) | Selector Memo/Oficio. Folio sugerido automáticamente con el siguiente número del año; si se repite: alerta "El folio N° X ya existe para oficios de 2026". Botón "Reservar número" (Dirección y Secretaría), con motivo obligatorio (D6). |
-| **Permisos** (HU-03) | Funcionario, fechas de inicio y término, días o medias jornadas, respaldo. Resumen por funcionario: días usados / disponibles en el año. Para Dirección: botones "Aprobar" y "Rechazar" en las solicitudes pendientes, con confirmación (D4). |
+| **Correspondencia** (HU-02) | Selector Memo/Oficio. Folio sugerido automáticamente con el siguiente número del año; si se repite: alerta "El folio N° X ya existe para oficios de 2026". Botón "Reservar número" (Dirección y Secretaría), con motivo obligatorio (D6), en la pantalla "Números reservados". Botón aparte "Registrar documento recibido", que pide el número de origen en lugar del folio. La marca "Documento confidencial" solo la ve quien puede abrir documentos confidenciales. |
+| **Permisos** (HU-03) | Funcionario, fechas de inicio y término, días o medias jornadas, respaldo. Resumen por funcionario: días usados / disponibles en el año. Para Dirección: botones "Aprobar" y "Rechazar" en las solicitudes pendientes, con confirmación (D4); el rechazo pide un motivo. Los días hábiles se sugieren según las fechas y se pueden corregir. |
 | **Citaciones** (HU-04) | Estudiante (búsqueda por nombre o RUN), apoderado (se completa a partir del estudiante), motivo (Conductual, Pedagógico, Administrativo), fecha y hora. El estado (Asistió, No asistió, etc.) se actualiza desde el detalle de la citación, con un selector y confirmación, igual que las demás ediciones. |
-| **Acuerdos** (HU-05) | Franja roja "CONFIDENCIAL" arriba de la pantalla. Búsqueda por nombre o RUN del estudiante. Ámbito y fecha de firma. |
+| **Convivencia** (HU-05) | Franja roja "CONFIDENCIAL" arriba de la pantalla. Tipo (acuerdo, entrevista, expediente o activación de protocolo). Búsqueda por nombre o RUN del estudiante y enlace al historial del estudiante. Ámbito general, sin detalles del caso, y fecha de firma solo en acuerdos y entrevistas. En el menú se llama "Convivencia". |
 | **Reuniones comunales** (HU-06) | Tipo de red, fecha y documento. Lista de compromisos con fecha límite y estado; los vencidos en rojo y los que vencen en menos de 7 días en dorado (plazo propuesto por el equipo). |
 | **Buscador** (HU-07) | Barra de texto + filtros: tipo, rango de fechas, rol emisor, estado, remitente y estudiante. Resultados de todos los tipos en una sola tabla con una insignia del tipo. Solo muestra lo que el usuario puede abrir. |
 | **Bitácora** (HU-08) | Tabla de solo lectura: fecha y hora, usuario, acción y documento. Filtros por usuario, acción y fechas. Para Administración, los documentos confidenciales aparecen como "Documento confidencial #ID", sin título, porque el título puede incluir el nombre de un estudiante (D10). Los registros de gestión de roles (quién creó, modificó, asignó, retiró, solicitó o aprobó un rol) solo aparecen para Dirección. |
