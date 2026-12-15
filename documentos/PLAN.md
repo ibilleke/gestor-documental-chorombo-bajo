@@ -119,7 +119,7 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
 | 4 | Permisos administrativos | HU-03 | Alta | Flujo Pendiente de V°B° → Aprobado/Rechazado; aprueba Dirección (D4); 6 días hábiles por año calendario (D5); alerta de pendientes; días usados y **disponibles** por funcionario (incluye medias jornadas) |
 | 5 | Acuerdos con apoderados / Convivencia | HU-05 | **Alta (prioridad de la directora)** | Siempre confidencial; solo Convivencia y Dirección; búsqueda por nombre o RUN; incluye entrevistas, expedientes y activación de protocolos (D7) |
 | 5 | Citaciones a apoderados | HU-04 | Por determinar | Motivo y estado; adjuntar colilla firmada; cambio de estado con registro en bitácora |
-| 6 | Reuniones comunales | HU-06 | Por determinar | Tipo de red; compromisos con fecha límite y estado; visible para los 5 roles del equipo directivo. Si falta tiempo, es candidato a recortar junto con HU-09 |
+| 6 | Reuniones comunales | HU-06 | Por determinar | Implementado (14-12-2026). Tipo de red; compromisos con fecha límite y estado; visible para los 5 roles del equipo directivo. Si falta tiempo, es candidato a recortar junto con HU-09 |
 | — | Portal de apoderados (**segunda versión**, D14) | HU-09 | — | El apoderado ve solo a sus pupilos (Policy que verifica el vínculo apoderado ↔ estudiante, también por URL); datos del estudiante, citaciones, acuerdos firmados y solicitud de documentos con estado. Mensualidades fuera de alcance (D15). Revisar antes la posible duplicación con Lirmi Familia. |
 | 6 | Mantenedores | — | — | Funcionarios, estudiantes y apoderados (los administra Administración; Secretaría consulta, D11). Hasta la semana 6, los módulos usan los datos ficticios de los seeders |
 
@@ -137,6 +137,15 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
   - La fecha de firma solo existe en acuerdos y entrevistas, y puede quedar pendiente.
   - La bitácora guarda el estudiante de cada acción (registro, descarga, edición), para saber quién accedió a sus datos.
   - El estudiante se elige de una lista. Si la matrícula crece mucho, conviene cambiarla por un buscador.
+- [x] (14-12-2026) **Citaciones (HU-04):** registro, seguimiento del estado, colilla firmada (al registrar o después), listado con filtros y tarjeta en el inicio con las citaciones de los próximos 7 días. Sin envío de avisos (D9). Pruebas en `tests/Feature/CitacionesTest.php`. Criterios del equipo:
+  - El apoderado citado es el que el estudiante tiene al registrar, y se conserva aunque después cambie.
+  - La asistencia (Asistió, No asistió / Justificada) se registra desde el día de la citación. Las citaciones vencidas sin resultado se muestran como "Falta registrar asistencia" en el listado y en el inicio.
+  - Reprogramar exige una nueva fecha futura; la fecha anterior queda en la bitácora con la acción `citacion_estado_cambiado`. La edición corrige la fecha solo mientras la citación está programada, y no cambia el estudiante.
+  - Las citaciones no son confidenciales por defecto; Dirección puede marcarlas.
+- [x] (14-12-2026) **Reuniones comunales (HU-06):** registro del material (minuta, orientaciones o presentación convertida a PDF) con tipo de red y fecha; compromisos con fecha límite que se agregan, marcan como cumplidos o eliminan desde el detalle; pantalla "Compromisos pendientes" y tarjeta en el inicio con los vencidos y los que vencen en 7 días. Pruebas en `tests/Feature/ReunionesComunalesTest.php`. Criterios del equipo:
+  - Registran y editan UTP y Dirección; consultan y descargan los cinco roles directivos (matriz de permisos).
+  - Cada cambio en los compromisos queda en la bitácora como edición de la reunión.
+  - La fecha límite no puede ser anterior a la reunión. Los compromisos de una reunión confidencial o eliminada no se muestran a quien no puede verla.
 - [ ] Validar el formato del RUN chileno (dígito verificador) en estudiantes, apoderados y funcionarios. La regla `RunValido` está creada y probada (14-12-2026); falta usarla en los formularios.
 
 **Criterio de término:** se cumplen todos los criterios de aceptación de HU-02 a HU-06 del BRIEF (HU-09 pasa a una segunda versión).

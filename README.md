@@ -6,7 +6,7 @@ Además, se contempla un acceso acotado para docentes. El portal de apoderados q
 
 Proyecto desarrollado en el marco de la asignatura Clínicas Tecnológicas del Instituto Profesional San Sebastián.
 
-> **Estado:** Fase 4 en curso (módulos de negocio). Entorno de desarrollo completo (Fase 0). Implementada HU-01: inicio de sesión, gestión de usuarios, roles configurables, solicitudes de roles delicados con aprobación de Dirección y bitácora de estas acciones. Incluye el cambio obligatorio de contraseña en el primer ingreso. Implementado el núcleo documental: archivos privados, descarga controlada, confidencialidad y eliminación lógica. Implementados los módulos de Correspondencia (HU-02), Permisos administrativos (HU-03) y Convivencia (HU-05). Los demás módulos aún no tienen pantallas.
+> **Estado:** Fase 4 en curso (módulos de negocio). Entorno de desarrollo completo (Fase 0). Implementada HU-01: inicio de sesión, gestión de usuarios, roles configurables, solicitudes de roles delicados con aprobación de Dirección y bitácora de estas acciones. Incluye el cambio obligatorio de contraseña en el primer ingreso. Implementado el núcleo documental: archivos privados, descarga controlada, confidencialidad y eliminación lógica. Implementados los módulos de Correspondencia (HU-02), Permisos administrativos (HU-03), Citaciones (HU-04), Convivencia (HU-05) y Reuniones comunales (HU-06). Los demás módulos aún no tienen pantallas.
 
 ## Módulos previstos
 
