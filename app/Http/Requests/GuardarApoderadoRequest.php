@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Validation\Validator;
+
 class GuardarApoderadoRequest extends GuardarPersonaRequest
 {
     /**
@@ -15,6 +17,21 @@ class GuardarApoderadoRequest extends GuardarPersonaRequest
             ...$this->reglasComunes('apoderados', 'apoderado'),
             'telefono' => ['nullable', 'string', 'max:20', 'regex:/^\+?\d[\d ]{7,}$/'],
         ];
+    }
+
+    /**
+     * Las citaciones se dirigen al apoderado del estudiante: no puede quedar inactivo con pupilos activos.
+     *
+     * @return list<callable(Validator): void>
+     */
+    public function after(): array
+    {
+        return [function (Validator $validador) {
+            if ($this->has('activo') && ! $this->boolean('activo')
+                && $this->route('apoderado')?->estudiantes()->where('activo', true)->exists()) {
+                $validador->errors()->add('activo', 'Tiene estudiantes activos a su cargo. Cambie primero el apoderado de esos estudiantes o marque sus fichas como inactivas.');
+            }
+        }];
     }
 
     /**

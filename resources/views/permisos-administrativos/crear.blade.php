@@ -5,6 +5,8 @@
         <p class="rounded-xl border border-borde bg-white p-6">
             Su cuenta no está vinculada con una ficha de funcionario. Solicite a Administración que la vincule.
         </p>
+    @elseif (! $funcionarios && ! $propio->activo)
+        <p class="rounded-xl border border-borde bg-white p-6">Su ficha de funcionario está inactiva. Consulte a Administración.</p>
     @else
         <form method="POST" action="{{ route('permisos-administrativos.store') }}" enctype="multipart/form-data" data-pasos
             class="max-w-3xl rounded-xl border border-borde bg-white p-6" novalidate>

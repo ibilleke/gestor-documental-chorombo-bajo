@@ -16,12 +16,11 @@ class ApoderadoController extends Controller
 
     public function index(FiltrarPersonasRequest $request): View
     {
-        $buscar = $request->validated('buscar');
-
         return view('personas.apoderados.index', [
-            'buscar' => $buscar,
+            'buscar' => $request->validated('buscar'),
+            'estado' => $request->estado(),
             'apoderados' => Apoderado::with(['estudiantes' => fn ($pupilos) => $pupilos->orderBy('nombre')])
-                ->when($buscar, fn ($consulta) => $consulta->buscar($buscar))
+                ->tap($request->aplicar(...))
                 ->orderBy('nombre')->orderBy('id')->paginate(20)->withQueryString(),
         ]);
     }

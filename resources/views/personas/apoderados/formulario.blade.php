@@ -13,6 +13,10 @@
         <x-campo nombre="nombre" etiqueta="Nombre completo" :valor="$apoderado->nombre" obligatorio maxlength="255" autocomplete="off" />
         <x-campo nombre="telefono" etiqueta="Teléfono" tipo="tel" :valor="$apoderado->telefono" maxlength="20" autocomplete="off" ayuda="Ej.: +56 9 1234 5678" />
 
+        @if ($apoderado->exists)
+            <x-casilla-activo :valor="$apoderado->activo">Desmárquela si ya no tiene estudiantes en la escuela. No podrá elegirse en registros nuevos, y su historial se conserva.</x-casilla-activo>
+        @endif
+
         <div class="flex flex-wrap gap-3">
             <x-boton>Guardar</x-boton>
             <x-boton variante="secundario" :href="route('personas.apoderados.index')">Cancelar</x-boton>

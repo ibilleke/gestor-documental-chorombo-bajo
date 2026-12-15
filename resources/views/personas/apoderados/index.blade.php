@@ -1,4 +1,4 @@
-<x-listado-personas tipo="apoderados" registrar="Registrar apoderado" :personas="$apoderados" :buscar="$buscar">
+<x-listado-personas tipo="apoderados" registrar="Registrar apoderado" :personas="$apoderados" :buscar="$buscar" :estado="$estado">
     <thead class="bg-suave text-marino">
         <tr>
             <th scope="col" class="px-4 py-3">Nombre</th>
@@ -13,7 +13,7 @@
     <tbody>
         @foreach ($apoderados as $apoderado)
             <tr class="border-t border-borde">
-                <td class="px-4 py-3 font-semibold">{{ $apoderado->nombre }}</td>
+                <td class="px-4 py-3 font-semibold">{{ $apoderado->nombre }} <x-insignia-ficha :activo="$apoderado->activo" /></td>
                 <td class="px-4 py-3 whitespace-nowrap">{{ $apoderado->runFormateado() }}</td>
                 <td class="px-4 py-3 whitespace-nowrap">{{ $apoderado->telefono ?? 'Sin teléfono' }}</td>
                 <td class="px-4 py-3">{{ $apoderado->estudiantes->map(fn ($pupilo) => "{$pupilo->nombre} ({$pupilo->curso})")->join(', ') ?: 'Ninguno' }}</td>

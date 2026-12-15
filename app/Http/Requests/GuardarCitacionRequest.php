@@ -15,7 +15,7 @@ use Illuminate\Validation\Rule;
  */
 class GuardarCitacionRequest extends FormRequest
 {
-    use EligeRolEmisor;
+    use EligePersona, EligeRolEmisor;
 
     protected function tipoDocumento(): TipoDocumento
     {
@@ -40,7 +40,7 @@ class GuardarCitacionRequest extends FormRequest
     public function rules(): array
     {
         $reglas = [
-            'funcionario_id' => ['required', 'integer', 'exists:funcionarios,id'],
+            'funcionario_id' => ['required', 'integer', $this->fichaElegible('funcionarios', $this->documento()?->citacion->funcionario_id)],
             'motivo' => ['required', Rule::enum(MotivoCitacion::class)],
             'confidencial' => $this->user()->can('documentos.ver_confidenciales') ? ['boolean'] : ['prohibited'],
         ];
@@ -52,7 +52,7 @@ class GuardarCitacionRequest extends FormRequest
         }
 
         if (! $this->documento()) {
-            $reglas['estudiante_id'] = ['required', 'integer', 'exists:estudiantes,id'];
+            $reglas['estudiante_id'] = ['required', 'integer', $this->fichaElegible('estudiantes')];
             $reglas['rol_id'] = $this->reglasRolEmisor();
             $reglas['archivo'] = ['bail', 'nullable', new ArchivoPermitido];
         }
@@ -67,7 +67,9 @@ class GuardarCitacionRequest extends FormRequest
     {
         return [
             'estudiante_id.required' => 'Elija el estudiante.',
+            'estudiante_id.exists' => 'Elija un estudiante con ficha activa.',
             'funcionario_id.required' => 'Elija quién cita.',
+            'funcionario_id.exists' => 'Elija un funcionario con ficha activa.',
             'motivo.required' => 'Elija el motivo.',
             'fecha_hora.required' => 'Indique la fecha y la hora.',
             'fecha_hora.after_or_equal' => 'La fecha es demasiado antigua.',

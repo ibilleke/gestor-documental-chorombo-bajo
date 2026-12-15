@@ -1,4 +1,4 @@
-<x-listado-personas tipo="funcionarios" registrar="Registrar funcionario" :personas="$funcionarios" :buscar="$buscar">
+<x-listado-personas tipo="funcionarios" registrar="Registrar funcionario" :personas="$funcionarios" :buscar="$buscar" :estado="$estado">
     <thead class="bg-suave text-marino">
         <tr>
             <th scope="col" class="px-4 py-3">Nombre</th>
@@ -14,7 +14,7 @@
     <tbody>
         @foreach ($funcionarios as $funcionario)
             <tr class="border-t border-borde">
-                <td class="px-4 py-3 font-semibold">{{ $funcionario->nombre }}</td>
+                <td class="px-4 py-3 font-semibold">{{ $funcionario->nombre }} <x-insignia-ficha :activo="$funcionario->activo" /></td>
                 <td class="px-4 py-3 whitespace-nowrap">{{ $funcionario->runFormateado() }}</td>
                 <td class="px-4 py-3">{{ $funcionario->cargo }}</td>
                 <td class="px-4 py-3">{{ str_replace('.', ',', (string) $funcionario->dias_permiso_anuales) }}</td>

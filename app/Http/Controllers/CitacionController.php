@@ -45,7 +45,7 @@ class CitacionController extends Controller
     {
         return view('citaciones.crear', [
             'roles' => $request->user()->rolesCon(TipoDocumento::Citacion->permiso('crear')),
-            'estudiantes' => Estudiante::with('apoderado')->orderBy('nombre')->get(),
+            'estudiantes' => Estudiante::with('apoderado')->elegibles()->orderBy('nombre')->get(),
             'funcionarios' => $this->funcionarios(),
             'propio' => $request->user()->funcionario?->id,
         ]);
@@ -64,7 +64,7 @@ class CitacionController extends Controller
 
         return view('citaciones.editar', [
             'documento' => $documento->load('citacion.estudiante.apoderado'),
-            'funcionarios' => $this->funcionarios(),
+            'funcionarios' => $this->funcionarios($documento->citacion->funcionario_id),
         ]);
     }
 
@@ -87,8 +87,8 @@ class CitacionController extends Controller
     /**
      * @return Collection<int, string>
      */
-    private function funcionarios()
+    private function funcionarios(?int $actual = null): Collection
     {
-        return Funcionario::orderBy('nombre')->get()->mapWithKeys(fn (Funcionario $f) => [$f->id => "{$f->nombre} ({$f->cargo})"]);
+        return Funcionario::elegibles($actual)->orderBy('nombre')->get()->mapWithKeys(fn (Funcionario $f) => [$f->id => "{$f->nombre} ({$f->cargo})"]);
     }
 }

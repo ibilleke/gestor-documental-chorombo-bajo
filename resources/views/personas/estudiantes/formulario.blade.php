@@ -20,6 +20,10 @@
         <x-lista nombre="apoderado_id" etiqueta="Apoderado" vacio="Elija un apoderado" obligatorio :valor="$estudiante->apoderado_id ?? $elegido" :opciones="$apoderados"
             ayuda="Si no aparece, regístrelo primero en Apoderados." />
 
+        @if ($estudiante->exists)
+            <x-casilla-activo :valor="$estudiante->activo">Desmárquela si el estudiante dejó la escuela. No podrá elegirse en registros nuevos, y su historial se conserva.</x-casilla-activo>
+        @endif
+
         <div class="flex flex-wrap gap-3">
             <x-boton>Guardar</x-boton>
             <x-boton variante="secundario" :href="route('personas.estudiantes.index')">Cancelar</x-boton>

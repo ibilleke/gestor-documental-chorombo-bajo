@@ -17,12 +17,11 @@ class EstudianteController extends Controller
 
     public function index(FiltrarPersonasRequest $request): View
     {
-        $buscar = $request->validated('buscar');
-
         return view('personas.estudiantes.index', [
-            'buscar' => $buscar,
+            'buscar' => $request->validated('buscar'),
+            'estado' => $request->estado(),
             'estudiantes' => Estudiante::with('apoderado')
-                ->when($buscar, fn ($consulta) => $consulta->buscar($buscar))
+                ->tap($request->aplicar(...))
                 ->orderBy('nombre')->orderBy('id')->paginate(20)->withQueryString(),
         ]);
     }
@@ -56,7 +55,7 @@ class EstudianteController extends Controller
         return view('personas.estudiantes.formulario', [
             'estudiante' => $estudiante,
             'elegido' => $request->integer('apoderado_id') ?: null,
-            'apoderados' => Apoderado::orderBy('nombre')->get()
+            'apoderados' => Apoderado::elegibles($estudiante->apoderado_id)->orderBy('nombre')->get()
                 ->mapWithKeys(fn (Apoderado $apoderado) => [$apoderado->id => "{$apoderado->nombre} ({$apoderado->runFormateado()})"]),
             'cursos' => ['Prekínder', 'Kínder', ...array_map(fn (int $nivel) => "{$nivel}° básico", range(1, 8))],
         ]);

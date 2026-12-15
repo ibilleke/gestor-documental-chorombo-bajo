@@ -14,7 +14,7 @@ use Illuminate\Validation\Rule;
  */
 class GuardarConvivenciaRequest extends FormRequest
 {
-    use EligeRolEmisor;
+    use EligePersona, EligeRolEmisor;
 
     protected function tipoDocumento(): TipoDocumento
     {
@@ -41,7 +41,7 @@ class GuardarConvivenciaRequest extends FormRequest
         $seFirma = $this->enum('tipo', TipoAcuerdo::class)?->seFirma() ?? false;
         $reglas = [
             'tipo' => ['required', Rule::enum(TipoAcuerdo::class)],
-            'estudiante_id' => ['required', 'integer', 'exists:estudiantes,id'],
+            'estudiante_id' => ['required', 'integer', $this->fichaElegible('estudiantes', $this->documento()?->acuerdoApoderado->estudiante_id)],
             'fecha' => ['required', 'date_format:Y-m-d', 'after_or_equal:2000-01-01', 'before_or_equal:today'],
             'ambito' => ['required', 'string', 'max:100'],
             'fecha_firma' => $seFirma
@@ -65,6 +65,7 @@ class GuardarConvivenciaRequest extends FormRequest
         return [
             'tipo.required' => 'Elija el tipo de registro.',
             'estudiante_id.required' => 'Elija el estudiante.',
+            'estudiante_id.exists' => 'Elija un estudiante con ficha activa.',
             'fecha.before_or_equal' => 'La fecha no puede ser posterior a hoy.',
             'fecha_firma.after_or_equal' => 'La fecha de firma no puede ser anterior a la fecha del documento.',
             'fecha_firma.before_or_equal' => 'La fecha de firma no puede ser posterior a hoy.',

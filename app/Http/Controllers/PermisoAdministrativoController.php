@@ -57,7 +57,7 @@ class PermisoAdministrativoController extends Controller
             'roles' => $request->user()->rolesCon(TipoDocumento::PermisoAdministrativo->permiso('crear')),
             'propio' => $request->user()->funcionario,
             'funcionarios' => $request->user()->can('registrarDeOtros', PermisoAdministrativo::class)
-                ? Funcionario::orderBy('nombre')->get()->mapWithKeys(fn ($f) => [$f->id => "{$f->nombre} ({$f->cargo})"])
+                ? Funcionario::elegibles()->orderBy('nombre')->get()->mapWithKeys(fn ($f) => [$f->id => "{$f->nombre} ({$f->cargo})"])
                 : null,
         ]);
     }

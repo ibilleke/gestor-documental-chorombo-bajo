@@ -61,6 +61,9 @@ class PersonaService
         }
 
         $detalle = 'Campos: '.implode(', ', $visibles);
+        if (in_array('activo', $visibles, true)) {
+            $detalle .= $persona->activo ? '. Estado: inactivo → activo' : '. Estado: activo → inactivo';
+        }
         if (in_array('dias_permiso_anuales', $visibles, true)) {
             $detalle .= ". Días al año: {$anterior['dias_permiso_anuales']} → {$persona->dias_permiso_anuales}";
         }

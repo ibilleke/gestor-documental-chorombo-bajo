@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\TieneEstadoActivo;
 use App\Models\Concerns\TieneRun;
 use Database\Factories\EstudianteFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -12,11 +13,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Table('estudiantes')]
-#[Fillable(['run', 'nombre', 'curso', 'apoderado_id'])]
+#[Fillable(['run', 'nombre', 'activo', 'curso', 'apoderado_id'])]
 class Estudiante extends Model
 {
     /** @use HasFactory<EstudianteFactory> */
-    use HasFactory, TieneRun;
+    use HasFactory, TieneEstadoActivo, TieneRun;
 
     /**
      * @return BelongsTo<Apoderado, $this>

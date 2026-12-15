@@ -22,6 +22,10 @@
                 ayuda="Permite que la persona solicite sus permisos administrativos. Solo se muestran las cuentas sin funcionario asociado." />
         @endif
 
+        @if ($funcionario->exists)
+            <x-casilla-activo :valor="$funcionario->activo">Desmárquela si la persona dejó de trabajar en la escuela. No podrá elegirse en permisos ni citaciones nuevas, y su historial se conserva. Su cuenta de usuario se desactiva por separado, en Usuarios.</x-casilla-activo>
+        @endif
+
         <div class="flex flex-wrap gap-3">
             <x-boton>Guardar</x-boton>
             <x-boton variante="secundario" :href="route('personas.funcionarios.index')">Cancelar</x-boton>

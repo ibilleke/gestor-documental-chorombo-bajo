@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\EstadoPermisoAdministrativo;
+use App\Models\Concerns\TieneEstadoActivo;
 use App\Models\Concerns\TieneRun;
 use Database\Factories\FuncionarioFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -16,11 +17,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Table('funcionarios')]
-#[Fillable(['run', 'nombre', 'cargo', 'dias_permiso_anuales', 'user_id'])]
+#[Fillable(['run', 'nombre', 'activo', 'cargo', 'dias_permiso_anuales', 'user_id'])]
 class Funcionario extends Model
 {
     /** @use HasFactory<FuncionarioFactory> */
-    use HasFactory, TieneRun;
+    use HasFactory, TieneEstadoActivo, TieneRun;
 
     protected function casts(): array
     {

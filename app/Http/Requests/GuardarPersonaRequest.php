@@ -37,6 +37,8 @@ abstract class GuardarPersonaRequest extends FormRequest
         return [
             'run' => ['bail', 'required', new RunValido, Rule::unique($tabla)->ignore($this->route($parametro))],
             'nombre' => ['required', 'string', 'max:255'],
+            // Una ficha nueva siempre queda activa
+            ...($this->route($parametro) ? ['activo' => ['sometimes', 'required', 'boolean']] : []),
         ];
     }
 
@@ -45,6 +47,6 @@ abstract class GuardarPersonaRequest extends FormRequest
      */
     public function messages(): array
     {
-        return ['run.unique' => 'Ya existe una ficha con ese RUN.'];
+        return ['run.unique' => 'Ya existe una ficha con ese RUN. Revise también las fichas inactivas.'];
     }
 }

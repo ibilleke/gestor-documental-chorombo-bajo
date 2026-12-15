@@ -22,7 +22,7 @@
             <tbody>
                 @foreach ($funcionarios as $funcionario)
                     <tr class="border-t border-borde">
-                        <td class="px-4 py-3 font-semibold">{{ $funcionario->nombre }}</td>
+                        <td class="px-4 py-3 font-semibold">{{ $funcionario->nombre }} <x-insignia-ficha :activo="$funcionario->activo" /></td>
                         <td class="px-4 py-3">{{ $funcionario->cargo }}</td>
                         <td class="px-4 py-3">{{ $formato($funcionario->dias_permiso_anuales) }}</td>
                         <td class="px-4 py-3">{{ $formato($funcionario->dias_aprobados) }}</td>

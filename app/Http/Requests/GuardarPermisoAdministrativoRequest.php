@@ -17,7 +17,7 @@ use Illuminate\Validation\Validator;
  */
 class GuardarPermisoAdministrativoRequest extends FormRequest
 {
-    use EligeRolEmisor;
+    use EligePersona, EligeRolEmisor;
 
     protected function tipoDocumento(): TipoDocumento
     {
@@ -53,7 +53,7 @@ class GuardarPermisoAdministrativoRequest extends FormRequest
         ];
 
         if (! $this->documento()) {
-            $reglas['funcionario_id'] = $gestiona ? ['required', 'integer', 'exists:funcionarios,id'] : ['prohibited'];
+            $reglas['funcionario_id'] = $gestiona ? ['required', 'integer', $this->fichaElegible('funcionarios')] : ['prohibited'];
             $reglas['rol_id'] = $this->reglasRolEmisor();
             $reglas['autorizado_por_sostenedor'] = $gestiona ? ['boolean'] : ['prohibited'];
             $reglas['archivo'] = ['bail', 'nullable', 'required_if_accepted:autorizado_por_sostenedor', new ArchivoPermitido];
@@ -88,6 +88,10 @@ class GuardarPermisoAdministrativoRequest extends FormRequest
                 $validador->errors()->add('funcionario_id', 'Su cuenta no está vinculada con una ficha de funcionario. Solicítelo a Administración.');
             }
 
+            if (! $this->documento() && $this->funcionario()?->activo === false) {
+                $validador->errors()->add('funcionario_id', 'Su ficha de funcionario está inactiva. Consulte a Administración.');
+            }
+
             if ($this->boolean('autorizado_por_sostenedor') && ! $this->funcionario()?->user?->tienePermiso('permisos_administrativos.aprobar')) {
                 $validador->errors()->add('autorizado_por_sostenedor', 'Solo los permisos de quien dirige la escuela los autoriza el sostenedor.');
             }
@@ -108,6 +112,7 @@ class GuardarPermisoAdministrativoRequest extends FormRequest
             'dias.min' => 'Indique al menos media jornada (0,5).',
             'dias.multiple_of' => 'Indique días completos o medias jornadas (por ejemplo, 1 o 0,5).',
             'funcionario_id.required' => 'Elija el funcionario.',
+            'funcionario_id.exists' => 'Elija un funcionario con ficha activa.',
             'rol_id.required' => 'Indique con qué rol se emite el documento.',
             'archivo.required_if_accepted' => 'Adjunte el respaldo de la autorización del sostenedor.',
             'archivo.uploaded' => 'No fue posible recibir el archivo. Verifique que no pese más de '.ArchivoPermitido::MAXIMO_MB.' MB e intente nuevamente.',

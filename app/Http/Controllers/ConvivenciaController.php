@@ -59,7 +59,10 @@ class ConvivenciaController extends Controller
     {
         abort_unless($documento->tipo === TipoDocumento::Convivencia, 404);
 
-        return view('convivencia.editar', ['documento' => $documento->load('acuerdoApoderado'), 'estudiantes' => $this->estudiantes()]);
+        return view('convivencia.editar', [
+            'documento' => $documento->load('acuerdoApoderado'),
+            'estudiantes' => $this->estudiantes($documento->acuerdoApoderado->estudiante_id),
+        ]);
     }
 
     public function update(GuardarConvivenciaRequest $request, Documento $documento): RedirectResponse
@@ -72,9 +75,9 @@ class ConvivenciaController extends Controller
     /**
      * @return Collection<int, string>
      */
-    private function estudiantes(): Collection
+    private function estudiantes(?int $actual = null): Collection
     {
-        return Estudiante::orderBy('nombre')->get()
+        return Estudiante::elegibles($actual)->orderBy('nombre')->get()
             ->mapWithKeys(fn (Estudiante $e) => [$e->id => "{$e->nombre} · {$e->runFormateado()} · {$e->curso}"]);
     }
 }
