@@ -251,10 +251,10 @@ Entidades del MER (`mer-v2.html`, actualizado el 22-11-2026 con `users`, permiso
 | `documentos` | Tabla base: tipo, título, fecha, ruta, nombre original y tamaño del archivo (opcional), confidencial, usuario que lo registró, rol emisor, eliminado_en, quién lo eliminó y el motivo |
 | `bitacoras` | Usuario, acción, fecha/hora y el registro afectado: un documento; en la gestión de usuarios y roles, el usuario y el rol involucrados; en el portal de apoderados, el estudiante consultado (por eso el documento es opcional). Marca de registro reservado (solo visible para Dirección) |
 | `correspondencias` | Detalle de memo/oficio (1:1 con documento). Único: clase + folio + año escolar. Un folio reservado todavía no tiene documento. La correspondencia recibida no usa folio: guarda el número de origen |
-| `funcionarios` | Personal que solicita permisos (RUN único, días de permiso por año y cuenta de usuario opcional) |
+| `funcionarios` | Personal que solicita permisos (RUN único, días de permiso por año, cuenta de usuario opcional y si la ficha está activa) |
 | `permisos_administrativos` | Documento, funcionario, fechas, días, estado, motivo del rechazo, autorización del sostenedor, quién resuelve y cuándo |
-| `estudiantes` | RUN único, nombre, curso, apoderado |
-| `apoderados` | RUN único, nombre, teléfono y la cuenta de usuario con que entra al portal (opcional: un apoderado puede no tener cuenta) |
+| `estudiantes` | RUN único, nombre, curso, apoderado y si la ficha está activa |
+| `apoderados` | RUN único, nombre, teléfono y la cuenta de usuario con que entra al portal (opcional: un apoderado puede no tener cuenta), y si la ficha está activa |
 | `solicitudes_documento` | **Segunda versión.** Solicitudes de documentos de un apoderado: apoderado, estudiante, tipo de documento, estado (`Pendiente`, `En proceso`, `Entregada`, `Rechazada`), quién la atiende y fechas (HU-09) |
 | `citaciones` | Documento, estudiante, apoderado citado, funcionario que cita, fecha/hora, motivo, estado |
 | `acuerdos_apoderados` | Documento, estudiante, tipo (acuerdo, entrevista, expediente, activación de protocolo), ámbito, fecha de firma |
@@ -325,7 +325,7 @@ La directora no respondió las preguntas pendientes. Para no detener el desarrol
 | D8 | UTP y acuerdos | UTP no los ve | Confidencialidad |
 | D9 | Citaciones | Registro y seguimiento del estado, sin envío de avisos | Lirmi ya ofrece [comunicación con las familias](https://www.lirmi.com/es-cl/comunicacion_cl) |
 | D10 | Eliminar y restaurar | Elimina el autor o Dirección, con un motivo obligatorio. Administración restaura, sin abrir los confidenciales ni ver sus títulos. Un permiso administrativo no se restaura si sus fechas o días ya se ocuparon con otro. No hay borrado definitivo desde la interfaz | Trazabilidad. Una fuente secundaria indica conservar los registros al menos 5 años |
-| D11 | Funcionarios, estudiantes y apoderados | Los mantiene Administración (y Dirección, por su supervisión transversal). Secretaría consulta. Las fichas no se eliminan | Un solo responsable de los datos |
+| D11 | Funcionarios, estudiantes y apoderados | Los mantiene Administración (y Dirección, por su supervisión transversal). Secretaría consulta. Las fichas no se eliminan: se marcan como inactivas cuando la persona deja la escuela | Un solo responsable de los datos |
 | D12 | Archivos | Solo PDF y Word (máximo 15 MB), revisando extensión y contenido. Las presentaciones y fotos se convierten antes a PDF | [OWASP, subida de archivos](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) y [Laravel, validación](https://laravel.com/docs/13.x/validation) |
 | D13 | Docente | Solicita sus permisos administrativos y ve los propios. Los de los asistentes sin cuenta los registra Administración | Acceso mínimo |
 | D14 | Portal de apoderados (HU-09) | Pasa a una **segunda versión**. Se conservan el rol y el modelo de datos previsto | Una sola persona desarrolla, hay datos de menores y Lirmi cubre parte de la función |
