@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ApoderadoController;
+use App\Http\Controllers\BitacoraController;
+use App\Http\Controllers\BuscadorController;
 use App\Http\Controllers\CitacionController;
 use App\Http\Controllers\ClaveController;
 use App\Http\Controllers\ConvivenciaController;
@@ -9,6 +11,7 @@ use App\Http\Controllers\DocumentoController;
 use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\FuncionarioController;
 use App\Http\Controllers\PanelController;
+use App\Http\Controllers\PapeleraController;
 use App\Http\Controllers\PermisoAdministrativoController;
 use App\Http\Controllers\ReunionComunalController;
 use App\Http\Controllers\RolController;
@@ -17,6 +20,7 @@ use App\Http\Controllers\SolicitudRolController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Middleware\AsegurarCuentaActiva;
 use App\Http\Middleware\ExigirCambioClave;
+use App\Models\Documento;
 use App\Models\PermisoAdministrativo;
 use App\Models\Rol;
 use App\Models\SolicitudRol;
@@ -39,6 +43,14 @@ Route::middleware(['auth', 'auth.session', AsegurarCuentaActiva::class])->group(
 
 Route::middleware(['auth', 'auth.session', AsegurarCuentaActiva::class, ExigirCambioClave::class])->group(function () {
     Route::get('/panel', PanelController::class)->name('panel');
+
+    Route::get('/buscador', BuscadorController::class)->name('buscador.index')->can('viewAny', Documento::class);
+    Route::get('/bitacora', BitacoraController::class)->name('bitacora.index')->can('bitacora.ver');
+
+    Route::prefix('papelera')->name('papelera.')->controller(PapeleraController::class)->group(function () {
+        Route::get('/', 'index')->name('index')->can('papelera.ver');
+        Route::put('/{id}/restaurar', 'restaurar')->name('restaurar')->can('papelera.restaurar')->whereNumber('id');
+    });
 
     Route::prefix('documentos/{documento}')->name('documentos.')->controller(DocumentoController::class)->group(function () {
         Route::get('/', 'show')->name('show')->can('view', 'documento');

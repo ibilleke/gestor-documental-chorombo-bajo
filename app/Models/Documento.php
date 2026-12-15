@@ -33,6 +33,7 @@ class Documento extends Model
             'tipo' => TipoDocumento::class,
             'fecha' => 'date',
             'confidencial' => 'boolean',
+            'eliminado_en' => 'datetime',
         ];
     }
 
@@ -74,8 +75,42 @@ class Documento extends Model
     }
 
     /**
-     * Tamaño del archivo en KB o MB, con coma decimal.
+     * Filtros del buscador general. Se combinan entre sí.
+     *
+     * @param  Builder<Documento>  $consulta
+     * @param  array<string, string>  $filtros
      */
+    #[Scope]
+    protected function filtrar(Builder $consulta, array $filtros): void
+    {
+        $patron = fn (string $texto) => '%'.addcslashes($texto, '%_\\').'%';
+
+        // Cada palabra debe aparecer en el título o en los datos propios del módulo, en cualquier orden
+        foreach (preg_split('/\s+/u', $filtros['texto'] ?? '', flags: PREG_SPLIT_NO_EMPTY) as $palabra) {
+            $consulta->where(fn (Builder $q) => $q
+                ->whereLike('titulo', $patron($palabra))
+                ->orWhereHas('correspondencia', fn (Builder $c) => $c
+                    ->whereAny(['materia', 'emisor', 'destinatario', 'numero_origen', 'folio'], 'like', $patron($palabra)))
+                ->orWhereHas('acuerdoApoderado', fn (Builder $a) => $a->whereLike('ambito', $patron($palabra))));
+        }
+
+        $consulta
+            ->when($filtros['tipo'] ?? null, fn (Builder $q, string $tipo) => $q->where('tipo', $tipo))
+            ->when($filtros['desde'] ?? null, fn (Builder $q, string $desde) => $q->where('fecha', '>=', $desde))
+            ->when($filtros['hasta'] ?? null, fn (Builder $q, string $hasta) => $q->where('fecha', '<=', $hasta))
+            ->when($filtros['rol_id'] ?? null, fn (Builder $q, string $rol) => $q->where('rol_id', $rol))
+            ->when($filtros['estado'] ?? null, fn (Builder $q, string $estado) => $q->where(fn (Builder $e) => $e
+                ->whereRelation('permisoAdministrativo', 'estado', $estado)
+                ->orWhereRelation('citacion', 'estado', $estado)))
+            ->when($filtros['remitente'] ?? null, fn (Builder $q, string $remitente) => $q->where(fn (Builder $r) => $r
+                ->whereRelation('correspondencia', 'emisor', 'like', $patron($remitente))
+                ->orWhereRelation('permisoAdministrativo.funcionario', 'nombre', 'like', $patron($remitente))
+                ->orWhereRelation('citacion.funcionario', 'nombre', 'like', $patron($remitente))))
+            ->when($filtros['estudiante'] ?? null, fn (Builder $q, string $estudiante) => $q->where(fn (Builder $e) => $e
+                ->whereHas('citacion.estudiante', fn (Builder $c) => $c->buscar($estudiante))
+                ->orWhereHas('acuerdoApoderado.estudiante', fn (Builder $a) => $a->buscar($estudiante))));
+    }
+
     /**
      * Estudiante al que se refiere el documento, en los módulos que tienen uno.
      */
@@ -88,6 +123,9 @@ class Documento extends Model
         };
     }
 
+    /**
+     * Tamaño del archivo en KB o MB, con coma decimal.
+     */
     public function tamanoLegible(): string
     {
         return $this->tamano_kb < 1024
@@ -111,6 +149,16 @@ class Documento extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Usuario que lo envió a la papelera.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function eliminador(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'eliminado_por');
     }
 
     /**

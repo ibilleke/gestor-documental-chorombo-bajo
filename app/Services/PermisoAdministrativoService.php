@@ -110,6 +110,20 @@ class PermisoAdministrativoService
     }
 
     /**
+     * Un permiso rechazado no ocupa días ni fechas. Los demás deben tener cupo, igual que al solicitarlos.
+     */
+    public function validarRestauracion(PermisoAdministrativo $permiso): void
+    {
+        if ($permiso->estado !== EstadoPermisoAdministrativo::Rechazado) {
+            $this->validarDisponibilidad($permiso->funcionario, [
+                'fecha_inicio' => $permiso->fecha_inicio->toDateString(),
+                'fecha_termino' => $permiso->fecha_termino->toDateString(),
+                'dias' => $permiso->dias,
+            ]);
+        }
+    }
+
+    /**
      * Número de días con coma decimal y sin ceros sobrantes: 1, 0,5.
      */
     public static function formatear(float $dias): string

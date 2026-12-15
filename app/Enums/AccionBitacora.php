@@ -15,6 +15,7 @@ enum AccionBitacora: string
     case DocumentoArchivoAdjuntado = 'documento_archivo_adjuntado';
     case DocumentoDescargado = 'documento_descargado';
     case DocumentoEliminado = 'documento_eliminado';
+    case DocumentoRestaurado = 'documento_restaurado';
     case PermisoAprobado = 'permiso_aprobado';
     case PermisoRechazado = 'permiso_rechazado';
     case FolioReservado = 'folio_reservado';
@@ -52,6 +53,7 @@ enum AccionBitacora: string
             self::PersonaEditada,
             self::DocumentoArchivoAdjuntado,
             self::DocumentoDescargado,
+            self::DocumentoRestaurado,
             self::DocumentoEliminado => false,
             default => true,
         };

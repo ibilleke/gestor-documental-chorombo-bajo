@@ -9,12 +9,15 @@
 
     $menu = array_filter([
         ['Inicio', 'panel', 'panel', true],
+        ['Buscador', 'buscador.index', 'buscador.*', auth()->user()->can('viewAny', App\Models\Documento::class)],
         ['Correspondencia', 'correspondencia.index', 'correspondencia.*', auth()->user()->can('correspondencia.ver')],
         ['Citaciones', 'citaciones.index', 'citaciones.*', auth()->user()->can('citaciones.ver')],
         ['Convivencia', 'convivencia.index', 'convivencia.*', auth()->user()->can('acuerdos.ver')],
         ['Reuniones comunales', 'reuniones.index', 'reuniones.*', auth()->user()->can('reuniones.ver')],
         ['Permisos administrativos', 'permisos-administrativos.index', 'permisos-administrativos.*', auth()->user()->can('viewAny', App\Models\PermisoAdministrativo::class)],
         ['Personas', 'personas.estudiantes.index', 'personas.*', auth()->user()->can('personas.ver')],
+        ['Bitácora', 'bitacora.index', 'bitacora.*', auth()->user()->can('bitacora.ver')],
+        ['Papelera', 'papelera.index', 'papelera.*', auth()->user()->can('papelera.ver')],
         ['Usuarios', 'usuarios.index', 'usuarios.*', auth()->user()->can('viewAny', App\Models\User::class)],
         ['Roles', 'roles.index', 'roles.*', auth()->user()->can('viewAny', App\Models\Rol::class)],
         ['Solicitudes de rol', 'solicitudes-rol.index', 'solicitudes-rol.*', $puedeResolver],
@@ -34,6 +37,14 @@
             <span class="font-semibold">Gestor Documental · Escuela Básica G733 Chorombo Bajo</span>
 
             <div class="flex flex-wrap items-center gap-4 text-sm">
+                @can('viewAny', App\Models\Documento::class)
+                    <form method="GET" action="{{ route('buscador.index') }}" role="search" class="flex">
+                        <label for="busqueda-rapida" class="sr-only">Buscar documentos</label>
+                        <input id="busqueda-rapida" name="texto" type="search" maxlength="100" placeholder="Buscar documentos" autocomplete="off"
+                            class="min-h-9 w-44 rounded-l-md bg-white px-3 text-texto focus:outline-3 focus:outline-offset-2 focus:outline-white">
+                        <button type="submit" class="min-h-9 rounded-r-md border-2 border-white px-3 font-semibold hover:bg-white hover:text-marino focus:outline-3 focus:outline-offset-2 focus:outline-white">Buscar</button>
+                    </form>
+                @endcan
                 @if ($permisosPendientes > 0)
                     <a href="{{ route('permisos-administrativos.index', ['estado' => App\Enums\EstadoPermisoAdministrativo::Pendiente->value]) }}" class="rounded-md bg-advertencia-fondo px-3 py-1.5 font-semibold text-advertencia hover:underline">
                         Permisos pendientes de V°B°: {{ $permisosPendientes }}

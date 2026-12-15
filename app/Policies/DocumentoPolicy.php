@@ -13,19 +13,31 @@ use App\Models\User;
 class DocumentoPolicy
 {
     /**
+     * El buscador general es para quien consulta al menos un módulo. Docentes y apoderados no lo usan (DESIGN §4).
+     */
+    public function viewAny(User $usuario): bool
+    {
+        return array_any(TipoDocumento::cases(), fn (TipoDocumento $tipo) => $usuario->tienePermiso($tipo->permiso('ver')));
+    }
+
+    /**
+     * El título de un documento confidencial puede incluir el nombre de un estudiante (BRIEF §15, D10).
+     * Se usa en la bitácora y en la papelera, que también muestran documentos eliminados.
+     */
+    public function verTitulo(User $usuario, Documento $documento): bool
+    {
+        // Convivencia es confidencial por definición: la protege su propio permiso sensible, acuerdos.ver.
+        // En los demás tipos, la marca exige además el permiso general.
+        return ! $documento->confidencial
+            || $usuario->tienePermiso($documento->tipo === TipoDocumento::Convivencia ? 'acuerdos.ver' : 'documentos.ver_confidenciales');
+    }
+
+    /**
      * Incluye la descarga del archivo.
      */
     public function view(User $usuario, Documento $documento): bool
     {
-        if ($documento->trashed()) {
-            return false;
-        }
-
-        // Convivencia es confidencial por definición: la protege su propio permiso sensible, acuerdos.ver.
-        // En los demás tipos, la marca exige además el permiso general.
-        if ($documento->confidencial
-            && $documento->tipo !== TipoDocumento::Convivencia
-            && ! $usuario->tienePermiso('documentos.ver_confidenciales')) {
+        if ($documento->trashed() || ! $this->verTitulo($usuario, $documento)) {
             return false;
         }
 

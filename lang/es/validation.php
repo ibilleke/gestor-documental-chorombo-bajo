@@ -195,6 +195,9 @@ return [
     */
 
     'attributes' => [
+        'accion' => 'acción',
+        'estado' => 'estado',
+        'remitente' => 'remitente',
         'apoderado_id' => 'apoderado',
         'buscar' => 'nombre o RUN',
         'cargo' => 'cargo',
