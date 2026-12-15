@@ -19,6 +19,7 @@
 
     @includeWhen($citaciones, 'citaciones.tarjeta')
     @includeWhen($compromisos->isNotEmpty(), 'reuniones.tarjeta')
+    @includeWhen($ultimos, 'documentos.tarjeta', $ultimos ?? [])
 
     @if ($saldo)
         <x-saldo-permisos :saldo="$saldo" titulo="Mis días de permiso en {{ today()->year }}" class="mb-6" />
@@ -26,6 +27,9 @@
 
     {{-- Las tarjetas de cada módulo documental se agregan junto con su módulo (DESIGN §5.2) --}}
     <div class="flex flex-wrap gap-3">
+        @can('viewAny', App\Models\Documento::class)
+            <x-boton variante="secundario" :href="route('buscador.index')">Buscar documento</x-boton>
+        @endcan
         @can('acuerdos.crear')
             <x-boton variante="secundario" :href="route('convivencia.create')">Registrar en Convivencia</x-boton>
         @endcan

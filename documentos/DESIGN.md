@@ -142,9 +142,9 @@ El apoderado no usa el menú del equipo directivo, sino un portal propio, más s
 ### 5.2 Inicio (panel)
 Tarjetas según el rol:
 - **Dirección:** además, solicitudes de rol pendientes de aprobación (con número y acceso directo a "Aprobar"/"Rechazar").
-- **Dirección / Administración:** permisos pendientes de V°B° (con número) y últimos documentos cargados (solo los que el usuario puede ver; para Administración, permisos y reuniones).
+- **Dirección / Administración:** permisos pendientes de V°B° (con número) y los 5 últimos documentos registrados (solo los que el usuario puede ver; para Administración, permisos y reuniones). La tarjeta aparece a quien puede consultar la bitácora.
 - **Secretaría:** próximo folio disponible de memo y de oficio, citaciones programadas para esta semana.
-- **Convivencia:** citaciones programadas, últimos acuerdos.
+- **Convivencia:** citaciones programadas y los 5 últimos registros de su módulo.
 - **UTP:** compromisos de reuniones comunales próximos a vencer.
 - Todos: botones grandes "Registrar documento" para los tipos que sus roles pueden cargar, y "Buscar documento".
 
