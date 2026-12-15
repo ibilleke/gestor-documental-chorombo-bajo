@@ -226,39 +226,16 @@ chmod 700 /var/respaldos/gestor-documental
 
 ### 5.3 Programa de respaldo
 
-Guardar como `/usr/local/sbin/respaldar-gestor` y darle permiso con `chmod 700`:
+El programa está en [scripts/respaldar.sh](../scripts/respaldar.sh). Se copia fuera de la carpeta de la plataforma, para que solo `root` pueda modificarlo:
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-umask 077
-
-APLICACION=${APLICACION:-/srv/gestor-documental}
-DESTINO=${DESTINO:-/var/respaldos/gestor-documental}
-CREDENCIALES=${CREDENCIALES:-/root/gestor-respaldo.cnf}
-FRASE=${FRASE:-/root/gestor-respaldo.clave}
-BASE=${BASE:-gestor_documental}
-DIAS=${DIAS:-30}
-
-nombre="respaldo_$(date +%Y-%m-%d_%H%M).tar.gz.gpg"
-trabajo=$(mktemp -d)
-trap 'rm -rf "$trabajo"' EXIT
-
-# Primero la base y después los archivos: así, todo documento registrado tiene su archivo en el respaldo
-mysqldump --defaults-extra-file="$CREDENCIALES" --single-transaction --no-tablespaces "$BASE" > "$trabajo/base.sql"
-tar -C "$APLICACION/storage/app/private" -cf "$trabajo/documentos.tar" documentos
-
-tar -C "$trabajo" -czf - base.sql documentos.tar |
-    gpg --batch --pinentry-mode loopback --passphrase-file "$FRASE" --symmetric --cipher-algo AES256 -o "$DESTINO/$nombre"
-
-cd "$DESTINO"
-sha256sum "$nombre" > "$nombre.sha256"
-find . -maxdepth 1 -name 'respaldo_*' -mtime "+$DIAS" -delete
-echo "Respaldo creado: $DESTINO/$nombre"
+install -o root -g root -m 700 /srv/gestor-documental/scripts/respaldar.sh /usr/local/sbin/respaldar-gestor
 ```
 
+Crea un archivo cifrado con la base y los documentos, guarda su suma de verificación y elimina los que superan los 30 días. Las rutas y el plazo se pueden cambiar con las variables del comienzo.
+
 - `--single-transaction` obtiene una copia coherente sin detener la plataforma. No se debe actualizar la plataforma mientras se respalda.
-- Si la carpeta `documentos` aún no existe (ningún archivo cargado), el programa termina con error y no crea el respaldo.
+- Un archivo terminado en `.parcial` es un respaldo que se interrumpió: no sirve para restaurar.
 - El programa usa espacio temporal equivalente al tamaño de los documentos.
 
 ### 5.4 Ejecución diaria
