@@ -33,9 +33,9 @@ Los archivos adjuntos pueden contener otros datos personales que la plataforma n
 | Seguridad | Art. 14 quinquies; Ley 19.628, art. 11 | Parcial | Hay control de acceso, bitácora y pruebas de seguridad. Faltan HTTPS, respaldos con prueba de restauración y cifrado del disco del servidor (Fase 7) |
 | Trazabilidad del acceso a datos de menores | Arts. 14 quinquies y 16 quáter | Cumple | **B1, resuelta el 14-12-2026.** La bitácora registra cada descarga y cada consulta en pantalla de un documento confidencial, con el usuario y el estudiante. Los listados y el buscador, que muestran títulos, no se registran |
 | Plazo de conservación y supresión | Art. 3 c) y 7; Ley 19.628, art. 6 | No cumple | **B2.** No hay plazos definidos ni forma de suprimir o anonimizar: las fichas y la papelera se conservan sin límite |
-| Información al titular | Art. 3 g) y 14 ter | No cumple | **B3.** No hay política de tratamiento publicada |
-| Atención de derechos | Arts. 4 a 11 y 23; Ley 19.628, arts. 12 y 16 | No cumple | **B4.** No hay un canal ni un procedimiento. Reunir los datos de una persona se hace módulo por módulo |
-| Aviso de vulneraciones | Art. 14 sexies | No cumple | **B5.** No hay procedimiento. El aviso a los titulares es obligatorio si hay datos sensibles o de menores de 14 años |
+| Información al titular | Art. 3 g) y 14 ter | En preparación | **B3.** Página desarrollada el 14-12-2026, en borrador. Faltan los datos del establecimiento y la revisión jurídica; hasta entonces no se muestra en producción |
+| Atención de derechos | Arts. 4 a 11 y 23; Ley 19.628, arts. 12 y 16 | En preparación | **B4.** Procedimiento propuesto en [PROCEDIMIENTOS_DATOS.md](PROCEDIMIENTOS_DATOS.md). Faltan el responsable y el correo. Reunir los datos de una persona se hace módulo por módulo |
+| Aviso de vulneraciones | Art. 14 sexies | En preparación | **B5.** Procedimiento propuesto en [PROCEDIMIENTOS_DATOS.md](PROCEDIMIENTOS_DATOS.md). Falta designar a los responsables. El aviso a los titulares es obligatorio si hay datos sensibles o de menores de 14 años |
 | Contrato con el proveedor de alojamiento | Art. 15 bis; Ley 19.628, art. 8 | Pendiente | **B6.** Depende del hosting (Fase 7) |
 | Registro de bancos de datos de organismos públicos | Ley 19.628, art. 22 | Pendiente | **B7.** Si el sostenedor es un organismo público, debe inscribir el banco de datos en el Registro Civil. La Ley 21.719 elimina este registro antes de entrar en vigencia |
 
@@ -43,7 +43,7 @@ La Ley 21.719 no obliga a llevar un registro de actividades de tratamiento, y de
 
 ## 4. Propuestas
 
-Ninguna está decidida: **[A definir]**.
+Ninguna está decidida: **[A definir]**. B3, B4 y B5 tienen una propuesta preparada, que el establecimiento debe validar.
 
 | Brecha | Propuesta | Tipo | Cuándo |
 |---|---|---|---|
@@ -53,6 +53,15 @@ Ninguna está decidida: **[A definir]**.
 | B5 | Procedimiento de una página: quién evalúa, a quién se avisa y qué se registra. La ley no fija horas: exige avisar sin dilaciones indebidas | Procedimiento | Con el manual técnico (Fase 7) |
 | B6 | Contrato que indique objeto, duración, finalidad, tipos de datos, titulares, subcontratación y devolución o supresión de los datos. Preferir servidores en Chile, para no depender de las reglas de transferencia internacional (arts. 27 a 29) | Contrato | Al elegir el hosting |
 | B7 | Consultar al sostenedor si corresponde la inscripción | Trámite | Antes de usar datos reales |
+
+### Cómo publicar la página (B3)
+
+La página está en `/proteccion-de-datos`. Después de la revisión jurídica del texto:
+
+1. Completar en el archivo `.env` del servidor `DATOS_FECHA`, `DATOS_RESPONSABLE`, `DATOS_REPRESENTANTE`, `DATOS_DOMICILIO`, `DATOS_CORREO`, `DATOS_CONSERVACION` y `DATOS_ALOJAMIENTO`.
+2. Definir `DATOS_PUBLICADA=true` y ejecutar `php artisan config:cache`.
+
+Si falta un dato, la página no se publica. Si cambia el texto, se actualizan la versión en `config/proteccion_datos.php` y la fecha.
 
 ## 5. Puntos que requieren revisión jurídica
 

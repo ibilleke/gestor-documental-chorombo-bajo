@@ -59,7 +59,7 @@ class SeguridadTest extends TestCase
     {
         return collect(Route::getRoutes()->getRoutes())
             ->filter(fn (Ruta $ruta) => str_starts_with($ruta->getActionName(), 'App\\')
-                && ! in_array($ruta->getName(), ['login', 'login.store'], true))
+                && ! in_array($ruta->getName(), ['login', 'login.store', 'proteccion-datos'], true))
             ->values()->all();
     }
 

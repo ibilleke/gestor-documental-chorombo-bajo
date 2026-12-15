@@ -43,5 +43,8 @@
         </form>
 
         <p class="mt-5 text-center text-sm text-ayuda">¿Problemas para ingresar? Contactar a Administración.</p>
+        @if (App\Support\ProteccionDatos::visible())
+            <p class="mt-2 text-center text-sm"><a href="{{ route('proteccion-datos') }}" class="text-primario underline">Protección de datos personales</a></p>
+        @endif
     </div>
 </x-layouts.guest>

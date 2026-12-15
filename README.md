@@ -331,6 +331,7 @@ Para la prueba de usabilidad con personas, `PruebaUsabilidadSeeder` carga docume
 | [documentos/PLAN.md](documentos/PLAN.md) | Fases, cronograma, decisiones técnicas, pendientes y riesgos |
 | [documentos/DESIGN.md](documentos/DESIGN.md) | Diseño de la interfaz: usuarios, pantallas, componentes, estilo y textos |
 | [documentos/PROTECCION_DATOS.md](documentos/PROTECCION_DATOS.md) | Revisión de cumplimiento de las leyes de protección de datos, brechas y puntos por consultar |
+| [documentos/PROCEDIMIENTOS_DATOS.md](documentos/PROCEDIMIENTOS_DATOS.md) | Propuesta de procedimientos para solicitudes de titulares e incidentes de seguridad |
 | [documentos/PRUEBA_USABILIDAD.md](documentos/PRUEBA_USABILIDAD.md) | Pauta, tareas y hoja de registro de la prueba de usabilidad |
 
 ## Seguridad y protección de datos

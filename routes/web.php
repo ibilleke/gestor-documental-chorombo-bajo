@@ -13,6 +13,7 @@ use App\Http\Controllers\FuncionarioController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PapeleraController;
 use App\Http\Controllers\PermisoAdministrativoController;
+use App\Http\Controllers\ProteccionDatosController;
 use App\Http\Controllers\ReunionComunalController;
 use App\Http\Controllers\RolController;
 use App\Http\Controllers\SesionController;
@@ -29,6 +30,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/panel');
+
+Route::get('/proteccion-de-datos', ProteccionDatosController::class)->name('proteccion-datos');
 
 Route::middleware('guest')->group(function () {
     Route::get('/iniciar-sesion', [SesionController::class, 'create'])->name('login');

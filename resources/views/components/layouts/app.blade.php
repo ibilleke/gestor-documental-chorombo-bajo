@@ -116,6 +116,12 @@
                 @endif
 
                 {{ $slot }}
+
+                @if (App\Support\ProteccionDatos::visible())
+                    <footer class="mt-10 border-t border-borde pt-4 text-sm">
+                        <a href="{{ route('proteccion-datos') }}" class="text-primario underline">Protección de datos personales</a>
+                    </footer>
+                @endif
             </div>
         </main>
     </div>
