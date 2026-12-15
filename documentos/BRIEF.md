@@ -90,7 +90,7 @@ Cambio de alcance (21-11-2026): docentes y apoderados pasan a ser usuarios de la
   - **Registro reservado:** cada creación o modificación de rol, solicitud, aprobación, rechazo, asignación y retiro queda en la bitácora con quién lo hizo y cuándo. Estos registros **solo los ve Dirección**; Administración no los ve, aunque tenga acceso al resto de la bitácora.
   - La aprobación debe ser rápida y simple para Dirección (aviso de pendientes y botones Aprobar/Rechazar), sin perder seguridad. Su diseño detallado se define más adelante (DESIGN §5).
 - **Acceso de apoderados:** además del rol, las Policies verifican el vínculo entre el apoderado y el estudiante. Un apoderado ve **únicamente** a los estudiantes registrados como sus pupilos. Cada estudiante tiene un apoderado, y un apoderado puede tener varios pupilos, a quienes ve en la misma cuenta.
-- **Vínculo entre cuenta y apoderado:** el rol Apoderado es no delicado, pero vincular una cuenta con un apoderado da acceso a datos de menores. Por eso cada vínculo, y cada cambio de apoderado de un estudiante, queda en la bitácora reservada a Dirección, y nadie puede vincular su propia cuenta como apoderado. Estos vínculos requieren la aprobación de Dirección (D3).
+- **Vínculo entre cuenta y apoderado:** el rol Apoderado es no delicado, pero vincular una cuenta con un apoderado da acceso a datos de menores. Por eso cada vínculo, y cada cambio de apoderado de un estudiante, queda en la bitácora reservada a Dirección, y nadie puede vincular su propia cuenta como apoderado. Tampoco se puede vincular ni desvincular la propia cuenta en una ficha de funcionario, porque ese vínculo impide aprobar los permisos propios. Estos vínculos requieren la aprobación de Dirección (D3).
 
 Nota: los "documentos pedagógicos" de UTP y los "casos de convivencia" vienen de la ficha, pero no están entre los 6 tipos de documento del alcance. Los casos de convivencia se incluyen como tipos de HU-05 (D7); los documentos pedagógicos quedan fuera de esta versión.
 
@@ -201,9 +201,9 @@ La prioridad viene de la matriz de necesidades del Avance 1, actualizada despué
 - Filtro "rol emisor" (decidido el 21-11-2026): cada documento guarda el rol con que se emitió. Si quien lo registra tiene un solo rol habilitado para cargar ese tipo, se asigna automáticamente; si tiene varios, el formulario le pide elegir con cuál lo emite. El rol emisor no cambia aunque la persona deje ese rol después.
 
 **HU-08 — Bitácora**
-- Registro automático de: usuario, acción (subir, editar, descargar, eliminar), documento y fecha/hora. El diagrama de flujo agrega también los accesos denegados.
-- Pueden ver la bitácora: Administración y Dirección. Para Administración, los documentos confidenciales aparecen sin título (D10, ver DESIGN §5.6). Los registros de gestión de roles solo los ve Dirección (§5).
-- Eliminación con confirmación; los documentos van a una **papelera** (borrado lógico) accesible solo por Administración.
+- Registro automático de: usuario, acción (subir, editar, descargar, eliminar), documento y fecha/hora. El diagrama de flujo agrega también los accesos denegados. De los documentos confidenciales se registra además cada consulta en pantalla (14-12-2026).
+- Pueden ver la bitácora: Administración y Dirección. Para Administración, los documentos confidenciales aparecen sin título, detalle ni motivo de eliminación (D10, ver DESIGN §5.6). Los registros de gestión de roles solo los ve Dirección (§5).
+- Eliminación con confirmación; los documentos van a una **papelera** (borrado lógico) accesible para Administración y, por su supervisión transversal, para Dirección.
 - Entrevista: se identificó la necesidad de **recuperar documentos eliminados por error**, así que la papelera debe permitir restaurarlos. La restauración también queda en la bitácora (propuesta del equipo).
 
 **HU-09 — Portal de apoderados** (agregada el 21-11-2026; **segunda versión**, D14)
@@ -275,7 +275,7 @@ Entidades del MER (`mer-v2.html`, actualizado el 22-11-2026 con `users`, permiso
 
 Frontend: Blade (confirmado) + Tailwind CSS 4 (decidido el 21-11-2026, PLAN §5). Gestor de paquetes de JavaScript: pnpm (decidido). El diseño de pantallas y componentes está en [DESIGN.md](DESIGN.md).
 
-Entorno de desarrollo (completado el 22-11-2026, PLAN §5): instalación manual de PHP, Composer y MySQL, sin Herd. Versiones instaladas: **Laravel Framework 13.43.0**, **PHP 8.5.12**, Composer 2.11.2, **MySQL Community Server 8.4.13 LTS**, Node.js 26.13.1 LTS, pnpm 12.21.0, Tailwind CSS 4.3.5 y Git 2.56.1. Iconos: Heroicons v2.2.0, copiados como SVG sin instalar paquetes.
+Entorno de desarrollo (completado el 22-11-2026, PLAN §5): instalación manual de PHP, Composer y MySQL, sin Herd. Versiones instaladas: **Laravel Framework 13.46.0** (actualizado desde 13.43.0 el 14-12-2026), **PHP 8.5.12**, Composer 2.11.2, **MySQL Community Server 8.4.13 LTS**, Node.js 26.13.1 LTS, pnpm 12.21.0, Tailwind CSS 4.3.5 y Git 2.56.1. Iconos: Heroicons v2.2.0, copiados como SVG sin instalar paquetes.
 
 Pendiente de definir: hosting (servidor de la Corporación Municipal u otro), estrategia de respaldos.
 
@@ -324,8 +324,8 @@ La directora no respondió las preguntas pendientes. Para no detener el desarrol
 | D7 | Alcance de Convivencia | HU-05 se amplía con un tipo: acuerdo, entrevista, expediente o activación de protocolo. Todo es confidencial. Los protocolos generales no se registran aquí, porque no son reservados | Prioridad de la directora; confidencialidad exigida por la [Ley 21.809](https://actualidadjuridica.doe.cl/ley-sobre-convivencia-buen-trato-y-bienestar-escolar/) |
 | D8 | UTP y acuerdos | UTP no los ve | Confidencialidad |
 | D9 | Citaciones | Registro y seguimiento del estado, sin envío de avisos | Lirmi ya ofrece [comunicación con las familias](https://www.lirmi.com/es-cl/comunicacion_cl) |
-| D10 | Eliminar y restaurar | Elimina el autor o Dirección, con un motivo obligatorio. Administración restaura, sin abrir los confidenciales ni ver sus títulos. No hay borrado definitivo desde la interfaz | Trazabilidad. Una fuente secundaria indica conservar los registros al menos 5 años |
-| D11 | Funcionarios, estudiantes y apoderados | Los mantiene Administración. Secretaría consulta | Un solo responsable de los datos |
+| D10 | Eliminar y restaurar | Elimina el autor o Dirección, con un motivo obligatorio. Administración restaura, sin abrir los confidenciales ni ver sus títulos. Un permiso administrativo no se restaura si sus fechas o días ya se ocuparon con otro. No hay borrado definitivo desde la interfaz | Trazabilidad. Una fuente secundaria indica conservar los registros al menos 5 años |
+| D11 | Funcionarios, estudiantes y apoderados | Los mantiene Administración (y Dirección, por su supervisión transversal). Secretaría consulta. Las fichas no se eliminan | Un solo responsable de los datos |
 | D12 | Archivos | Solo PDF y Word (máximo 15 MB), revisando extensión y contenido. Las presentaciones y fotos se convierten antes a PDF | [OWASP, subida de archivos](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) y [Laravel, validación](https://laravel.com/docs/13.x/validation) |
 | D13 | Docente | Solicita sus permisos administrativos y ve los propios. Los de los asistentes sin cuenta los registra Administración | Acceso mínimo |
 | D14 | Portal de apoderados (HU-09) | Pasa a una **segunda versión**. Se conservan el rol y el modelo de datos previsto | Una sola persona desarrolla, hay datos de menores y Lirmi cubre parte de la función |
@@ -335,12 +335,12 @@ La directora no respondió las preguntas pendientes. Para no detener el desarrol
 | D18 | Sostenedor | Su nombre es configurable y no va fijo en el código | María Pinto integra el [SLEP Melipilla](https://www.bcn.cl/leychile/navegar?idNorma=1184373), con inicio de funciones previsto para el 01-03-2027; el calendario de traspaso puede cambiar |
 
 **Marco legal (revisado el 14-12-2026):**
-- La **Ley 21.719** entra en vigencia el **15 de octubre de 2027**, según la [Ley 21.855](https://actualidadjuridica.doe.cl/ley-21-855-posterga-vigencia-de-nueva-ley-de-datos-personales/) (Diario Oficial del 23-11-2026). Hasta entonces se aplica la Ley 19.628. La plataforma se diseña para cumplir ambas.
+- La **Ley 21.719** entra en vigencia el **15 de octubre de 2027**, según la [Ley 21.855](https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=21855) (Diario Oficial del 23-11-2026). Hasta entonces se aplica la Ley 19.628. La plataforma se diseña para cumplir ambas.
 - Su art. 16 quáter exige el consentimiento de los padres o representantes para tratar datos de menores de 14 años, salvo que la ley lo autorice o mande, y fija una obligación especial de protección para los establecimientos educacionales.
 - La **Ley 21.809**, de convivencia educativa, rige desde el 01-07-2026.
 
 **Por confirmar antes de usar datos reales:**
-- El texto oficial de las leyes 21.855, 21.809 y 21.109 y la fecha de traspaso al SLEP. Se consultaron fuentes secundarias, porque LeyChile no permitió la lectura.
+- El texto oficial de las leyes 21.809 y 21.109 y la fecha de traspaso al SLEP: solo se consultaron fuentes secundarias. Las leyes 19.628, 21.719 y 21.855 ya se revisaron en su texto oficial (ver [PROTECCION_DATOS.md](PROTECCION_DATOS.md)).
 - Quién autoriza los permisos de los asistentes de la educación. Mientras tanto, aprueba Dirección.
 - La autorización del establecimiento o del sostenedor, y una revisión legal.
 - El hosting, los equipos disponibles y el volumen mensual de documentos.

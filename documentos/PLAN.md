@@ -121,7 +121,7 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
 | 5 | Citaciones a apoderados | HU-04 | Por determinar | Motivo y estado; adjuntar colilla firmada; cambio de estado con registro en bitácora |
 | 6 | Reuniones comunales | HU-06 | Por determinar | Implementado (14-12-2026). Tipo de red; compromisos con fecha límite y estado; visible para los 5 roles del equipo directivo. Si falta tiempo, es candidato a recortar junto con HU-09 |
 | — | Portal de apoderados (**segunda versión**, D14) | HU-09 | — | El apoderado ve solo a sus pupilos (Policy que verifica el vínculo apoderado ↔ estudiante, también por URL); datos del estudiante, citaciones, acuerdos firmados y solicitud de documentos con estado. Mensualidades fuera de alcance (D15). Revisar antes la posible duplicación con Lirmi Familia. |
-| 6 | Mantenedores | — | — | Funcionarios, estudiantes y apoderados (los administra Administración; Secretaría consulta, D11). Hasta la semana 6, los módulos usan los datos ficticios de los seeders |
+| 6 | Mantenedores | — | — | Funcionarios, estudiantes y apoderados (los administra Administración; Secretaría consulta, D11). Implementado (14-12-2026) |
 
 - [x] (14-12-2026) **Correspondencia (HU-02):** listado con filtros, registro en tres pasos, edición, números reservados y tarjeta de próximo folio en el inicio. El folio se sugiere (siguiente número por clase y año) y se puede cambiar, para continuar la numeración que la escuela ya usa en papel. Un folio reservado o de un documento eliminado no se reutiliza. El año es el año calendario de la fecha del documento. La restricción única de la base de datos evita duplicados cuando dos personas registran a la vez. Corregir un folio queda en la bitácora. Pruebas en `tests/Feature/CorrespondenciaTest.php`.
 - [x] (14-12-2026) **Correspondencia recibida (decidido):** se registra en el mismo módulo, con la columna `sentido` (Emitida o Recibida). La recibida guarda el número de la institución de origen en `numero_origen` y no usa los folios de la escuela. Se avisa si el mismo documento (emisor, tipo, número y año) se registra dos veces.
@@ -146,26 +146,42 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
   - Registran y editan UTP y Dirección; consultan y descargan los cinco roles directivos (matriz de permisos).
   - Cada cambio en los compromisos queda en la bitácora como edición de la reunión.
   - La fecha límite no puede ser anterior a la reunión. Los compromisos de una reunión confidencial o eliminada no se muestran a quien no puede verla.
-- [ ] Validar el formato del RUN chileno (dígito verificador) en estudiantes, apoderados y funcionarios. La regla `RunValido` está creada y probada (14-12-2026); falta usarla en los formularios.
+- [x] (14-12-2026) **Mantenedores de personas (D11):** listado con búsqueda por nombre o RUN, registro y edición de funcionarios, estudiantes y apoderados. Dirección y Administración gestionan; Secretaría consulta. Pruebas en `tests/Feature/PersonasTest.php`. Criterios del equipo:
+  - Nadie vincula ni desvincula su propia cuenta de funcionario: ese vínculo es lo que impide aprobar los permisos propios.
+  - El cambio de apoderado de un estudiante queda en la bitácora reservada a Dirección (BRIEF §5). El registro y la edición de fichas quedan en la bitácora general, con el número de la ficha y los campos cambiados, sin datos personales.
+  - La cuenta de un apoderado no se vincula desde su ficha: se deja para HU-09 (D3 y D14).
+  - Los días de permiso al año van de 0 a 30, en días o medios días, con 6 como valor inicial (D5).
+  - El curso es texto libre, con sugerencias de Prekínder a 8° básico.
+  - Las fichas no se eliminan, porque están asociadas a documentos y a la bitácora.
+- [ ] Marcar funcionarios, estudiantes y apoderados como activos o inactivos, para que quien deja la escuela no aparezca en las listas de los formularios. Propuesto el 14-12-2026, **[A definir]** antes de usar datos reales.
+- [x] (14-12-2026) Validar el formato del RUN chileno (dígito verificador) en estudiantes, apoderados y funcionarios, con la regla `RunValido`. El RUN se normaliza antes de validar, para detectar duplicados escritos en otro formato.
 
 **Criterio de término:** se cumplen todos los criterios de aceptación de HU-02 a HU-06 del BRIEF (HU-09 pasa a una segunda versión).
 
 ### Fase 5 — Búsqueda y auditoría (semana 7) · HU-07, HU-08
 
-- [ ] Buscador general con filtros: tipo, rango de fechas, rol emisor, estado, remitente y estudiante.
-- [ ] Búsqueda de texto por título y asunto (cubre la búsqueda "por tema o referencia" que pidió la directora).
-- [ ] Los resultados respetan la matriz de permisos (nadie ve lo que no puede abrir).
-- [ ] Paginación de resultados.
-- [ ] Vista de bitácora para Administración y Dirección, con filtros por usuario, acción y fecha. Los registros de gestión de roles solo se muestran a Dirección.
-- [ ] Papelera: listar y restaurar documentos eliminados (solo Administración). La directora pidió poder recuperar documentos eliminados por error. La restauración también queda registrada en la bitácora.
+- [x] (14-12-2026) Buscador general con filtros: tipo, rango de fechas, rol emisor, estado, remitente y estudiante.
+- [x] (14-12-2026) Búsqueda de texto por título y asunto (cubre la búsqueda "por tema o referencia" que pidió la directora).
+- [x] (14-12-2026) Los resultados respetan la matriz de permisos (nadie ve lo que no puede abrir).
+- [x] (14-12-2026) Paginación de resultados.
+- [x] (14-12-2026) Vista de bitácora para Administración y Dirección, con filtros por usuario, acción y fecha. Los registros de gestión de roles solo se muestran a Dirección.
+- [x] (14-12-2026) Papelera: listar y restaurar documentos eliminados (Administración y Dirección). La directora pidió poder recuperar documentos eliminados por error. La restauración también queda registrada en la bitácora.
+- Avance del 14-12-2026: `BuscadorController`, `BitacoraController`, `PapeleraController` y `PapeleraService`. Pruebas en `tests/Feature/BuscadorTest.php`, `BitacoraTest.php` y `PapeleraTest.php`. Criterios del equipo:
+  - El buscador es para quien consulta al menos un módulo: docentes y apoderados no lo usan.
+  - Cada palabra buscada debe aparecer en el título o en los datos del documento (asunto, emisor, destinatario, número o ámbito), en cualquier orden y sin importar tildes ni mayúsculas.
+  - "Remitente" abarca al emisor de un memo u oficio, al funcionario que solicita un permiso y al que cita.
+  - Se busca con `LIKE` y no con el [índice de texto completo de MySQL](https://dev.mysql.com/doc/refman/8.4/en/fulltext-search.html): encuentra partes de palabras y números cortos. Con 10.000 documentos ficticios, la consulta más lenta tardó 0,12 segundos en el equipo de desarrollo.
+  - De un documento confidencial, Administración no ve el título ni tampoco el detalle de la bitácora o el motivo de eliminación, porque podrían identificar a un estudiante.
+  - Un permiso administrativo pendiente o aprobado no se restaura si sus fechas o sus días ya se ocuparon con otro. Uno rechazado se restaura siempre.
+  - Al restaurar, el motivo de la eliminación pasa a la bitácora.
 
-**Criterio de término:** un documento de prueba se encuentra en menos de 1 minuto (hoy toma 5–10) y cada acción realizada aparece en la bitácora.
+**Criterio de término:** un documento de prueba se encuentra en menos de 1 minuto (hoy toma 5–10) y cada acción realizada aparece en la bitácora. **Cumplido en lo técnico el 14-12-2026**; el tiempo de búsqueda de los usuarios se mide en la prueba de usabilidad (Fase 6).
 
 ### Fase 6 — Pruebas y validación (semana 8)
 
-- [ ] Revisión final de las pruebas automáticas (PHPUnit). Las pruebas se escriben en cada fase junto con su funcionalidad (regla 12 de `CLAUDE.md`); aquí se verifica que exista al menos una por criterio de aceptación y que toda la suite pase.
-- [ ] Reutilizar como casos de prueba las reglas de negocio de `simulacion.html` (carpeta `Evidencias técnicas/`, fuera del repositorio).
-- [ ] Pruebas de seguridad:
+- [x] (14-12-2026) Revisión final de las pruebas automáticas (PHPUnit). Las pruebas se escriben en cada fase junto con su funcionalidad (regla 12 de `CLAUDE.md`); aquí se verifica que exista al menos una por criterio de aceptación y que toda la suite pase.
+- [x] (14-12-2026) Reutilizar como casos de prueba las reglas de negocio de `simulacion.html` (carpeta `Evidencias técnicas/`, fuera del repositorio). Los casos se reproducen sobre la aplicación en `tests/Feature/SimulacionReglasTest.php`.
+- [x] (14-12-2026) Pruebas de seguridad:
   - Acceso por URL directa sin permiso.
   - Escalamiento de privilegios: un usuario que intenta asignarse roles o permisos que no le corresponden, aplicar un rol sin aprobación de Dirección, aprobar su propia solicitud o activar un usuario sin rol aprobado.
   - Último usuario de Dirección: no se le puede retirar el rol ni desactivar.
@@ -178,8 +194,10 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
   - Subida de archivos con extensión falsa.
   - Protección CSRF.
   - Inyección SQL y XSS en formularios.
-- [ ] Revisión de cumplimiento en protección de datos personales: Ley 19.628 y **Ley 21.719**. La Ley 21.719 entra en vigencia el **15 de octubre de 2027**, según la [Ley 21.855](https://actualidadjuridica.doe.cl/ley-21-855-posterga-vigencia-de-nueva-ley-de-datos-personales/) (publicada el 23-11-2026). Revisado el 14-12-2026; falta leer el texto oficial en LeyChile.
-- [ ] Prueba de usabilidad con la directora **y los futuros usuarios**, usando datos ficticios y las tareas definidas en DESIGN §8 (sin ayuda); registrar dónde dudan.
+- Avance del 14-12-2026: 315 pruebas aprobadas. `tests/Feature/SeguridadTest.php` agrega las pruebas transversales: recorre todas las rutas sin sesión y con usuarios sin permisos, reactiva la verificación CSRF (Laravel [la omite en las pruebas](https://laravel.com/docs/13.x/http-tests)) e intenta inyección SQL y XSS. Los demás puntos ya estaban cubiertos en las pruebas de cada módulo. `composer audit` y `pnpm audit` no informan vulnerabilidades.
+- [x] (14-12-2026) Cabeceras contra la inserción de la plataforma en otra página (*clickjacking*): el middleware `ImpedirInsercionEnMarcos` agrega `X-Frame-Options: DENY` y `Content-Security-Policy: frame-ancestors 'none'` a todas las respuestas, incluidas las de error, según [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html). Sin dependencias nuevas.
+- [ ] Revisión de cumplimiento en protección de datos personales: Ley 19.628 y **Ley 21.719**. La Ley 21.719 entra en vigencia el **15 de octubre de 2027**, según la [Ley 21.855](https://actualidadjuridica.doe.cl/ley-21-855-posterga-vigencia-de-nueva-ley-de-datos-personales/) (publicada el 23-11-2026). Fecha confirmada el 14-12-2026 en el [texto oficial de LeyChile](https://www.leychile.cl/Consulta/obtxml?opt=7&idLey=21855). Revisión técnica realizada el 14-12-2026 en [PROTECCION_DATOS.md](PROTECCION_DATOS.md): 7 brechas (B1 a B7). B1 resuelta el 14-12-2026 con el middleware `RegistrarConsultaConfidencial`; B2 a B7 tienen una propuesta, **[A definir]**. Faltan la revisión jurídica y resolver las brechas.
+- [ ] Prueba de usabilidad con la directora **y los futuros usuarios**, usando datos ficticios y las tareas definidas en DESIGN §8 (sin ayuda); registrar dónde dudan. Pauta, hoja de registro y datos ficticios preparados el 14-12-2026 en [PRUEBA_USABILIDAD.md](PRUEBA_USABILIDAD.md) (`PruebaUsabilidadSeeder`); faltan las sesiones.
 - [ ] Corregir las observaciones.
 - [ ] Actualizar los criterios de éxito (sección 13 del BRIEF).
 
@@ -235,6 +253,7 @@ tests/Feature/       Pruebas por HU (rutas, permisos por rol, bitácora, archivo
 | Zona horaria de almacenamiento | `America/Santiago` / UTC con conversión al mostrar | **Decidido (22-11-2026): `America/Santiago`** en `config/app.php`. Una sola escuela en Chile: se guarda y muestra en hora local sin conversiones. Riesgo aceptado: en el cambio de hora de abril una hora se repite, lo que solo afecta el orden de la bitácora en esa hora |
 | Traducción al español | Archivos propios / paquete Laravel-Lang | **Decidido (22-11-2026): archivos propios** publicados con `php artisan lang:publish` y traducidos en `lang/es/` ([Laravel 13: Localization](https://laravel.com/docs/13.x/localization)). Sin dependencias y con control del tono formal |
 | Rol emisor de un documento | Guardar el rol con que se registró / derivarlo del usuario | **Decidido (21-11-2026): guardarlo** en `documentos` (columna `rol_id`, junto a `user_id` de quien lo registró). Se asigna solo si el usuario tiene un único rol habilitado para ese tipo; si tiene varios, elige en el formulario. El Form Request valida que el rol elegido pertenezca al usuario y pueda cargar ese tipo |
+| Actualización de dependencias de PHP | Actualizar / posponer | **Decidido (14-12-2026): actualizar** con `composer update`. `composer audit` informaba 26 avisos de seguridad en 7 paquetes; después de actualizar no queda ninguno. Laravel 13.43.0 → 13.46.0 y Symfony 8.1 → 8.2, sin cambios de versión mayor. Se repite `composer audit` antes del despliegue (Fase 7) |
 
 ## 6. Pendientes de validación y qué bloquean
 

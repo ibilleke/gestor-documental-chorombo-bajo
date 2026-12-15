@@ -56,7 +56,10 @@ El permiso es necesario, pero no siempre suficiente:
 - **Solicitudes de rol:** nadie resuelve una solicitud propia.
 - **Último usuario de Dirección:** siempre debe quedar un usuario activo con `roles.asignar` y `roles.configurar`.
 - **Permisos administrativos:** con `permisos_administrativos.crear`, cada persona ve solo sus solicitudes. Nadie aprueba la propia. Registrar el permiso de otra persona exige además `permisos_administrativos.editar`. Quien solicitó puede adjuntar el respaldo mientras está pendiente. Un permiso resuelto no se edita y solo lo elimina quien tiene `permisos_administrativos.eliminar`.
+- **Personas:** con `personas.gestionar`, nadie cambia el vínculo entre su propia cuenta y una ficha de funcionario. La cuenta de un apoderado no se vincula en esta versión (D3 y D14).
 - **Documentos confidenciales:** los de Convivencia exigen `acuerdos.ver`. En los demás módulos, un documento marcado como confidencial exige además `documentos.ver_confidenciales`, que solo tiene Dirección. Así, Convivencia Escolar ve sus acuerdos, pero no los confidenciales de otros módulos.
 - **Eliminar:** además de quien tiene el permiso, puede hacerlo el autor del documento, con un motivo y mientras pueda verlo.
-- **Papelera (Fase 5):** Administración restaura los documentos confidenciales sin abrirlos ni ver sus títulos. Dirección tiene además el permiso por su supervisión transversal.
+- **Buscador:** no tiene un permiso propio. Lo usa quien tiene al menos un permiso `.ver` de un módulo documental, y solo muestra lo que puede abrir.
+- **Bitácora:** los registros reservados exigen `bitacora.ver_reservada`. De un documento confidencial que el usuario no puede ver, se ocultan el título y el detalle.
+- **Papelera:** Administración restaura los documentos confidenciales sin abrirlos ni ver sus títulos ni el motivo de eliminación. Dirección tiene además el permiso por su supervisión transversal.
 - **Portal de apoderados:** los permisos `portal.*` no tienen pantallas en esta versión (D14).

@@ -6,13 +6,16 @@ Además, se contempla un acceso acotado para docentes. El portal de apoderados q
 
 Proyecto desarrollado en el marco de la asignatura Clínicas Tecnológicas del Instituto Profesional San Sebastián.
 
-> **Estado:** Fase 4 en curso (módulos de negocio). Entorno de desarrollo completo (Fase 0). Implementada HU-01: inicio de sesión, gestión de usuarios, roles configurables, solicitudes de roles delicados con aprobación de Dirección y bitácora de estas acciones. Incluye el cambio obligatorio de contraseña en el primer ingreso. Implementado el núcleo documental: archivos privados, descarga controlada, confidencialidad y eliminación lógica. Implementados los módulos de Correspondencia (HU-02), Permisos administrativos (HU-03), Citaciones (HU-04), Convivencia (HU-05) y Reuniones comunales (HU-06). Los demás módulos aún no tienen pantallas.
+> **Estado (14-12-2026):** fases 0 a 5 implementadas y Fase 6 (pruebas y validación) en curso. Están disponibles las historias HU-01 a HU-08; el portal de apoderados (HU-09) queda para una segunda versión.
+>
+> De la Fase 6 faltan la prueba de usabilidad con la directora y los futuros usuarios, la revisión jurídica de protección de datos y resolver sus brechas. **La plataforma todavía no debe usarse con datos reales.** El avance detallado está en [documentos/PLAN.md](documentos/PLAN.md).
 
-## Módulos previstos
+## Módulos
 
 | Historia de usuario | Módulo |
 |---|---|
 | HU-01 | Usuarios, roles configurables y permisos |
+| — | Fichas de funcionarios, estudiantes y apoderados |
 | HU-02 | Correspondencia (memos y oficios) |
 | HU-03 | Permisos administrativos |
 | HU-04 | Citaciones |
@@ -53,7 +56,7 @@ Criterios comunes: todas las herramientas son de código abierto y sin costo de 
 
 ## Modelo entidad-relación
 
-Modelo de datos vigente (versión 2, actualizada el 22-11-2026 con la tabla `users` de Laravel, los permisos y las tablas pivote). Las tablas ya implementadas son `users`, `roles`, `permisos`, `permiso_rol` y `rol_user`; el resto se crea en las fases siguientes del [PLAN](documentos/PLAN.md). No se incluyen las tablas internas de Laravel (`sessions`, `password_reset_tokens`, `cache` y `jobs`) ni las columnas `created_at` y `updated_at`, presentes en todas las tablas.
+Modelo de datos vigente (versión 2, actualizada el 22-11-2026 con la tabla `users` de Laravel, los permisos y las tablas pivote). Todas las tablas están implementadas, salvo `solicitudes_documento`, que corresponde a la segunda versión (HU-09). No se incluyen las tablas internas de Laravel (`sessions`, `password_reset_tokens`, `cache` y `jobs`) ni las columnas `created_at` y `updated_at`, presentes en todas las tablas.
 
 ```mermaid
 erDiagram
@@ -317,6 +320,8 @@ php artisan test
 
 Cada funcionalidad incluye pruebas unitarias (`tests/Unit`) y de funcionalidad (`tests/Feature`) asociadas a los criterios de aceptación de su historia de usuario. Las pruebas usan una base de datos MySQL separada, `gestor_documental_test` (configurada en `phpunit.xml`), y nunca la base de desarrollo. MySQL debe estar iniciado para ejecutarlas.
 
+Para la prueba de usabilidad con personas, `PruebaUsabilidadSeeder` carga documentos ficticios con archivo en la base de desarrollo. Los pasos están en [documentos/PRUEBA_USABILIDAD.md](documentos/PRUEBA_USABILIDAD.md).
+
 ## Documentación
 
 | Documento | Contenido |
@@ -325,6 +330,8 @@ Cada funcionalidad incluye pruebas unitarias (`tests/Unit`) y de funcionalidad (
 | [documentos/MATRIZ_PERMISOS.md](documentos/MATRIZ_PERMISOS.md) | Permisos iniciales de cada rol y condiciones adicionales |
 | [documentos/PLAN.md](documentos/PLAN.md) | Fases, cronograma, decisiones técnicas, pendientes y riesgos |
 | [documentos/DESIGN.md](documentos/DESIGN.md) | Diseño de la interfaz: usuarios, pantallas, componentes, estilo y textos |
+| [documentos/PROTECCION_DATOS.md](documentos/PROTECCION_DATOS.md) | Revisión de cumplimiento de las leyes de protección de datos, brechas y puntos por consultar |
+| [documentos/PRUEBA_USABILIDAD.md](documentos/PRUEBA_USABILIDAD.md) | Pauta, tareas y hoja de registro de la prueba de usabilidad |
 
 ## Seguridad y protección de datos
 
@@ -332,8 +339,9 @@ Cada funcionalidad incluye pruebas unitarias (`tests/Unit`) y de funcionalidad (
 - El archivo `.env` y cualquier credencial quedan fuera del repositorio.
 - El acceso se controla por roles y permisos (RBAC) con las funciones nativas de Laravel: todo lo que no está autorizado se niega. Los roles delicados solo se asignan con aprobación de Dirección, y un apoderado solo accede a la información de sus propios pupilos.
 - Los archivos adjuntos se almacenan en un disco privado y solo se entregan a través de un controlador que verifica los permisos del usuario.
-- Toda acción sobre un documento queda registrada en la bitácora, y la eliminación es lógica, con posibilidad de restauración.
-- La información de estudiantes y apoderados se trata como sensible, conforme a la Ley 19.628 y la Ley 21.719.
+- Toda acción sobre un documento queda registrada en la bitácora, incluida cada consulta en pantalla de un documento confidencial. La eliminación es lógica, con posibilidad de restauración.
+- Todas las respuestas impiden que otro sitio muestre la plataforma dentro de un marco (*clickjacking*).
+- La información de estudiantes y apoderados se trata como sensible, conforme a la Ley 19.628 y la Ley 21.719, que entra en vigencia el 15 de octubre de 2027. Las brechas pendientes están en [documentos/PROTECCION_DATOS.md](documentos/PROTECCION_DATOS.md).
 
 ## Licencia
 
