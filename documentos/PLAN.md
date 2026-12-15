@@ -210,14 +210,14 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
 
 ### Fase 7 — Despliegue y entrega (semana 9)
 
-- [ ] Definir el hosting con la directora o la Corporación Municipal (bajo costo, con HTTPS).
+- [ ] Definir el hosting con la directora o la Corporación Municipal (bajo costo, con HTTPS). Opciones, precios y preguntas preparados el 15-12-2026 en [ALOJAMIENTO.md](ALOJAMIENTO.md); falta decidir.
 - [ ] Desplegar en producción: `.env` de producción, `APP_DEBUG=false` y almacenamiento privado.
-- [ ] Respaldos automáticos de la base de datos y de los archivos, con una prueba de restauración.
+- [ ] Respaldos automáticos de la base de datos y de los archivos, con una prueba de restauración. El programa `scripts/respaldar.sh` se escribió y se ensayó el 15-12-2026 en el equipo de desarrollo; falta programarlo y probarlo en el servidor.
 - [ ] Crear los usuarios reales del equipo directivo (las contraseñas las definen ellos). Las cuentas de docentes y apoderados se crean según el procedimiento que se defina con la directora (BRIEF §15, pregunta 6).
 - [ ] Entregar:
-  - Manual de usuario por rol: breve, con capturas paso a paso y en lenguaje claro.
+  - Manual de usuario por rol: breve, con capturas paso a paso y en lenguaje claro. Versión preliminar del 15-12-2026 en [MANUAL_USUARIO.md](MANUAL_USUARIO.md); se actualiza después de la prueba de usabilidad.
   - [x] (15-12-2026) Manual técnico (instalación, respaldo y restauración): [MANUAL_TECNICO.md](MANUAL_TECNICO.md). Se ensayaron la instalación en modo producción y el respaldo con su restauración en el equipo de desarrollo; falta comprobarlo en el servidor definitivo (sección 9 del manual). Incluye el comando `usuarios:crear-direccion`, que crea la primera cuenta de una instalación nueva. La política de respaldo (diaria, 30 días, cifrada) queda **[A validar]**.
-  - Capacitación práctica por rol: cada persona registra y busca sus propios documentos de ejemplo.
+  - Capacitación práctica por rol: cada persona registra y busca sus propios documentos de ejemplo. Sesiones y ejercicios propuestos en [CAPACITACION.md](CAPACITACION.md), sin realizar.
   - Acompañamiento durante las primeras semanas de uso (canal de consultas y una visita de seguimiento) **[A definir con el equipo]**.
 **Criterio de término:** el equipo directivo usa la plataforma con sus propias cuentas.
 

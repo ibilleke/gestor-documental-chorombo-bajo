@@ -333,6 +333,9 @@ Para la prueba de usabilidad con personas, `PruebaUsabilidadSeeder` carga docume
 | [documentos/PROTECCION_DATOS.md](documentos/PROTECCION_DATOS.md) | Revisión de cumplimiento de las leyes de protección de datos, brechas y puntos por consultar |
 | [documentos/PROCEDIMIENTOS_DATOS.md](documentos/PROCEDIMIENTOS_DATOS.md) | Propuesta de procedimientos para solicitudes de titulares e incidentes de seguridad |
 | [documentos/MANUAL_TECNICO.md](documentos/MANUAL_TECNICO.md) | Instalación en producción, actualización, respaldo, restauración y problemas frecuentes |
+| [documentos/MANUAL_USUARIO.md](documentos/MANUAL_USUARIO.md) | Uso de la plataforma por rol, con capturas (versión preliminar) |
+| [documentos/CAPACITACION.md](documentos/CAPACITACION.md) | Sesiones de capacitación por rol y acompañamiento inicial |
+| [documentos/ALOJAMIENTO.md](documentos/ALOJAMIENTO.md) | Opciones de alojamiento, costos y preguntas al sostenedor y a los proveedores |
 | [documentos/PRUEBA_USABILIDAD.md](documentos/PRUEBA_USABILIDAD.md) | Pauta, tareas y hoja de registro de la prueba de usabilidad |
 
 ## Seguridad y protección de datos
