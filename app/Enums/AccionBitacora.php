@@ -19,6 +19,9 @@ enum AccionBitacora: string
     case PermisoRechazado = 'permiso_rechazado';
     case FolioReservado = 'folio_reservado';
     case CitacionEstadoCambiado = 'citacion_estado_cambiado';
+    case PersonaRegistrada = 'persona_registrada';
+    case PersonaEditada = 'persona_editada';
+    case ApoderadoCambiado = 'apoderado_cambiado';
     case RolCreado = 'rol_creado';
     case RolEditado = 'rol_editado';
     case RolAsignado = 'rol_asignado';
@@ -28,7 +31,7 @@ enum AccionBitacora: string
     case SolicitudRolRechazada = 'solicitud_rol_rechazada';
 
     /**
-     * Los registros de gestión de roles solo los ve Dirección (BRIEF §5).
+     * Los registros de gestión de roles y los cambios de apoderado solo los ve Dirección (BRIEF §5).
      */
     public function esReservada(): bool
     {
@@ -45,6 +48,8 @@ enum AccionBitacora: string
             self::PermisoAprobado,
             self::PermisoRechazado,
             self::CitacionEstadoCambiado,
+            self::PersonaRegistrada,
+            self::PersonaEditada,
             self::DocumentoArchivoAdjuntado,
             self::DocumentoDescargado,
             self::DocumentoEliminado => false,
@@ -61,6 +66,7 @@ enum AccionBitacora: string
             self::DocumentoArchivoAdjuntado => 'Archivo adjuntado',
             self::ClaveCambiada => 'Contraseña cambiada',
             self::CitacionEstadoCambiado => 'Estado de la citación cambiado',
+            self::ApoderadoCambiado => 'Apoderado del estudiante cambiado',
             default => ucfirst(str_replace('_', ' ', $this->value)),
         };
     }

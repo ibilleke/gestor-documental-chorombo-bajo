@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\AccionBitacora;
 use App\Models\Bitacora;
 use App\Models\Documento;
+use App\Models\Estudiante;
 use App\Models\Rol;
 use App\Models\User;
 
@@ -20,13 +21,14 @@ class BitacoraService
         ?Rol $rol = null,
         ?string $detalle = null,
         ?Documento $documento = null,
+        ?Estudiante $estudiante = null,
     ): Bitacora {
         return Bitacora::create([
             'user_id' => $autor?->id,
             'accion' => $accion,
             'documento_id' => $documento?->id,
             // Permite saber quién accedió a los datos de cada estudiante
-            'estudiante_id' => $documento?->estudianteId(),
+            'estudiante_id' => $estudiante?->id ?? $documento?->estudianteId(),
             'user_afectado_id' => $afectado?->id,
             'rol_id' => $rol?->id,
             'detalle' => $detalle,

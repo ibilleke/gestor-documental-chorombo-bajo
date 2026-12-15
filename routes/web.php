@@ -1,10 +1,13 @@
 <?php
 
+use App\Http\Controllers\ApoderadoController;
 use App\Http\Controllers\CitacionController;
 use App\Http\Controllers\ClaveController;
 use App\Http\Controllers\ConvivenciaController;
 use App\Http\Controllers\CorrespondenciaController;
 use App\Http\Controllers\DocumentoController;
+use App\Http\Controllers\EstudianteController;
+use App\Http\Controllers\FuncionarioController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PermisoAdministrativoController;
 use App\Http\Controllers\ReunionComunalController;
@@ -93,6 +96,21 @@ Route::middleware(['auth', 'auth.session', AsegurarCuentaActiva::class, ExigirCa
         Route::get('/{documento}/editar', 'edit')->name('edit')->can('update', 'documento');
         Route::put('/{documento}', 'update')->name('update')->can('update', 'documento');
     });
+
+    // Sin eliminación: las fichas están asociadas a documentos y a la bitácora
+    foreach ([
+        'funcionarios' => ['funcionario', FuncionarioController::class],
+        'estudiantes' => ['estudiante', EstudianteController::class],
+        'apoderados' => ['apoderado', ApoderadoController::class],
+    ] as $personas => [$persona, $controlador]) {
+        Route::prefix($personas)->name("personas.{$personas}.")->controller($controlador)->group(function () use ($persona) {
+            Route::get('/', 'index')->name('index')->can('personas.ver');
+            Route::get('/registrar', 'create')->name('create')->can('personas.gestionar');
+            Route::post('/', 'store')->name('store')->can('personas.gestionar');
+            Route::get('/{'.$persona.'}/editar', 'edit')->name('edit')->can('personas.gestionar');
+            Route::put('/{'.$persona.'}', 'update')->name('update')->can('personas.gestionar');
+        });
+    }
 
     Route::prefix('usuarios')->name('usuarios.')->controller(UsuarioController::class)->group(function () {
         Route::get('/', 'index')->name('index')->can('viewAny', User::class);

@@ -195,6 +195,14 @@ return [
     */
 
     'attributes' => [
+        'apoderado_id' => 'apoderado',
+        'buscar' => 'nombre o RUN',
+        'cargo' => 'cargo',
+        'curso' => 'curso',
+        'dias_permiso_anuales' => 'días de permiso al año',
+        'run' => 'RUN',
+        'telefono' => 'teléfono',
+        'user_id' => 'cuenta de usuario',
         'clave_actual' => 'contraseña actual',
         'delicado' => 'rol delicado',
         'ambito' => 'ámbito',

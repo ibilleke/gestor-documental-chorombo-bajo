@@ -14,6 +14,7 @@
         ['Convivencia', 'convivencia.index', 'convivencia.*', auth()->user()->can('acuerdos.ver')],
         ['Reuniones comunales', 'reuniones.index', 'reuniones.*', auth()->user()->can('reuniones.ver')],
         ['Permisos administrativos', 'permisos-administrativos.index', 'permisos-administrativos.*', auth()->user()->can('viewAny', App\Models\PermisoAdministrativo::class)],
+        ['Personas', 'personas.estudiantes.index', 'personas.*', auth()->user()->can('personas.ver')],
         ['Usuarios', 'usuarios.index', 'usuarios.*', auth()->user()->can('viewAny', App\Models\User::class)],
         ['Roles', 'roles.index', 'roles.*', auth()->user()->can('viewAny', App\Models\Rol::class)],
         ['Solicitudes de rol', 'solicitudes-rol.index', 'solicitudes-rol.*', $puedeResolver],
