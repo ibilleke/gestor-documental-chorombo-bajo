@@ -33,19 +33,48 @@ class DocumentoPolicy
             || $this->esPermisoPropio($usuario, $documento);
     }
 
+    /**
+     * Un permiso administrativo resuelto no cambia: se perdería lo que aprobó Dirección.
+     */
     public function update(User $usuario, Documento $documento): bool
     {
         return $this->view($usuario, $documento)
-            && $usuario->tienePermiso($documento->tipo->permiso('editar'));
+            && $usuario->tienePermiso($documento->tipo->permiso('editar'))
+            && ! $this->estaResuelto($documento);
+    }
+
+    /**
+     * Adjuntar o reemplazar el archivo. El respaldo firmado de un permiso puede llegar después de
+     * aprobarlo; quien lo solicitó también lo adjunta mientras está pendiente.
+     */
+    public function adjuntar(User $usuario, Documento $documento): bool
+    {
+        return $this->view($usuario, $documento)
+            && ($usuario->tienePermiso($documento->tipo->permiso('editar'))
+                || ($this->esPermisoPropio($usuario, $documento) && ! $this->estaResuelto($documento)));
+    }
+
+    /**
+     * V°B° de Dirección. Nadie resuelve su propio permiso (BRIEF §15, D4).
+     */
+    public function resolver(User $usuario, Documento $documento): bool
+    {
+        return $documento->tipo === TipoDocumento::PermisoAdministrativo
+            && $this->view($usuario, $documento)
+            && $usuario->tienePermiso('permisos_administrativos.aprobar')
+            && ! $this->estaResuelto($documento)
+            && ! $this->esPermisoPropio($usuario, $documento);
     }
 
     /**
      * Elimina quien registró el documento o quien tiene el permiso del módulo (BRIEF §15, D10).
+     * Un permiso ya resuelto solo lo elimina Dirección: de otro modo, el autor recuperaría sus días.
      */
     public function delete(User $usuario, Documento $documento): bool
     {
         return $this->view($usuario, $documento)
-            && ($documento->user_id === $usuario->id || $usuario->tienePermiso($documento->tipo->permiso('eliminar')));
+            && (($documento->user_id === $usuario->id && ! $this->estaResuelto($documento))
+                || $usuario->tienePermiso($documento->tipo->permiso('eliminar')));
     }
 
     /**
@@ -55,7 +84,12 @@ class DocumentoPolicy
     {
         return $documento->tipo === TipoDocumento::PermisoAdministrativo
             && $usuario->tienePermiso('permisos_administrativos.crear')
-            && ($documento->user_id === $usuario->id
-                || $documento->permisoAdministrativo?->funcionario->user_id === $usuario->id);
+            && $documento->permisoAdministrativo?->funcionario->user_id === $usuario->id;
+    }
+
+    private function estaResuelto(Documento $documento): bool
+    {
+        return $documento->tipo === TipoDocumento::PermisoAdministrativo
+            && $documento->permisoAdministrativo?->estaPendiente() === false;
     }
 }

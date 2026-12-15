@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\ClaseCorrespondencia;
+use App\Enums\SentidoCorrespondencia;
 use App\Enums\TipoDocumento;
 use App\Models\Correspondencia;
 use App\Models\Documento;
@@ -24,6 +25,11 @@ class CorrespondenciaFactory extends Factory
             'destinatario' => 'Destinatario ficticio',
             'materia' => fake()->sentence(),
         ];
+    }
+
+    public function recibida(): static
+    {
+        return $this->state(['sentido' => SentidoCorrespondencia::Recibida, 'folio' => null, 'numero_origen' => fake()->numerify('###')]);
     }
 
     /**

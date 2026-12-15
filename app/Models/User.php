@@ -6,6 +6,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -65,6 +66,17 @@ class User extends Authenticatable
     public function funcionario(): HasOne
     {
         return $this->hasOne(Funcionario::class);
+    }
+
+    /**
+     * Roles del usuario que incluyen un permiso. Define con qué rol puede emitir un documento.
+     *
+     * @return Collection<int, Rol>
+     */
+    public function rolesCon(string $permiso): Collection
+    {
+        return $this->loadMissing('roles.permisos')->roles
+            ->filter(fn (Rol $rol) => $rol->permisos->contains('nombre', $permiso))->values();
     }
 
     /**

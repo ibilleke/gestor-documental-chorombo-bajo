@@ -1,13 +1,18 @@
 <?php
 
 use App\Http\Controllers\ClaveController;
+use App\Http\Controllers\ConvivenciaController;
+use App\Http\Controllers\CorrespondenciaController;
 use App\Http\Controllers\DocumentoController;
+use App\Http\Controllers\PanelController;
+use App\Http\Controllers\PermisoAdministrativoController;
 use App\Http\Controllers\RolController;
 use App\Http\Controllers\SesionController;
 use App\Http\Controllers\SolicitudRolController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Middleware\AsegurarCuentaActiva;
 use App\Http\Middleware\ExigirCambioClave;
+use App\Models\PermisoAdministrativo;
 use App\Models\Rol;
 use App\Models\SolicitudRol;
 use App\Models\User;
@@ -28,13 +33,42 @@ Route::middleware(['auth', 'auth.session', AsegurarCuentaActiva::class])->group(
 });
 
 Route::middleware(['auth', 'auth.session', AsegurarCuentaActiva::class, ExigirCambioClave::class])->group(function () {
-    Route::view('/panel', 'panel')->name('panel');
+    Route::get('/panel', PanelController::class)->name('panel');
 
     Route::prefix('documentos/{documento}')->name('documentos.')->controller(DocumentoController::class)->group(function () {
         Route::get('/', 'show')->name('show')->can('view', 'documento');
         Route::delete('/', 'destroy')->name('destroy')->can('delete', 'documento');
         Route::get('/archivo', 'descargar')->name('archivo')->can('view', 'documento');
-        Route::put('/archivo', 'adjuntar')->name('archivo.update')->can('update', 'documento');
+        Route::put('/archivo', 'adjuntar')->name('archivo.update')->can('adjuntar', 'documento');
+    });
+
+    Route::prefix('correspondencia')->name('correspondencia.')->controller(CorrespondenciaController::class)->group(function () {
+        Route::get('/', 'index')->name('index')->can('correspondencia.ver');
+        Route::get('/registrar', 'create')->name('create')->can('correspondencia.crear');
+        Route::post('/', 'store')->name('store')->can('correspondencia.crear');
+        Route::get('/reservas', 'reservas')->name('reservas')->can('correspondencia.reservar_folio');
+        Route::post('/reservas', 'reservar')->name('reservas.store')->can('correspondencia.reservar_folio');
+        Route::get('/{documento}/editar', 'edit')->name('edit')->can('update', 'documento');
+        Route::put('/{documento}', 'update')->name('update')->can('update', 'documento');
+    });
+
+    Route::prefix('permisos-administrativos')->name('permisos-administrativos.')->controller(PermisoAdministrativoController::class)->group(function () {
+        Route::get('/', 'index')->name('index')->can('viewAny', PermisoAdministrativo::class);
+        Route::get('/solicitar', 'create')->name('create')->can('create', PermisoAdministrativo::class);
+        Route::post('/', 'store')->name('store')->can('create', PermisoAdministrativo::class);
+        Route::get('/resumen', 'resumen')->name('resumen')->can('permisos_administrativos.ver');
+        Route::get('/{documento}/editar', 'edit')->name('edit')->can('update', 'documento');
+        Route::put('/{documento}', 'update')->name('update')->can('update', 'documento');
+        Route::put('/{documento}/aprobar', 'aprobar')->name('aprobar')->can('resolver', 'documento');
+        Route::put('/{documento}/rechazar', 'rechazar')->name('rechazar')->can('resolver', 'documento');
+    });
+
+    Route::prefix('convivencia')->name('convivencia.')->controller(ConvivenciaController::class)->group(function () {
+        Route::get('/', 'index')->name('index')->can('acuerdos.ver');
+        Route::get('/registrar', 'create')->name('create')->can('acuerdos.crear');
+        Route::post('/', 'store')->name('store')->can('acuerdos.crear');
+        Route::get('/{documento}/editar', 'edit')->name('edit')->can('update', 'documento');
+        Route::put('/{documento}', 'update')->name('update')->can('update', 'documento');
     });
 
     Route::prefix('usuarios')->name('usuarios.')->controller(UsuarioController::class)->group(function () {

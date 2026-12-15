@@ -25,6 +25,8 @@ class BitacoraService
             'user_id' => $autor?->id,
             'accion' => $accion,
             'documento_id' => $documento?->id,
+            // Permite saber quién accedió a los datos de cada estudiante
+            'estudiante_id' => $documento?->estudianteId(),
             'user_afectado_id' => $afectado?->id,
             'rol_id' => $rol?->id,
             'detalle' => $detalle,

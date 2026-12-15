@@ -1,11 +1,17 @@
-@props(['titulo'])
+@props(['titulo', 'migas' => []])
 @php
     // Solo se muestran los módulos construidos y permitidos para el usuario (DESIGN §4)
     $puedeResolver = auth()->user()->can('viewAny', App\Models\SolicitudRol::class);
     $solicitudesPendientes = $puedeResolver ? App\Models\SolicitudRol::pendientes()->count() : 0;
 
+    $permisosPendientes = auth()->user()->can('permisos_administrativos.ver')
+        ? App\Models\PermisoAdministrativo::vigentes()->where('estado', App\Enums\EstadoPermisoAdministrativo::Pendiente)->count() : 0;
+
     $menu = array_filter([
         ['Inicio', 'panel', 'panel', true],
+        ['Correspondencia', 'correspondencia.index', 'correspondencia.*', auth()->user()->can('correspondencia.ver')],
+        ['Convivencia', 'convivencia.index', 'convivencia.*', auth()->user()->can('acuerdos.ver')],
+        ['Permisos administrativos', 'permisos-administrativos.index', 'permisos-administrativos.*', auth()->user()->can('viewAny', App\Models\PermisoAdministrativo::class)],
         ['Usuarios', 'usuarios.index', 'usuarios.*', auth()->user()->can('viewAny', App\Models\User::class)],
         ['Roles', 'roles.index', 'roles.*', auth()->user()->can('viewAny', App\Models\Rol::class)],
         ['Solicitudes de rol', 'solicitudes-rol.index', 'solicitudes-rol.*', $puedeResolver],
@@ -25,6 +31,11 @@
             <span class="font-semibold">Gestor Documental · Escuela Básica G733 Chorombo Bajo</span>
 
             <div class="flex flex-wrap items-center gap-4 text-sm">
+                @if ($permisosPendientes > 0)
+                    <a href="{{ route('permisos-administrativos.index', ['estado' => App\Enums\EstadoPermisoAdministrativo::Pendiente->value]) }}" class="rounded-md bg-advertencia-fondo px-3 py-1.5 font-semibold text-advertencia hover:underline">
+                        Permisos pendientes de V°B°: {{ $permisosPendientes }}
+                    </a>
+                @endif
                 @if ($solicitudesPendientes > 0)
                     <a href="{{ route('solicitudes-rol.index') }}" class="rounded-md bg-advertencia-fondo px-3 py-1.5 font-semibold text-advertencia hover:underline">
                         Solicitudes de rol pendientes: {{ $solicitudesPendientes }}
@@ -66,6 +77,14 @@
 
         <main class="min-w-0 flex-1 px-6 py-8">
             <div class="mx-auto max-w-6xl">
+                @if ($migas)
+                    <nav aria-label="Ubicación" class="mb-4 text-sm">
+                        @foreach (['Inicio' => route('panel'), ...$migas] as $texto => $enlace)
+                            <a href="{{ $enlace }}" class="text-primario underline">{{ $texto }}</a> <span aria-hidden="true">›</span>
+                        @endforeach
+                        <span aria-current="page">{{ $titulo }}</span>
+                    </nav>
+                @endif
                 @if (session('exito'))
                     <div class="mb-6 rounded-md border-l-4 border-exito bg-exito-fondo px-4 py-3 text-exito" role="status">
                         {{ session('exito') }}
@@ -73,7 +92,7 @@
                 @endif
                 @if ($errors->any())
                     <div class="mb-6 rounded-md border-l-4 border-error bg-error-fondo px-4 py-3 text-error" role="alert">
-                        <p class="font-semibold">No se guardaron los cambios. Revise lo siguiente:</p>
+                        <p class="font-semibold">Revise lo siguiente:</p>
                         <ul class="list-inside list-disc">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>

@@ -1,9 +1,9 @@
 {{-- El navegador revisa el tipo y el tamaño para avisar antes; la validación real ocurre en el servidor --}}
-@props(['nombre' => 'archivo', 'etiqueta' => 'Elegir archivo'])
+@props(['nombre' => 'archivo', 'etiqueta' => 'Elegir archivo', 'opcional' => false])
 @php use App\Rules\ArchivoPermitido; @endphp
 <div class="mb-5">
     <label for="{{ $nombre }}" class="mb-1 block font-semibold">{{ $etiqueta }}</label>
-    <input id="{{ $nombre }}" name="{{ $nombre }}" type="file" required
+    <input id="{{ $nombre }}" name="{{ $nombre }}" type="file" @required(! $opcional)
         accept="{{ collect(ArchivoPermitido::EXTENSIONES)->map(fn ($e) => ".{$e}")->join(',') }}"
         data-archivo data-maximo-mb="{{ ArchivoPermitido::MAXIMO_MB }}"
         aria-describedby="{{ $nombre }}-ayuda {{ $nombre }}-estado"

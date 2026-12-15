@@ -67,7 +67,7 @@ class DocumentosTest extends TestCase
         $this->assertStringStartsWith('%PDF-', $respuesta->streamedContent());
         $this->assertStringContainsString('no-store', $respuesta->headers->get('Cache-Control'));
 
-        $this->delete(route('documentos.destroy', $documento), ['motivo' => 'Duplicado'])->assertRedirect(route('panel'));
+        $this->delete(route('documentos.destroy', $documento), ['motivo' => 'Duplicado'])->assertRedirect(route('correspondencia.index'));
 
         $this->assertSoftDeleted($documento, deletedAtColumn: 'eliminado_en');
         $eliminado = Documento::withTrashed()->find($documento->id);
@@ -234,8 +234,7 @@ class DocumentosTest extends TestCase
             $this->registrar('direccion', $tipo);
             $this->registrar('direccion', $tipo, confidencial: true);
         }
-        // Solicitudes propias: una registrada por el docente y otra registrada por Secretaría en su nombre
-        $this->registrar('docente', TipoDocumento::PermisoAdministrativo);
+        // Permiso propio del docente, registrado por otra persona en su nombre
         PermisoAdministrativo::factory()->create(['funcionario_id' => $this->usuario('docente')->funcionario->id]);
         $this->registrar()->delete();
 
@@ -246,7 +245,7 @@ class DocumentosTest extends TestCase
             $this->assertEquals($segunPolicy, $segunListado, $usuario->email);
         }
 
-        $this->assertSame(2, Documento::visiblesPara($this->usuario('docente'))->count());
+        $this->assertSame(1, Documento::visiblesPara($this->usuario('docente'))->count());
         $this->assertSame(0, Documento::visiblesPara($this->usuario('apoderado'))->count());
     }
 

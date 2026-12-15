@@ -19,7 +19,7 @@ class DocumentoController extends Controller
     public function show(Request $request, Documento $documento): View
     {
         return view('documentos.detalle', [
-            'documento' => $documento->load('user', 'rol'),
+            'documento' => $documento->load('user', 'rol', 'correspondencia', 'permisoAdministrativo.funcionario', 'acuerdoApoderado.estudiante.apoderado'),
             'historial' => $request->user()->tienePermiso('bitacora.ver')
                 ? $documento->bitacoras()->with('user')->latest('id')->limit(20)->get()
                 : null,
@@ -53,6 +53,6 @@ class DocumentoController extends Controller
     {
         $this->documentos->eliminar($request->user(), $documento, $request->validated('motivo'));
 
-        return redirect()->route('panel')->with('exito', 'El documento fue eliminado y quedó en la papelera. Se puede recuperar.');
+        return redirect()->route($documento->tipo->rutaListado())->with('exito', 'El documento fue eliminado y quedó en la papelera. Se puede recuperar.');
     }
 }

@@ -62,9 +62,7 @@ class Documento extends Model
             if ($usuario->tienePermiso('permisos_administrativos.crear')) {
                 $visibles->orWhere(fn (Builder $propios) => $propios
                     ->where('tipo', TipoDocumento::PermisoAdministrativo)
-                    ->where(fn (Builder $autoria) => $autoria
-                        ->where('user_id', $usuario->id)
-                        ->orWhereRelation('permisoAdministrativo.funcionario', 'user_id', $usuario->id)));
+                    ->whereRelation('permisoAdministrativo.funcionario', 'user_id', $usuario->id));
             }
         });
 
@@ -78,6 +76,18 @@ class Documento extends Model
     /**
      * Tamaño del archivo en KB o MB, con coma decimal.
      */
+    /**
+     * Estudiante al que se refiere el documento, en los módulos que tienen uno.
+     */
+    public function estudianteId(): ?int
+    {
+        return match ($this->tipo) {
+            TipoDocumento::Convivencia => $this->acuerdoApoderado?->estudiante_id,
+            TipoDocumento::Citacion => $this->citacion?->estudiante_id,
+            default => null,
+        };
+    }
+
     public function tamanoLegible(): string
     {
         return $this->tamano_kb < 1024

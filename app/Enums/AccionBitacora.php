@@ -11,9 +11,13 @@ enum AccionBitacora: string
     case UsuarioDesactivado = 'usuario_desactivado';
     case ClaveCambiada = 'clave_cambiada';
     case DocumentoRegistrado = 'documento_registrado';
+    case DocumentoEditado = 'documento_editado';
     case DocumentoArchivoAdjuntado = 'documento_archivo_adjuntado';
     case DocumentoDescargado = 'documento_descargado';
     case DocumentoEliminado = 'documento_eliminado';
+    case PermisoAprobado = 'permiso_aprobado';
+    case PermisoRechazado = 'permiso_rechazado';
+    case FolioReservado = 'folio_reservado';
     case RolCreado = 'rol_creado';
     case RolEditado = 'rol_editado';
     case RolAsignado = 'rol_asignado';
@@ -35,6 +39,10 @@ enum AccionBitacora: string
             self::UsuarioDesactivado,
             self::ClaveCambiada,
             self::DocumentoRegistrado,
+            self::DocumentoEditado,
+            self::FolioReservado,
+            self::PermisoAprobado,
+            self::PermisoRechazado,
             self::DocumentoArchivoAdjuntado,
             self::DocumentoDescargado,
             self::DocumentoEliminado => false,

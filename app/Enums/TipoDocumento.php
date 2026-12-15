@@ -11,6 +11,19 @@ enum TipoDocumento: string
     case ReunionComunal = 'Reunión comunal';
 
     /**
+     * Ruta del listado de su módulo, o la de inicio si el módulo todavía no tiene pantallas.
+     */
+    public function rutaListado(): string
+    {
+        return match ($this) {
+            self::Correspondencia => 'correspondencia.index',
+            self::PermisoAdministrativo => 'permisos-administrativos.index',
+            self::Convivencia => 'convivencia.index',
+            default => 'panel',
+        };
+    }
+
+    /**
      * Nombre del permiso del catálogo para una acción sobre este tipo: permiso('ver') => 'citaciones.ver'.
      */
     public function permiso(string $accion): string

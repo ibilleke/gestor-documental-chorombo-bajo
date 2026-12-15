@@ -9,7 +9,7 @@ class AdjuntarArchivoRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('update', $this->route('documento'));
+        return $this->user()->can('adjuntar', $this->route('documento'));
     }
 
     /**
