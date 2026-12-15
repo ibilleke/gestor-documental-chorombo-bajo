@@ -91,7 +91,9 @@ class Documento extends Model
                 ->whereLike('titulo', $patron($palabra))
                 ->orWhereHas('correspondencia', fn (Builder $c) => $c
                     ->whereAny(['materia', 'emisor', 'destinatario', 'numero_origen', 'folio'], 'like', $patron($palabra)))
-                ->orWhereHas('acuerdoApoderado', fn (Builder $a) => $a->whereLike('ambito', $patron($palabra))));
+                ->orWhereHas('acuerdoApoderado', fn (Builder $a) => $a->whereLike('ambito', $patron($palabra)))
+                ->orWhereHas('citacion', fn (Builder $c) => $c->whereLike('motivo', $patron($palabra)))
+                ->orWhereHas('reunionComunal', fn (Builder $r) => $r->whereLike('tipo_red', $patron($palabra))));
         }
 
         $consulta
@@ -119,6 +121,20 @@ class Documento extends Model
         return match ($this->tipo) {
             TipoDocumento::Convivencia => $this->acuerdoApoderado?->estudiante_id,
             TipoDocumento::Citacion => $this->citacion?->estudiante_id,
+            default => null,
+        };
+    }
+
+    /**
+     * Dato del módulo que ayuda a reconocer el documento en una lista.
+     */
+    public function resumen(): ?string
+    {
+        return match ($this->tipo) {
+            TipoDocumento::Correspondencia => $this->correspondencia?->materia,
+            TipoDocumento::Convivencia => $this->acuerdoApoderado?->ambito,
+            TipoDocumento::Citacion => $this->citacion ? "Motivo: {$this->citacion->motivo->value}" : null,
+            TipoDocumento::ReunionComunal => $this->reunionComunal?->tipo_red->value,
             default => null,
         };
     }

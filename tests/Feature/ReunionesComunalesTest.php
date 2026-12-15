@@ -161,6 +161,16 @@ class ReunionesComunalesTest extends TestCase
         $this->actingAs($this->usuario('docente'))->get(route('panel'))->assertDontSee('Compromisos de reuniones');
     }
 
+    public function test_el_inicio_ofrece_registrar_una_reunion_a_quien_puede_hacerlo(): void
+    {
+        foreach (['utp', 'direccion'] as $usuario) {
+            $this->actingAs($this->usuario($usuario))->get(route('panel'))->assertSee(route('reuniones.create'));
+        }
+        foreach (['secretaria', 'convivencia', 'administracion', 'docente'] as $usuario) {
+            $this->actingAs($this->usuario($usuario))->get(route('panel'))->assertDontSee(route('reuniones.create'));
+        }
+    }
+
     public function test_los_compromisos_de_una_reunion_confidencial_o_eliminada_no_se_muestran(): void
     {
         $confidencial = $this->registrar(['confidencial' => 1, 'titulo' => 'Reunión confidencial ficticia'], 'direccion');

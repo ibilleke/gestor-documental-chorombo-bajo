@@ -2,7 +2,7 @@
     <h1 class="mb-6 text-2xl font-semibold text-marino">Buscador</h1>
 
     <form method="GET" action="{{ route('buscador.index') }}" class="mb-6 rounded-xl border border-borde bg-white p-4">
-        <x-campo nombre="texto" etiqueta="¿Qué documento busca?" ayuda="Palabras del título o del asunto, número de folio, emisor o destinatario"
+        <x-campo nombre="texto" etiqueta="¿Qué documento busca?" ayuda="Nombre, asunto, número de folio, emisor, destinatario o motivo de la citación"
             :valor="$filtros['texto'] ?? null" maxlength="100" autocomplete="off" />
         {{-- Plegados para que los resultados queden a la vista; abiertos si hay alguno aplicado --}}
         <details class="mb-5" @if (array_diff_key($filtros, ['texto' => 1])) open @endif>
@@ -56,7 +56,7 @@
                             <td class="px-4 py-3"><x-insignia>{{ $documento->tipo->value }}</x-insignia></td>
                             <td class="px-4 py-3">
                                 <span class="font-semibold">{{ $documento->titulo }}</span>
-                                @if ($detalle = $documento->correspondencia?->materia ?? $documento->acuerdoApoderado?->ambito)
+                                @if ($detalle = $documento->resumen())
                                     <span class="block text-sm text-ayuda">{{ $detalle }}</span>
                                 @endif
                                 @if ($documento->confidencial)

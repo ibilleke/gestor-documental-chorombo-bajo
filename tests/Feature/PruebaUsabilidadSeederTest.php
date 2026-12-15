@@ -59,13 +59,14 @@ class PruebaUsabilidadSeederTest extends TestCase
 
         foreach (['direccion', 'secretaria', 'convivencia'] as $usuario) {
             $this->assertCount(2, $this->buscar($usuario, 'Estudiante Ficticia D'), $usuario);
+            $this->assertCount(1, $this->buscar($usuario, 'Estudiante Ficticia D pedagógico'), $usuario);
         }
 
         foreach (['direccion', 'secretaria', 'utp'] as $usuario) {
             $this->assertCount(2, $oficios = $this->buscar($usuario, 'techumbre'), $usuario);
             $this->get(route('documentos.archivo', $oficios[0]))->assertOk();
         }
-        $this->get(route('documentos.archivo', $this->buscar('convivencia', 'mesa de convivencia')[0]))->assertOk();
+        $this->get(route('documentos.archivo', $this->buscar('convivencia', 'minuta mesa comunal')[0]))->assertOk();
 
         $this->actingAs(User::firstWhere('email', 'direccion@ejemplo.cl'))->get(route('panel'))->assertSee('Permisos pendientes de V°B°: 1');
         Storage::disk('local')->assertExists(array_map(

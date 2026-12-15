@@ -23,7 +23,7 @@ class BuscadorController extends Controller
 
         return view('buscador.index', [
             'documentos' => Documento::visiblesPara($usuario)->filtrar($filtros)
-                ->with('rol', 'correspondencia', 'permisoAdministrativo', 'citacion.estudiante', 'acuerdoApoderado.estudiante')
+                ->with('rol', 'correspondencia', 'permisoAdministrativo', 'citacion.estudiante', 'acuerdoApoderado.estudiante', 'reunionComunal')
                 ->latest('fecha')->latest('id')
                 ->paginate(20)->withQueryString(),
             'filtros' => $filtros,

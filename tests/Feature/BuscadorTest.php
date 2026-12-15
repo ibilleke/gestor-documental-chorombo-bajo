@@ -4,7 +4,9 @@ namespace Tests\Feature;
 
 use App\Enums\EstadoCitacion;
 use App\Enums\EstadoPermisoAdministrativo;
+use App\Enums\MotivoCitacion;
 use App\Enums\TipoDocumento;
+use App\Enums\TipoRed;
 use App\Models\AcuerdoApoderado;
 use App\Models\Citacion;
 use App\Models\Correspondencia;
@@ -74,14 +76,15 @@ class BuscadorTest extends TestCase
         ]);
         Citacion::factory()->create([
             'documento_id' => $this->documento(TipoDocumento::Citacion, 'Citación ficticia'),
-            'estudiante_id' => $estudiante->id, 'estado' => EstadoCitacion::Asistio,
+            'estudiante_id' => $estudiante->id,
+            'estado' => EstadoCitacion::Asistio, 'motivo' => MotivoCitacion::Pedagogico,
             'funcionario_id' => Funcionario::factory()->create(['nombre' => 'Profesora Ficticia Citante'])->id,
         ]);
         AcuerdoApoderado::factory()->create([
             'documento_id' => $this->documento(TipoDocumento::Convivencia, 'Acuerdo ficticio'),
             'estudiante_id' => $estudiante->id, 'ambito' => 'Asistencia',
         ]);
-        ReunionComunal::factory()->create(['documento_id' => $this->documento(TipoDocumento::ReunionComunal, 'Reunión ficticia')]);
+        ReunionComunal::factory()->create(['documento_id' => $this->documento(TipoDocumento::ReunionComunal, 'Reunión ficticia'), 'tipo_red' => TipoRed::Convivencia]);
         $this->documento(TipoDocumento::ReunionComunal, 'Reunión eliminada')->delete();
     }
 
@@ -132,6 +135,8 @@ class BuscadorTest extends TestCase
             'palabras en otro orden y de distintos campos' => [['texto' => 'corporación 15 escolar'], ['Oficio N° 15/2026']],
             'una palabra que no aparece' => [['texto' => 'mobiliario inexistente'], []],
             'ámbito' => [['texto' => 'asistencia'], ['Acuerdo ficticio']],
+            'motivo de una citación' => [['texto' => 'citación pedagogico'], ['Citación ficticia']],
+            'red de una reunión' => [['texto' => 'mesa comunal'], ['Reunión ficticia']],
             'los comodines son texto' => [['texto' => '%'], []],
             'tipo' => [['tipo' => 'Citación'], ['Citación ficticia']],
             'fechas' => [['desde' => '2026-03-01', 'hasta' => '2026-03-10'], ['Oficio N° 15/2026']],
@@ -157,6 +162,14 @@ class BuscadorTest extends TestCase
         $this->assertSame($esperados, $this->buscar('direccion', $filtros));
     }
 
+    public function test_los_resultados_muestran_el_motivo_y_la_red(): void
+    {
+        $this->documentosDeTodosLosTipos();
+
+        $this->actingAs($this->usuario('direccion'))->get(route('buscador.index'))
+            ->assertSee('Motivo: Pedagógico')->assertSee('Mesa Comunal de Convivencia');
+    }
+
     public function test_filtra_por_rol_emisor_y_ofrece_solo_los_roles_con_documentos_visibles(): void
     {
         $this->documentosDeTodosLosTipos();
@@ -175,6 +188,7 @@ class BuscadorTest extends TestCase
         $this->documentosDeTodosLosTipos();
 
         $this->assertSame([], $this->buscar('utp', ['texto' => 'confidencial']));
+        $this->assertSame([], $this->buscar('utp', ['texto' => 'pedagógico']));
         $this->assertSame([], $this->buscar('utp', ['estudiante' => 'Ficticio A']));
         $this->assertSame(['Citación ficticia'], $this->buscar('secretaria', ['estudiante' => 'Ficticio A']));
         $this->assertSame([], $this->buscar('administracion', ['texto' => 'mobiliario']));

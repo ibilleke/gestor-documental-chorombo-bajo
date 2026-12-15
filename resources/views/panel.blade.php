@@ -29,6 +29,9 @@
         @can('acuerdos.crear')
             <x-boton variante="secundario" :href="route('convivencia.create')">Registrar en Convivencia</x-boton>
         @endcan
+        @can('reuniones.crear')
+            <x-boton variante="secundario" :href="route('reuniones.create')">Registrar reunión comunal</x-boton>
+        @endcan
         @can('create', App\Models\PermisoAdministrativo::class)
             <x-boton variante="secundario" :href="route('permisos-administrativos.create')">Solicitar permiso administrativo</x-boton>
         @endcan
