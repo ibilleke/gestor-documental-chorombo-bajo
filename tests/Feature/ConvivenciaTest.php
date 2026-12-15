@@ -205,4 +205,33 @@ class ConvivenciaTest extends TestCase
 
         $this->actingAs($this->usuario('direccion'))->delete(route('documentos.destroy', $otro), ['motivo' => 'Registro duplicado'])->assertSessionHasNoErrors();
     }
+
+    public function test_cada_consulta_de_un_registro_confidencial_queda_en_la_bitacora(): void
+    {
+        $documento = $this->registrar();
+        $consultas = fn () => Bitacora::where('accion', AccionBitacora::DocumentoConsultado)->get();
+
+        $this->actingAs($this->usuario('direccion'))->get(route('documentos.show', $documento))->assertOk();
+        $this->get(route('convivencia.edit', $documento))->assertOk();
+
+        $this->assertSame([$documento->id, $documento->id], $consultas()->pluck('documento_id')->all());
+        $this->assertSame([$this->usuario('direccion')->id], $consultas()->pluck('user_id')->unique()->all());
+        $this->assertSame([$this->estudiante()->id], $consultas()->pluck('estudiante_id')->unique()->all());
+
+        // La descarga ya tiene su propio registro, y un acceso denegado no es una consulta
+        $this->get(route('documentos.archivo', $documento))->assertOk();
+        $this->actingAs($this->usuario('secretaria'))->get(route('documentos.show', $documento))->assertForbidden();
+        $this->assertCount(2, $consultas());
+
+        // Los documentos no confidenciales no registran consultas
+        $this->get(route('documentos.show', Documento::firstWhere('titulo', 'Oficio ficticio de prueba')))->assertOk();
+        $this->assertCount(2, $consultas());
+
+        // La bitácora las muestra; el historial del documento no, para no ocultar los cambios
+        $this->actingAs($this->usuario('direccion'))->get(route('bitacora.index', ['accion' => 'documento_consultado']))
+            ->assertOk()->assertSee('Documento consultado')->assertSee('Usuario Dirección');
+        $historial = $this->get(route('documentos.show', $documento))->viewData('historial')->pluck('accion');
+        $this->assertContains(AccionBitacora::DocumentoRegistrado, $historial);
+        $this->assertNotContains(AccionBitacora::DocumentoConsultado, $historial);
+    }
 }

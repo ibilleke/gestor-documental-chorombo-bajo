@@ -13,6 +13,7 @@ enum AccionBitacora: string
     case DocumentoRegistrado = 'documento_registrado';
     case DocumentoEditado = 'documento_editado';
     case DocumentoArchivoAdjuntado = 'documento_archivo_adjuntado';
+    case DocumentoConsultado = 'documento_consultado';
     case DocumentoDescargado = 'documento_descargado';
     case DocumentoEliminado = 'documento_eliminado';
     case DocumentoRestaurado = 'documento_restaurado';
@@ -52,6 +53,7 @@ enum AccionBitacora: string
             self::PersonaRegistrada,
             self::PersonaEditada,
             self::DocumentoArchivoAdjuntado,
+            self::DocumentoConsultado,
             self::DocumentoDescargado,
             self::DocumentoRestaurado,
             self::DocumentoEliminado => false,

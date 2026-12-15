@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AccionBitacora;
 use App\Http\Requests\AdjuntarArchivoRequest;
 use App\Http\Requests\EliminarDocumentoRequest;
 use App\Models\Documento;
@@ -20,8 +21,9 @@ class DocumentoController extends Controller
     {
         return view('documentos.detalle', [
             'documento' => $documento->load('user', 'rol', 'correspondencia', 'permisoAdministrativo.funcionario', 'acuerdoApoderado.estudiante.apoderado', 'citacion.estudiante', 'citacion.apoderado', 'citacion.funcionario', 'reunionComunal.compromisos'),
+            // Las consultas se revisan en la bitácora: aquí desplazarían los cambios del documento
             'historial' => $request->user()->tienePermiso('bitacora.ver')
-                ? $documento->bitacoras()->with('user')->latest('id')->limit(20)->get()
+                ? $documento->bitacoras()->with('user')->where('accion', '!=', AccionBitacora::DocumentoConsultado)->latest('id')->limit(20)->get()
                 : null,
         ]);
     }

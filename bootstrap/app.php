@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\AccionBitacora;
+use App\Http\Middleware\ImpedirInsercionEnMarcos;
 use App\Models\Documento;
 use App\Services\BitacoraService;
 use Illuminate\Foundation\Application;
@@ -16,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Al inicio, para incluir también las páginas de error
+        $middleware->prepend(ImpedirInsercionEnMarcos::class);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('panel'));
     })

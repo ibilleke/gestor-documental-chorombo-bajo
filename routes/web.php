@@ -20,6 +20,7 @@ use App\Http\Controllers\SolicitudRolController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Middleware\AsegurarCuentaActiva;
 use App\Http\Middleware\ExigirCambioClave;
+use App\Http\Middleware\RegistrarConsultaConfidencial;
 use App\Models\Documento;
 use App\Models\PermisoAdministrativo;
 use App\Models\Rol;
@@ -41,7 +42,7 @@ Route::middleware(['auth', 'auth.session', AsegurarCuentaActiva::class])->group(
     Route::put('/cambiar-contrasena', [ClaveController::class, 'update'])->name('clave.update')->middleware('throttle:10,1');
 });
 
-Route::middleware(['auth', 'auth.session', AsegurarCuentaActiva::class, ExigirCambioClave::class])->group(function () {
+Route::middleware(['auth', 'auth.session', AsegurarCuentaActiva::class, ExigirCambioClave::class, RegistrarConsultaConfidencial::class])->group(function () {
     Route::get('/panel', PanelController::class)->name('panel');
 
     Route::get('/buscador', BuscadorController::class)->name('buscador.index')->can('viewAny', Documento::class);
