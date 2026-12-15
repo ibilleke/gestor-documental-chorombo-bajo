@@ -9,6 +9,7 @@ use App\Models\Permiso;
 use App\Models\Rol;
 use App\Models\SolicitudRol;
 use App\Models\User;
+use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -47,6 +48,49 @@ class GestionRolesService
 
             return $usuario;
         });
+    }
+
+    /**
+     * Crea la cuenta que inicia la plataforma. Solo si no hay otra de Dirección activa que pueda crearla.
+     *
+     * @param  array{name: string, email: string, password: string}  $datos
+     */
+    public function crearDireccion(array $datos): User
+    {
+        return DB::transaction(function () use ($datos) {
+            $this->bloquearRoles();
+
+            if ($this->hayDireccionActiva()) {
+                $this->rechazarCambio('Ya hay una cuenta de Dirección activa.');
+            }
+
+            // El nombre del rol se puede editar: se reconoce por sus permisos
+            $rol = Rol::whereHas('permisos', $this->permiso('roles.asignar'))
+                ->whereHas('permisos', $this->permiso('roles.configurar'))->orderBy('id')->first();
+            if (! $rol) {
+                $this->rechazarCambio('Falta cargar los roles base. Ejecute primero: php artisan db:seed');
+            }
+
+            $usuario = User::create([...$datos, 'activo' => true]);
+            $usuario->forceFill(['debe_cambiar_clave' => true])->save();
+            $usuario->roles()->attach($rol);
+
+            $this->bitacora->registrar(AccionBitacora::UsuarioCreado, null, $usuario, detalle: 'Creado desde el servidor');
+            $this->bitacora->registrar(AccionBitacora::RolAsignado, null, $usuario, $rol, 'Asignado desde el servidor');
+
+            return $usuario;
+        });
+    }
+
+    /**
+     * Si hay un usuario activo que pueda configurar y asignar roles (rol Dirección).
+     */
+    public function hayDireccionActiva(): bool
+    {
+        return User::where('activo', true)
+            ->whereHas('roles', fn (Builder $roles) => $roles->whereHas('permisos', $this->permiso('roles.asignar')))
+            ->whereHas('roles', fn (Builder $roles) => $roles->whereHas('permisos', $this->permiso('roles.configurar')))
+            ->exists();
     }
 
     /**
@@ -249,20 +293,14 @@ class GestionRolesService
         }
     }
 
-    /**
-     * Siempre debe quedar un usuario activo que pueda configurar y asignar roles (rol Dirección).
-     */
+    private function permiso(string $nombre): Closure
+    {
+        return fn (Builder $permisos) => $permisos->where('nombre', $nombre);
+    }
+
     private function asegurarQueAlguienApruebe(): void
     {
-        $conPermiso = fn (string $permiso) => fn (Builder $roles) => $roles
-            ->whereHas('permisos', fn (Builder $permisos) => $permisos->where('nombre', $permiso));
-
-        $existe = User::where('activo', true)
-            ->whereHas('roles', $conPermiso('roles.asignar'))
-            ->whereHas('roles', $conPermiso('roles.configurar'))
-            ->exists();
-
-        if (! $existe) {
+        if (! $this->hayDireccionActiva()) {
             $this->rechazarCambio('Debe quedar al menos un usuario activo con el rol Dirección.');
         }
     }
