@@ -17,6 +17,9 @@
         </section>
     @endif
 
+    @includeWhen($citaciones, 'citaciones.tarjeta')
+    @includeWhen($compromisos->isNotEmpty(), 'reuniones.tarjeta')
+
     @if ($saldo)
         <x-saldo-permisos :saldo="$saldo" titulo="Mis días de permiso en {{ today()->year }}" class="mb-6" />
     @endif

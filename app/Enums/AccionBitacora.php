@@ -18,6 +18,7 @@ enum AccionBitacora: string
     case PermisoAprobado = 'permiso_aprobado';
     case PermisoRechazado = 'permiso_rechazado';
     case FolioReservado = 'folio_reservado';
+    case CitacionEstadoCambiado = 'citacion_estado_cambiado';
     case RolCreado = 'rol_creado';
     case RolEditado = 'rol_editado';
     case RolAsignado = 'rol_asignado';
@@ -43,6 +44,7 @@ enum AccionBitacora: string
             self::FolioReservado,
             self::PermisoAprobado,
             self::PermisoRechazado,
+            self::CitacionEstadoCambiado,
             self::DocumentoArchivoAdjuntado,
             self::DocumentoDescargado,
             self::DocumentoEliminado => false,
@@ -58,6 +60,7 @@ enum AccionBitacora: string
         return match ($this) {
             self::DocumentoArchivoAdjuntado => 'Archivo adjuntado',
             self::ClaveCambiada => 'Contraseña cambiada',
+            self::CitacionEstadoCambiado => 'Estado de la citación cambiado',
             default => ucfirst(str_replace('_', ' ', $this->value)),
         };
     }

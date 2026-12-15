@@ -160,6 +160,21 @@ if (tipoConvivencia) {
     mostrar();
 }
 
+// Citaciones: la nueva fecha solo se pide al reprogramar
+const estadoCitacion = document.querySelector('[data-estado-citacion]');
+
+if (estadoCitacion) {
+    const nuevaFecha = document.querySelector('[data-nueva-fecha]');
+    const mostrar = () => {
+        const reprograma = estadoCitacion.value === 'Reprogramada';
+        nuevaFecha.hidden = !reprograma;
+        nuevaFecha.querySelector('input').disabled = !reprograma;
+    };
+
+    estadoCitacion.addEventListener('change', mostrar);
+    mostrar();
+}
+
 // Formulario de roles: un permiso sensible marca y bloquea "Rol delicado" (el servidor aplica la misma regla)
 const delicado = document.querySelector('[data-rol-delicado]');
 

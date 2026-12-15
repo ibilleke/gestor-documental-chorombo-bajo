@@ -1,5 +1,5 @@
 @php $listado = $documento->tipo->rutaListado(); @endphp
-<x-layouts.app :titulo="$documento->titulo" :migas="$listado === 'panel' ? [] : [$documento->tipo->value => route($listado)]">
+<x-layouts.app :titulo="$documento->titulo" :migas="$listado === 'panel' ? [] : [$documento->tipo->modulo() => route($listado)]">
     <div class="mb-6 flex flex-wrap items-center gap-3">
         <h1 class="text-2xl font-semibold text-marino">{{ $documento->titulo }}</h1>
         @if ($documento->confidencial)
@@ -9,6 +9,8 @@
             $documento->correspondencia !== null => 'correspondencia.edit',
             $documento->permisoAdministrativo !== null => 'permisos-administrativos.edit',
             $documento->acuerdoApoderado !== null => 'convivencia.edit',
+            $documento->citacion !== null => 'citaciones.edit',
+            $documento->reunionComunal !== null => 'reuniones.edit',
             default => null,
         })
             @can('update', $documento)
@@ -19,6 +21,8 @@
 
     @includeWhen($documento->permisoAdministrativo, 'permisos-administrativos.detalle')
     @includeWhen($documento->acuerdoApoderado, 'convivencia.detalle')
+    @includeWhen($documento->citacion, 'citaciones.detalle')
+    @includeWhen($documento->reunionComunal, 'reuniones.detalle')
 
     <section class="mb-6 rounded-xl border border-borde bg-white p-6">
         <h2 class="mb-4 text-xl font-semibold text-marino">Datos del documento</h2>

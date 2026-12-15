@@ -6,7 +6,9 @@ use App\Enums\EstadoCitacion;
 use App\Enums\MotivoCitacion;
 use Database\Factories\CitacionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,6 +27,32 @@ class Citacion extends Model
             'motivo' => MotivoCitacion::class,
             'estado' => EstadoCitacion::class,
         ];
+    }
+
+    /**
+     * Programadas o reprogramadas cuya fecha ya pasó: falta registrar si el apoderado asistió.
+     *
+     * @param  Builder<Citacion>  $consulta
+     */
+    #[Scope]
+    protected function sinAsistencia(Builder $consulta): void
+    {
+        $consulta->whereIn('estado', [EstadoCitacion::Programada, EstadoCitacion::Reprogramada])->where('fecha_hora', '<', now());
+    }
+
+    /**
+     * @param  Builder<Citacion>  $consulta
+     */
+    #[Scope]
+    protected function proximas(Builder $consulta, int $dias = 7): void
+    {
+        $consulta->whereIn('estado', [EstadoCitacion::Programada, EstadoCitacion::Reprogramada])
+            ->whereBetween('fecha_hora', [now(), now()->addDays($dias)->endOfDay()]);
+    }
+
+    public function faltaAsistencia(): bool
+    {
+        return in_array($this->estado, [EstadoCitacion::Programada, EstadoCitacion::Reprogramada], true) && $this->fecha_hora->isPast();
     }
 
     /**

@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\CitacionController;
 use App\Http\Controllers\ClaveController;
 use App\Http\Controllers\ConvivenciaController;
 use App\Http\Controllers\CorrespondenciaController;
 use App\Http\Controllers\DocumentoController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PermisoAdministrativoController;
+use App\Http\Controllers\ReunionComunalController;
 use App\Http\Controllers\RolController;
 use App\Http\Controllers\SesionController;
 use App\Http\Controllers\SolicitudRolController;
@@ -61,6 +63,27 @@ Route::middleware(['auth', 'auth.session', AsegurarCuentaActiva::class, ExigirCa
         Route::put('/{documento}', 'update')->name('update')->can('update', 'documento');
         Route::put('/{documento}/aprobar', 'aprobar')->name('aprobar')->can('resolver', 'documento');
         Route::put('/{documento}/rechazar', 'rechazar')->name('rechazar')->can('resolver', 'documento');
+    });
+
+    Route::prefix('citaciones')->name('citaciones.')->controller(CitacionController::class)->group(function () {
+        Route::get('/', 'index')->name('index')->can('citaciones.ver');
+        Route::get('/registrar', 'create')->name('create')->can('citaciones.crear');
+        Route::post('/', 'store')->name('store')->can('citaciones.crear');
+        Route::get('/{documento}/editar', 'edit')->name('edit')->can('update', 'documento');
+        Route::put('/{documento}', 'update')->name('update')->can('update', 'documento');
+        Route::put('/{documento}/estado', 'estado')->name('estado')->can('update', 'documento');
+    });
+
+    Route::prefix('reuniones')->name('reuniones.')->controller(ReunionComunalController::class)->group(function () {
+        Route::get('/', 'index')->name('index')->can('reuniones.ver');
+        Route::get('/compromisos', 'compromisos')->name('compromisos')->can('reuniones.ver');
+        Route::get('/registrar', 'create')->name('create')->can('reuniones.crear');
+        Route::post('/', 'store')->name('store')->can('reuniones.crear');
+        Route::get('/{documento}/editar', 'edit')->name('edit')->can('update', 'documento');
+        Route::put('/{documento}', 'update')->name('update')->can('update', 'documento');
+        Route::post('/{documento}/compromisos', 'agregarCompromiso')->name('compromisos.store')->can('update', 'documento');
+        Route::put('/compromisos/{compromiso}/estado', 'estadoCompromiso')->name('compromisos.estado');
+        Route::delete('/compromisos/{compromiso}', 'eliminarCompromiso')->name('compromisos.destroy');
     });
 
     Route::prefix('convivencia')->name('convivencia.')->controller(ConvivenciaController::class)->group(function () {

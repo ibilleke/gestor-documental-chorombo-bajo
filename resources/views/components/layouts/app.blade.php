@@ -10,7 +10,9 @@
     $menu = array_filter([
         ['Inicio', 'panel', 'panel', true],
         ['Correspondencia', 'correspondencia.index', 'correspondencia.*', auth()->user()->can('correspondencia.ver')],
+        ['Citaciones', 'citaciones.index', 'citaciones.*', auth()->user()->can('citaciones.ver')],
         ['Convivencia', 'convivencia.index', 'convivencia.*', auth()->user()->can('acuerdos.ver')],
+        ['Reuniones comunales', 'reuniones.index', 'reuniones.*', auth()->user()->can('reuniones.ver')],
         ['Permisos administrativos', 'permisos-administrativos.index', 'permisos-administrativos.*', auth()->user()->can('viewAny', App\Models\PermisoAdministrativo::class)],
         ['Usuarios', 'usuarios.index', 'usuarios.*', auth()->user()->can('viewAny', App\Models\User::class)],
         ['Roles', 'roles.index', 'roles.*', auth()->user()->can('viewAny', App\Models\Rol::class)],

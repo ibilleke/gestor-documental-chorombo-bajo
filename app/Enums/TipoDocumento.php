@@ -19,7 +19,22 @@ enum TipoDocumento: string
             self::Correspondencia => 'correspondencia.index',
             self::PermisoAdministrativo => 'permisos-administrativos.index',
             self::Convivencia => 'convivencia.index',
+            self::Citacion => 'citaciones.index',
+            self::ReunionComunal => 'reuniones.index',
             default => 'panel',
+        };
+    }
+
+    /**
+     * Nombre del módulo, como aparece en el menú.
+     */
+    public function modulo(): string
+    {
+        return match ($this) {
+            self::PermisoAdministrativo => 'Permisos administrativos',
+            self::Citacion => 'Citaciones',
+            self::ReunionComunal => 'Reuniones comunales',
+            default => $this->value,
         };
     }
 

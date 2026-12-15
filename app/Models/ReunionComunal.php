@@ -39,6 +39,6 @@ class ReunionComunal extends Model
      */
     public function compromisos(): HasMany
     {
-        return $this->hasMany(Compromiso::class);
+        return $this->hasMany(Compromiso::class)->orderBy('fecha_limite')->orderBy('id');
     }
 }

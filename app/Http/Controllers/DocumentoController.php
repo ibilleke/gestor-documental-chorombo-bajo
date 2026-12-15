@@ -19,7 +19,7 @@ class DocumentoController extends Controller
     public function show(Request $request, Documento $documento): View
     {
         return view('documentos.detalle', [
-            'documento' => $documento->load('user', 'rol', 'correspondencia', 'permisoAdministrativo.funcionario', 'acuerdoApoderado.estudiante.apoderado'),
+            'documento' => $documento->load('user', 'rol', 'correspondencia', 'permisoAdministrativo.funcionario', 'acuerdoApoderado.estudiante.apoderado', 'citacion.estudiante', 'citacion.apoderado', 'citacion.funcionario', 'reunionComunal.compromisos'),
             'historial' => $request->user()->tienePermiso('bitacora.ver')
                 ? $documento->bitacoras()->with('user')->latest('id')->limit(20)->get()
                 : null,
