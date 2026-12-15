@@ -100,6 +100,17 @@ class CorrespondenciaTest extends TestCase
         $this->registrar(['folio' => 1, 'fecha' => '2025-12-10']);
     }
 
+    /**
+     * Comparar el rango de un valor como "1e999999999" agotaría la memoria.
+     */
+    public function test_un_folio_no_entero_se_rechaza_sin_comparar_su_rango(): void
+    {
+        $this->actingAs($this->usuario('secretaria'))
+            ->post(route('correspondencia.store'), $this->datos(['folio' => '1e9']))->assertSessionHasErrors('folio');
+
+        $this->assertCount(1, session('errors')->get('folio'));
+    }
+
     public function test_el_folio_de_un_documento_eliminado_no_se_reutiliza(): void
     {
         $this->registrar(['folio' => 2])->delete();

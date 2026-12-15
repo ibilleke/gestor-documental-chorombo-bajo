@@ -191,6 +191,8 @@ class PermisosAdministrativosTest extends TestCase
             'cuarto de jornada' => [['dias' => 0.25], 'dias'],
             'cero días' => [['dias' => 0], 'dias'],
             'sin días' => [['dias' => ''], 'dias'],
+            // Con un exponente muy grande agotaría la memoria al compararlo
+            'notación científica' => [['dias' => '1e0'], 'dias'],
         ];
     }
 

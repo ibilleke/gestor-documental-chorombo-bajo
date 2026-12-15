@@ -69,7 +69,7 @@ class GuardarCorrespondenciaRequest extends FormRequest
             'clase' => ['required', Rule::enum(ClaseCorrespondencia::class)],
             ...$this->esRecibida()
                 ? ['folio' => ['prohibited'], 'numero_origen' => ['nullable', 'string', 'max:50']]
-                : ['folio' => ['required', 'integer', 'between:1,99999'], 'numero_origen' => ['prohibited']],
+                : ['folio' => ['bail', 'required', 'integer', 'between:1,99999'], 'numero_origen' => ['prohibited']],
             'fecha' => ['required', 'date_format:Y-m-d', 'after_or_equal:2000-01-01', 'before_or_equal:today'],
             'materia' => ['required', 'string', 'max:255'],
             'emisor' => ['required', 'string', 'max:255'],

@@ -26,7 +26,7 @@ class FiltrarPermisosRequest extends FormRequest
     {
         return [
             'estado' => ['nullable', Rule::enum(EstadoPermisoAdministrativo::class)],
-            'anio' => ['nullable', 'integer', 'between:2000,2100'],
+            'anio' => ['bail', 'nullable', 'integer', 'between:2000,2100'],
             'nombre' => ['nullable', 'string', 'max:100'],
         ];
     }

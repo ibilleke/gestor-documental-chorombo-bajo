@@ -48,7 +48,8 @@ class GuardarPermisoAdministrativoRequest extends FormRequest
                 'after_or_equal:'.($gestiona ? today()->subYear()->startOfYear() : today())->toDateString(),
                 'before_or_equal:'.today()->addYear()->endOfYear()->toDateString()],
             'fecha_termino' => ['required', 'date_format:Y-m-d', 'after_or_equal:fecha_inicio'],
-            'dias' => ['required', 'numeric', 'min:0.5', 'multiple_of:0.5'],
+            // decimal descarta la notación científica (1e999999999), que agotaría la memoria al comparar
+            'dias' => ['bail', 'required', 'numeric', 'decimal:0,2', 'min:0.5', 'multiple_of:0.5'],
         ];
 
         if (! $this->documento()) {
