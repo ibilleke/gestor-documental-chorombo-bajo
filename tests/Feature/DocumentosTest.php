@@ -146,6 +146,7 @@ class DocumentosTest extends TestCase
     {
         return [
             'tipo no permitido' => ['a.jpg', "\xFF\xD8\xFF"],
+            'programa' => ['a.exe', 'MZ ejecutable'],
             'programa renombrado como PDF' => ['a.pdf', 'MZ ejecutable'],
             'PHP renombrado como PDF' => ['a.pdf', '<?php echo 1;'],
             'PDF con extensión PHP' => ['a.php', '%PDF-1.4 texto'],
