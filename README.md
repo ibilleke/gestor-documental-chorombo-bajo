@@ -2,11 +2,11 @@
 
 Plataforma web de gestión documental para el equipo directivo de la **Escuela Básica G733 Chorombo Bajo** (María Pinto). Permite registrar, consultar y resguardar de forma ordenada los documentos que hoy se administran en papel: memos, oficios, permisos administrativos, citaciones y acuerdos con apoderados, y documentos de reuniones comunales.
 
-Además, se contempla un acceso acotado para docentes. El portal de apoderados queda para una segunda versión.
+Docentes y apoderados no tienen acceso a la plataforma, según lo indicado por la directora (BRIEF §15).
 
 Proyecto desarrollado en el marco de la asignatura Clínicas Tecnológicas del Instituto Profesional San Sebastián.
 
-> **Estado (14-12-2026):** fases 0 a 5 implementadas y Fase 6 (pruebas y validación) en curso. Están disponibles las historias HU-01 a HU-08; el portal de apoderados (HU-09) queda para una segunda versión.
+> **Estado (14-12-2026):** fases 0 a 5 implementadas y Fase 6 (pruebas y validación) en curso. Están disponibles las historias HU-01 a HU-08; el portal de apoderados (HU-09) quedó fuera de alcance el 16-12-2026.
 >
 > De la Fase 6 faltan la prueba de usabilidad con la directora y los futuros usuarios, la revisión jurídica de protección de datos y resolver sus brechas. **La plataforma todavía no debe usarse con datos reales.** El avance detallado está en [documentos/PLAN.md](documentos/PLAN.md).
 
@@ -23,7 +23,7 @@ Proyecto desarrollado en el marco de la asignatura Clínicas Tecnológicas del I
 | HU-06 | Reuniones comunales |
 | HU-07 | Buscador |
 | HU-08 | Bitácora y papelera |
-| HU-09 | Portal de apoderados (segunda versión) |
+| HU-09 | Portal de apoderados (fuera de alcance desde el 16-12-2026) |
 
 El detalle de cada historia, sus criterios de aceptación y las reglas de negocio está en [documentos/BRIEF.md](documentos/BRIEF.md).
 
@@ -246,7 +246,7 @@ erDiagram
 
 Notas del modelo:
 
-- `SOLICITUDES_DOCUMENTO` corresponde a la segunda versión (HU-09) y aún no existe en la base de datos.
+- `SOLICITUDES_DOCUMENTO` corresponde al portal de apoderados (HU-09, fuera de alcance) y no existe en la base de datos.
 - `CORRESPONDENCIAS`: la combinación `clase` + `folio` + `anio_escolar` es única (no se repite un folio de memo u oficio en el mismo año escolar).
 - `PERMISO_ROL` y `ROL_USER` son tablas pivote de muchos a muchos: un usuario puede tener varios roles y sus permisos son la suma de los de todos sus roles.
 - No se puede eliminar un rol mientras tenga usuarios asignados (`ROL_USER.rol_id` con restricción `restrict`).
@@ -342,7 +342,7 @@ Para la prueba de usabilidad con personas, `PruebaUsabilidadSeeder` carga docume
 
 - Durante el desarrollo se utilizan **exclusivamente datos ficticios**. No se cargan datos reales de estudiantes, apoderados ni funcionarios.
 - El archivo `.env` y cualquier credencial quedan fuera del repositorio.
-- El acceso se controla por roles y permisos (RBAC) con las funciones nativas de Laravel: todo lo que no está autorizado se niega. Los roles delicados solo se asignan con aprobación de Dirección, y un apoderado solo accede a la información de sus propios pupilos.
+- El acceso se controla por roles y permisos (RBAC) con las funciones nativas de Laravel: todo lo que no está autorizado se niega. Dirección administra las cuentas y los roles.
 - Los archivos adjuntos se almacenan en un disco privado y solo se entregan a través de un controlador que verifica los permisos del usuario.
 - Toda acción sobre un documento queda registrada en la bitácora, incluida cada consulta en pantalla de un documento confidencial. La eliminación es lógica, con posibilidad de restauración.
 - Todas las respuestas impiden que otro sitio muestre la plataforma dentro de un marco (*clickjacking*).

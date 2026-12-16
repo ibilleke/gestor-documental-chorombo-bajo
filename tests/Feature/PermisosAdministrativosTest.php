@@ -7,7 +7,9 @@ use App\Enums\EstadoPermisoAdministrativo;
 use App\Models\Bitacora;
 use App\Models\Documento;
 use App\Models\Funcionario;
+use App\Models\Permiso;
 use App\Models\PermisoAdministrativo;
+use App\Models\Rol;
 use App\Models\User;
 use App\Services\DocumentoService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -28,6 +30,8 @@ class PermisosAdministrativosTest extends TestCase
         $this->travelTo('2026-10-05 10:00');
         Storage::fake(DocumentoService::DISCO);
         $this->seed();
+        // El flujo de solicitud sigue disponible para los roles con este permiso
+        Rol::firstWhere('nombre', 'Docente')->permisos()->attach(Permiso::firstWhere('nombre', 'permisos_administrativos.crear'));
     }
 
     private function usuario(string $nombre): User
@@ -256,10 +260,11 @@ class PermisosAdministrativosTest extends TestCase
         $this->get(route('documentos.show', $documento))->assertOk()->assertSee('Sostenedor');
     }
 
-    public function test_el_autor_retira_una_solicitud_pendiente_pero_no_una_aprobada(): void
+    public function test_eliminan_direccion_y_administracion_pero_no_el_solicitante(): void
     {
         $retirada = $this->solicitar();
-        $this->delete(route('documentos.destroy', $retirada), ['motivo' => 'Ya no lo necesito'])->assertRedirect(route('permisos-administrativos.index'));
+        $this->delete(route('documentos.destroy', $retirada), ['motivo' => 'Ya no lo necesito'])->assertForbidden();
+        $this->actingAs($this->usuario('administracion'))->delete(route('documentos.destroy', $retirada), ['motivo' => 'Ya no lo necesita'])->assertRedirect(route('permisos-administrativos.index'));
         $this->assertSame(0.0, $this->saldo()->dias_pendientes);
 
         $aprobada = $this->solicitar();
@@ -270,6 +275,15 @@ class PermisosAdministrativosTest extends TestCase
         // Dirección sí puede anularla, y los días vuelven a estar disponibles
         $this->actingAs($this->usuario('direccion'))->delete(route('documentos.destroy', $aprobada), ['motivo' => 'No se usó'])->assertSessionHasNoErrors();
         $this->assertSame(6.0, $this->saldo()->diasDisponibles());
+    }
+
+    public function test_administracion_no_elimina_su_propio_permiso_resuelto(): void
+    {
+        $propio = $this->solicitar(['funcionario_id' => $this->usuario('administracion')->funcionario->id], 'administracion');
+        $this->actingAs($this->usuario('direccion'))->put(route('permisos-administrativos.aprobar', $propio))->assertSessionHasNoErrors();
+
+        $this->actingAs($this->usuario('administracion'))->delete(route('documentos.destroy', $propio), ['motivo' => 'x'])->assertForbidden();
+        $this->assertSame(1.0, $this->saldo('administracion')->dias_aprobados);
     }
 
     public function test_el_respaldo_se_adjunta_despues(): void

@@ -337,7 +337,7 @@ php artisan optimize
 | La sesión no se mantiene o aparece el error 419 | `SESSION_SECURE_COOKIE=true` sin HTTPS, o la página estuvo abierta más de 120 minutos |
 | Enlaces con `http://` | Revisar `APP_URL` y el proxy (3.6) |
 | La plataforma quedó en mantenimiento | Ejecutar `php artisan up` |
-| Una persona olvidó su contraseña | Dirección le asigna una provisoria en Usuarios. Administración puede hacerlo solo con cuentas sin roles delicados |
+| Una persona olvidó su contraseña | Dirección le asigna una provisoria en Usuarios. |
 | Nadie puede entrar con el rol Dirección | Con autorización escrita del establecimiento, ver el recuadro siguiente |
 
 > **Recuperar el acceso de Dirección.** Si la única cuenta de Dirección sigue activa pero nadie conoce su contraseña, se desactiva desde el servidor y se crea otra con un correo distinto:

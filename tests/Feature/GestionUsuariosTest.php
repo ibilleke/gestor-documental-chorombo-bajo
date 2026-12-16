@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\AccionBitacora;
 use App\Enums\AccionSolicitudRol;
 use App\Models\Bitacora;
+use App\Models\Permiso;
 use App\Models\Rol;
 use App\Models\SolicitudRol;
 use App\Models\User;
@@ -18,6 +19,8 @@ class GestionUsuariosTest extends TestCase
 
     private const CLAVE = 'Clave-Ficticia-2026';
 
+    private const GESTION_CUENTAS = ['usuarios.ver', 'usuarios.crear', 'usuarios.editar', 'roles.asignar_no_delicados', 'roles.solicitar'];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -28,6 +31,14 @@ class GestionUsuariosTest extends TestCase
     private function usuario(string $prefijo): User
     {
         return User::firstWhere('email', "{$prefijo}@ejemplo.cl");
+    }
+
+    /**
+     * Dirección puede configurar los roles. Estas pruebas cubren esa posibilidad, aunque el rol no traiga el permiso al instalar.
+     */
+    private function conceder(string $rol, string ...$permisos): void
+    {
+        Rol::firstWhere('nombre', $rol)->permisos()->syncWithoutDetaching(Permiso::whereIn('nombre', $permisos)->pluck('id'));
     }
 
     private function rol(string $nombre): Rol
@@ -52,11 +63,9 @@ class GestionUsuariosTest extends TestCase
 
     public function test_solo_los_roles_con_permiso_ven_usuarios(): void
     {
-        foreach (['direccion', 'administracion'] as $prefijo) {
-            $this->actingAs($this->usuario($prefijo))->get(route('usuarios.index'))->assertOk();
-        }
+        $this->actingAs($this->usuario('direccion'))->get(route('usuarios.index'))->assertOk();
 
-        foreach (['secretaria', 'utp', 'convivencia', 'docente', 'apoderado'] as $prefijo) {
+        foreach (['administracion', 'secretaria', 'utp', 'convivencia', 'docente', 'apoderado'] as $prefijo) {
             $this->actingAs($this->usuario($prefijo))->get(route('usuarios.index'))->assertForbidden();
         }
     }
@@ -78,6 +87,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_administracion_crea_un_usuario_activo_con_un_rol_no_delicado(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $this->actingAs($this->usuario('administracion'))
             ->post(route('usuarios.store'), $this->datosNuevos(['Docente']))
             ->assertRedirect(route('usuarios.index'));
@@ -91,6 +101,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_un_usuario_nuevo_con_rol_delicado_queda_inactivo_hasta_la_aprobacion(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $administracion = $this->usuario('administracion');
         $this->actingAs($administracion)->post(route('usuarios.store'), $this->datosNuevos(['Convivencia Escolar']));
 
@@ -117,6 +128,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_una_cuenta_nueva_rechazada_sigue_inactiva_y_no_se_activa_sin_roles(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $this->actingAs($this->usuario('administracion'))
             ->post(route('usuarios.store'), $this->datosNuevos(['Administración']));
         $this->actingAs($this->usuario('direccion'))->put(route('solicitudes-rol.rechazar', SolicitudRol::sole()));
@@ -140,6 +152,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_el_usuario_debe_tener_al_menos_un_rol(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $this->actingAs($this->usuario('administracion'))
             ->post(route('usuarios.store'), $this->datosNuevos([]))
             ->assertSessionHasErrors(['roles' => 'Seleccione al menos un rol.']);
@@ -152,6 +165,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_valida_correo_unico_y_contrasena_segura(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $this->actingAs($this->usuario('administracion'))
             ->post(route('usuarios.store'), [
                 ...$this->datosNuevos(['Docente']),
@@ -164,6 +178,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_el_formulario_no_permite_activar_la_cuenta_ni_saltar_la_aprobacion(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $this->actingAs($this->usuario('administracion'))->post(route('usuarios.store'), [
             ...$this->datosNuevos(['Convivencia Escolar']), 'activo' => 1, 'pendiente_aprobacion' => 0,
         ]);
@@ -174,6 +189,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_administracion_edita_una_cuenta_sin_rol_delicado(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $docente = $this->usuario('docente');
         $claveAnterior = $docente->password;
 
@@ -189,6 +205,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_administracion_no_puede_tomar_el_control_de_una_cuenta_con_rol_delicado(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $this->actingAs($this->usuario('administracion'));
 
         foreach (['direccion', 'convivencia', 'utp.convivencia'] as $prefijo) {
@@ -207,6 +224,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_administracion_asigna_de_inmediato_un_rol_no_delicado(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $docente = $this->usuario('docente');
 
         $this->actingAs($this->usuario('administracion'))->put(route('usuarios.roles.update', $docente), [
@@ -219,6 +237,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_administracion_solo_solicita_un_rol_delicado_y_no_duplica_la_solicitud(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $docente = $this->usuario('docente');
         $seleccion = ['roles' => [$this->rol('Docente')->id, $this->rol('Dirección')->id]];
 
@@ -232,6 +251,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_administracion_no_cambia_sus_propios_roles_sin_aprobacion(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $administracion = $this->usuario('administracion');
 
         // Docente no es delicado, pero el cambio es en la propia cuenta
@@ -245,6 +265,7 @@ class GestionUsuariosTest extends TestCase
 
     public function test_no_se_puede_dejar_a_un_usuario_sin_rol_vigente_mientras_espera_aprobacion(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $docente = $this->usuario('docente');
 
         $this->actingAs($this->usuario('administracion'))
@@ -258,11 +279,17 @@ class GestionUsuariosTest extends TestCase
     public function test_un_rol_sin_permisos_de_gestion_no_puede_cambiar_usuarios_por_url(): void
     {
         $docente = $this->usuario('docente');
-        $this->actingAs($this->usuario('secretaria'));
 
-        $this->post(route('usuarios.store'), $this->datosNuevos(['Dirección']))->assertForbidden();
-        $this->put(route('usuarios.roles.update', $docente), ['roles' => [$this->rol('Dirección')->id]])->assertForbidden();
-        $this->put(route('usuarios.update', $docente), [])->assertForbidden();
+        // Al instalar, solo Dirección administra las cuentas (BRIEF §15, R2)
+        foreach (['administracion', 'secretaria'] as $prefijo) {
+            $this->actingAs($this->usuario($prefijo));
+
+            $this->get(route('usuarios.create'))->assertForbidden();
+            $this->post(route('usuarios.store'), $this->datosNuevos(['Docente']))->assertForbidden();
+            $this->put(route('usuarios.roles.update', $docente), ['roles' => [$this->rol('Secretaría')->id]])->assertForbidden();
+            $this->put(route('usuarios.update', $docente), [])->assertForbidden();
+            $this->put(route('usuarios.estado.update', $docente), ['activo' => 0])->assertForbidden();
+        }
 
         $this->assertDatabaseMissing('users', ['email' => 'nueva@ejemplo.cl']);
     }
@@ -316,13 +343,14 @@ class GestionUsuariosTest extends TestCase
         $this->actingAs($this->usuario('direccion'))->get(route('panel'))
             ->assertSee(route('usuarios.index'))->assertSee(route('roles.index'))->assertSee(route('solicitudes-rol.index'));
         $this->actingAs($this->usuario('administracion'))->get(route('panel'))
-            ->assertSee(route('usuarios.index'))->assertDontSee(route('roles.index'))->assertDontSee(route('solicitudes-rol.index'));
+            ->assertDontSee(route('usuarios.index'))->assertDontSee(route('roles.index'))->assertDontSee(route('solicitudes-rol.index'));
         $this->actingAs($this->usuario('secretaria'))->get(route('panel'))
             ->assertDontSee(route('usuarios.index'))->assertDontSee(route('roles.index'));
     }
 
     public function test_las_pantallas_de_usuarios_se_muestran_segun_el_permiso(): void
     {
+        $this->conceder('Administración', ...self::GESTION_CUENTAS);
         $convivencia = $this->usuario('convivencia');
         $this->actingAs($this->usuario('administracion'));
 

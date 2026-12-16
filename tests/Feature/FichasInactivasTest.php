@@ -211,13 +211,13 @@ class FichasInactivasTest extends TestCase
 
     public function test_un_funcionario_inactivo_no_tiene_permisos_nuevos(): void
     {
-        $ficha = $this->usuario('docente')->funcionario;
+        $ficha = $this->usuario('secretaria')->funcionario;
         $ficha->update(['activo' => false]);
         $datos = ['fecha_inicio' => '2026-12-16', 'fecha_termino' => '2026-12-16', 'dias' => 1];
         $registrados = Documento::count();
 
         // Ni solicitados por la propia persona
-        $this->actingAs($this->usuario('docente'));
+        $this->actingAs($this->usuario('secretaria'));
         $this->get(route('permisos-administrativos.create'))->assertOk()->assertSee('Su ficha de funcionario está inactiva');
         $this->post(route('permisos-administrativos.store'), $datos)->assertSessionHasErrors('funcionario_id');
 

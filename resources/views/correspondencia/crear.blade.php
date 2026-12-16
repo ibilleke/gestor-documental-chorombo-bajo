@@ -40,7 +40,7 @@
         </x-paso>
 
         <x-paso numero="3" total="3" titulo="Adjuntar archivo">
-            <p class="mb-4">Si el documento está en papel, escanéelo en PDF antes de continuar.</p>
+            <p class="mb-4">Si el documento está en papel, escanéelo en PDF o tómele una foto nítida antes de continuar.</p>
             <x-adjuntar-archivo />
         </x-paso>
 

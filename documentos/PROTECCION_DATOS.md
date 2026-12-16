@@ -17,7 +17,7 @@ Revisión del 14-12-2026 (PLAN, Fase 6). Compara la plataforma con la Ley 19.628
 | Estudiantes (en su mayoría, menores de 14 años) | RUN, nombre, curso, apoderado, citaciones y documentos de convivencia | Dirección y Administración gestionan las fichas; Secretaría las consulta. Convivencia: solo Convivencia Escolar y Dirección |
 | Apoderados | RUN, nombre, teléfono y citaciones | Igual que las fichas de estudiantes |
 | Funcionarios | RUN, nombre, cargo, días de permiso y solicitudes | Dirección y Administración; cada persona ve sus propias solicitudes |
-| Usuarios | Nombre, correo, contraseña cifrada con *hash*, roles y acciones en la bitácora | Dirección y Administración |
+| Usuarios | Nombre, correo, contraseña cifrada con *hash*, roles y acciones en la bitácora | Dirección; Administración consulta la bitácora |
 
 Los archivos adjuntos pueden contener otros datos personales que la plataforma no controla.
 
@@ -32,7 +32,7 @@ Los archivos adjuntos pueden contener otros datos personales que la plataforma n
 | Datos de salud | Art. 16 bis | Cumple en lo técnico | No hay campos de salud y los formularios advierten que no se adjunten certificados. La plataforma no revisa el contenido de los archivos |
 | Seguridad | Art. 14 quinquies; Ley 19.628, art. 11 | Parcial | Hay control de acceso, bitácora y pruebas de seguridad. Faltan HTTPS, respaldos con prueba de restauración y cifrado del disco del servidor (Fase 7) |
 | Trazabilidad del acceso a datos de menores | Arts. 14 quinquies y 16 quáter | Cumple | **B1, resuelta el 14-12-2026.** La bitácora registra cada descarga y cada consulta en pantalla de un documento confidencial, con el usuario y el estudiante. Los listados y el buscador, que muestran títulos, no se registran |
-| Plazo de conservación y supresión | Art. 3 c) y 7; Ley 19.628, art. 6 | No cumple | **B2.** No hay plazos definidos ni forma de suprimir o anonimizar: las fichas y la papelera se conservan sin límite |
+| Plazo de conservación y supresión | Art. 3 c) y 7; Ley 19.628, art. 6 | No cumple | **B2.** La directora indicó 5 años (BRIEF §15, R7), sin confirmar en la revisión jurídica. No hay forma de suprimir o anonimizar: las fichas y la papelera se conservan sin límite |
 | Información al titular | Art. 3 g) y 14 ter | En preparación | **B3.** Página desarrollada el 14-12-2026, en borrador. Faltan los datos del establecimiento y la revisión jurídica; hasta entonces no se muestra en producción |
 | Atención de derechos | Arts. 4 a 11 y 23; Ley 19.628, arts. 12 y 16 | En preparación | **B4.** Procedimiento propuesto en [PROCEDIMIENTOS_DATOS.md](PROCEDIMIENTOS_DATOS.md). Faltan el responsable y el correo. Reunir los datos de una persona se hace módulo por módulo |
 | Aviso de vulneraciones | Art. 14 sexies | En preparación | **B5.** Procedimiento propuesto en [PROCEDIMIENTOS_DATOS.md](PROCEDIMIENTOS_DATOS.md). Falta designar a los responsables. El aviso a los titulares es obligatorio si hay datos sensibles o de menores de 14 años |
@@ -47,7 +47,7 @@ Ninguna está decidida: **[A definir]**. B3, B4 y B5 tienen una propuesta prepar
 
 | Brecha | Propuesta | Tipo | Cuándo |
 |---|---|---|---|
-| B2 | Que el establecimiento defina los plazos por tipo de documento. Después, desarrollar la anonimización de fichas y la eliminación definitiva al cumplirse el plazo | Decisión y desarrollo | Plazos: antes de usar datos reales. Desarrollo: antes del 15-10-2027 |
+| B2 | Confirmar en la revisión jurídica el plazo de 5 años indicado por la directora (R7) y si algún tipo de documento exige otro. Después, desarrollar la anonimización de fichas y la eliminación definitiva al cumplirse el plazo | Decisión y desarrollo | Plazos: antes de usar datos reales. Desarrollo: antes del 15-10-2027 |
 | B3 | Página "Protección de datos personales", accesible sin iniciar sesión, con el contenido del art. 14 ter | Desarrollo y texto validado | Antes de usar datos reales |
 | B4 | Correo o formulario de contacto, un responsable y un registro de solicitudes. Plazo de respuesta: 2 días hábiles hoy (Ley 19.628, art. 16) y 30 días corridos desde el 15-10-2027, o 2 días hábiles para un bloqueo temporal (art. 11) | Procedimiento | Antes de usar datos reales |
 | B5 | Procedimiento de una página: quién evalúa, a quién se avisa y qué se registra. La ley no fija horas: exige avisar sin dilaciones indebidas | Procedimiento | Con el manual técnico (Fase 7) |

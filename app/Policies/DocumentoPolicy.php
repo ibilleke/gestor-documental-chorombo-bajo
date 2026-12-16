@@ -7,7 +7,7 @@ use App\Models\Documento;
 use App\Models\User;
 
 /**
- * Los permisos de un documento dependen de su tipo, su confidencialidad y su autor.
+ * Los permisos de un documento dependen de su tipo, su confidencialidad y, en los permisos administrativos, de su titular.
  * Documento::visiblesPara() aplica las mismas reglas de consulta en los listados.
  */
 class DocumentoPolicy
@@ -79,14 +79,16 @@ class DocumentoPolicy
     }
 
     /**
-     * Elimina quien registró el documento o quien tiene el permiso del módulo (BRIEF §15, D10).
-     * Un permiso ya resuelto solo lo elimina Dirección: de otro modo, el autor recuperaría sus días.
+     * Elimina quien tiene el permiso del módulo; haber registrado el documento no basta (BRIEF §15, R4).
+     * Nadie elimina su propio permiso ya resuelto, salvo quien aprueba: de otro modo, recuperaría sus días.
      */
     public function delete(User $usuario, Documento $documento): bool
     {
         return $this->view($usuario, $documento)
-            && (($documento->user_id === $usuario->id && ! $this->estaResuelto($documento))
-                || $usuario->tienePermiso($documento->tipo->permiso('eliminar')));
+            && $usuario->tienePermiso($documento->tipo->permiso('eliminar'))
+            && (! $this->estaResuelto($documento)
+                || ! $this->esPermisoPropio($usuario, $documento)
+                || $usuario->tienePermiso('permisos_administrativos.aprobar'));
     }
 
     /**

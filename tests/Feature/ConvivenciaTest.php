@@ -193,12 +193,23 @@ class ConvivenciaTest extends TestCase
         $this->put(route('convivencia.update', $oficio), $this->datos())->assertNotFound();
     }
 
-    public function test_eliminar_lo_hace_el_autor_o_direccion(): void
+    public function test_registra_una_derivacion_a_un_organismo_externo_como_confidencial(): void
+    {
+        $derivacion = $this->registrar(['tipo' => 'Derivación a organismo externo', 'fecha_firma' => null]);
+
+        $this->assertSame(TipoAcuerdo::Derivacion, $derivacion->acuerdoApoderado->tipo);
+        $this->assertTrue($derivacion->confidencial);
+        $this->actingAs($this->usuario('utp'))->get(route('documentos.show', $derivacion))->assertForbidden();
+    }
+
+    public function test_eliminar_lo_hace_direccion_y_no_el_autor(): void
     {
         $documento = $this->registrar();
         $otro = $this->registrar(usuario: 'utp.convivencia');
 
         $this->actingAs($this->usuario('convivencia'))->delete(route('documentos.destroy', $otro), ['motivo' => 'x'])->assertForbidden();
+        $this->delete(route('documentos.destroy', $documento), ['motivo' => 'x'])->assertForbidden();
+        $this->actingAs($this->usuario('direccion'));
         $this->delete(route('documentos.destroy', $documento), ['motivo' => 'Registro duplicado'])->assertRedirect(route('convivencia.index'));
         $this->get(route('convivencia.index'))->assertDontSee('Ámbito ficticio de prueba (10');
         $this->assertSame(1, $this->get(route('convivencia.index', ['estudiante' => 'Ficticia B']))->viewData('registros')->total());

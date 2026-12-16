@@ -135,7 +135,7 @@ class ConfiguracionRolesTest extends TestCase
             'nombre' => 'Inspectoría', 'permisos' => $administracion->permisos->modelKeys(),
         ]);
 
-        $this->actingAs($this->usuario('administracion'))->get(route('usuarios.index'))->assertOk();
+        $this->actingAs($this->usuario('administracion'))->get(route('papelera.index'))->assertOk();
     }
 
     public function test_direccion_aprueba_una_asignacion(): void

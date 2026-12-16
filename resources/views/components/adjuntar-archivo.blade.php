@@ -10,7 +10,7 @@
         @error($nombre) aria-invalid="true" @enderror
         class="w-full rounded-md border-[1.5px] border-[#9aaabb] bg-white p-2 file:mr-4 file:min-h-11 file:cursor-pointer file:rounded-md file:border-0 file:bg-primario file:px-5 file:font-semibold file:text-white focus:outline-3 focus:outline-primario/40 aria-invalid:border-error">
     <p id="{{ $nombre }}-ayuda" class="mt-1 text-sm text-ayuda">
-        PDF o Word, máximo {{ ArchivoPermitido::MAXIMO_MB }} MB. No adjunte certificados médicos ni otros datos de salud.
+        PDF, Word o foto (JPG o PNG), máximo {{ ArchivoPermitido::MAXIMO_MB }} MB. No adjunte certificados médicos ni otros datos de salud.
     </p>
     <p id="{{ $nombre }}-estado" class="mt-1 text-sm font-semibold" role="status" data-archivo-estado></p>
     @error($nombre)

@@ -22,9 +22,8 @@ Grupos pequeños por rol. Cada persona usa su propio computador; quien guía no 
 | 2 | Secretaría | 45 min |
 | 3 | Convivencia Escolar | 45 min |
 | 4 | Jefatura de UTP | 30 min |
-| 5 | Docentes | 20 min |
 
-Administración y Dirección van primero, porque crean las cuentas, mantienen las fichas y aprueban.
+Administración y Dirección van primero: Dirección crea las cuentas y aprueba, y Administración mantiene las fichas.
 
 ### Parte común (15 min)
 
@@ -39,9 +38,8 @@ Administración y Dirección van primero, porque crean las cuentas, mantienen la
 | Secretaría | Registrar un oficio con su PDF; reservar un número; registrar una citación y su resultado; encontrar un oficio por su asunto |
 | Convivencia Escolar | Registrar una entrevista con un ámbito general; abrir el historial de un estudiante; registrar una citación |
 | Jefatura de UTP | Registrar una reunión con su minuta; agregar un compromiso y marcarlo cumplido |
-| Docente | Solicitar un permiso de un día y revisar su estado |
-| Administración | Crear una cuenta; registrar un apoderado y su estudiante; desactivar una cuenta; restaurar un documento |
-| Dirección | Aprobar y rechazar un permiso; resolver una solicitud de rol; buscar un documento de otro módulo; revisar la bitácora |
+| Administración | Registrar un apoderado y su estudiante; eliminar y restaurar un documento |
+| Dirección | Crear y desactivar una cuenta; aprobar y rechazar un permiso; buscar un documento de otro módulo; revisar la bitácora |
 
 ### Cierre (5 min)
 

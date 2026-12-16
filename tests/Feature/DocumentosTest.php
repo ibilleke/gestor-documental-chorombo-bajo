@@ -23,6 +23,10 @@ class DocumentosTest extends TestCase
 
     private const OLE = "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1";
 
+    private const JPG = "\xFF\xD8\xFF\xE0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xFF\xD9";
+
+    private const PNG = "\x89PNG\r\n\x1A\n\x00\x00\x00\x0DIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90\x77\x53\xDE";
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -67,12 +71,13 @@ class DocumentosTest extends TestCase
         $this->assertStringStartsWith('%PDF-', $respuesta->streamedContent());
         $this->assertStringContainsString('no-store', $respuesta->headers->get('Cache-Control'));
 
+        $this->actingAs($this->usuario('direccion'));
         $this->delete(route('documentos.destroy', $documento), ['motivo' => 'Duplicado'])->assertRedirect(route('correspondencia.index'));
 
         $this->assertSoftDeleted($documento, deletedAtColumn: 'eliminado_en');
         $eliminado = Documento::withTrashed()->find($documento->id);
         $this->assertSame('Duplicado', $eliminado->motivo_eliminacion);
-        $this->assertSame($this->usuario('secretaria')->id, $eliminado->eliminado_por);
+        $this->assertSame($this->usuario('direccion')->id, $eliminado->eliminado_por);
         Storage::disk(DocumentoService::DISCO)->assertExists($documento->archivo_ruta);
 
         $this->assertSame([
@@ -136,6 +141,9 @@ class DocumentosTest extends TestCase
             'extensión en mayúsculas' => ['a.PDF', '%PDF-1.4 texto'],
             'Word 97-2003' => ['a.doc', self::OLE.mb_convert_encoding('WordDocument', 'UTF-16LE')],
             'Word actual' => ['a.docx', "PK\x03\x04 word/document.xml"],
+            'foto JPG' => ['a.jpg', self::JPG],
+            'foto JPEG en mayúsculas' => ['a.JPEG', self::JPG],
+            'foto PNG' => ['a.png', self::PNG],
         ];
     }
 
@@ -145,7 +153,11 @@ class DocumentosTest extends TestCase
     public static function archivosInvalidos(): array
     {
         return [
-            'tipo no permitido' => ['a.jpg', "\xFF\xD8\xFF"],
+            'tipo no permitido' => ['a.gif', 'GIF89a'],
+            'programa renombrado como foto' => ['a.jpg', 'MZ ejecutable'],
+            'PHP renombrado como foto' => ['a.png', '<?php echo 1;'],
+            'PDF con extensión de foto' => ['a.jpg', '%PDF-1.4 texto'],
+            'foto PNG con extensión JPG' => ['a.jpg', self::PNG],
             'programa' => ['a.exe', 'MZ ejecutable'],
             'programa renombrado como PDF' => ['a.pdf', 'MZ ejecutable'],
             'PHP renombrado como PDF' => ['a.pdf', '<?php echo 1;'],
@@ -160,7 +172,7 @@ class DocumentosTest extends TestCase
     }
 
     #[DataProvider('archivosValidos')]
-    public function test_acepta_pdf_y_word(string $nombre, string $contenido): void
+    public function test_acepta_pdf_word_y_fotos(string $nombre, string $contenido): void
     {
         $documento = $this->registrar();
 
@@ -190,7 +202,7 @@ class DocumentosTest extends TestCase
         $this->actingAs($this->usuario('secretaria'));
 
         $this->put(route('documentos.archivo.update', $documento), ['archivo' => self::pdf()->size(18 * 1024)])
-            ->assertSessionHasErrors(['archivo' => 'El archivo pesa 18,0 MB. El máximo es 15 MB. Intente escanearlo en menor calidad.']);
+            ->assertSessionHasErrors(['archivo' => 'El archivo pesa 18,0 MB. El máximo es 15 MB. Intente escanearlo o fotografiarlo en menor calidad.']);
         $this->put(route('documentos.archivo.update', $documento), ['archivo' => self::pdf()->size(15 * 1024)])
             ->assertSessionHasNoErrors();
         $this->put(route('documentos.archivo.update', $documento))->assertSessionHasErrors('archivo');
@@ -235,8 +247,9 @@ class DocumentosTest extends TestCase
             $this->registrar('direccion', $tipo);
             $this->registrar('direccion', $tipo, confidencial: true);
         }
-        // Permiso propio del docente, registrado por otra persona en su nombre
-        PermisoAdministrativo::factory()->create(['funcionario_id' => $this->usuario('docente')->funcionario->id]);
+        // Permiso propio de Secretaría, registrado por otra persona en su nombre
+        $antes = Documento::visiblesPara($this->usuario('secretaria'))->count();
+        PermisoAdministrativo::factory()->create(['funcionario_id' => $this->usuario('secretaria')->funcionario->id]);
         $this->registrar()->delete();
 
         foreach (User::all() as $usuario) {
@@ -246,17 +259,20 @@ class DocumentosTest extends TestCase
             $this->assertEquals($segunPolicy, $segunListado, $usuario->email);
         }
 
-        $this->assertSame(1, Documento::visiblesPara($this->usuario('docente'))->count());
+        $this->assertSame($antes + 1, Documento::visiblesPara($this->usuario('secretaria'))->count());
+        $this->assertSame(0, Documento::visiblesPara($this->usuario('docente'))->count());
         $this->assertSame(0, Documento::visiblesPara($this->usuario('apoderado'))->count());
     }
 
-    public function test_elimina_el_autor_o_direccion_con_un_motivo(): void
+    public function test_elimina_direccion_con_un_motivo_y_no_el_autor(): void
     {
         $documento = $this->registrar();
 
-        // UTP consulta la correspondencia, pero no la registró
-        $this->actingAs($this->usuario('utp'))->get(route('documentos.show', $documento))->assertOk()->assertDontSee('¿Eliminar este documento?');
-        $this->delete(route('documentos.destroy', $documento), ['motivo' => 'x'])->assertForbidden();
+        // Secretaría lo registró y UTP lo consulta, pero ninguna lo elimina
+        foreach (['secretaria', 'utp'] as $otro) {
+            $this->actingAs($this->usuario($otro))->get(route('documentos.show', $documento))->assertOk()->assertDontSee('¿Eliminar este documento?');
+            $this->delete(route('documentos.destroy', $documento), ['motivo' => 'x'])->assertForbidden();
+        }
 
         $this->actingAs($this->usuario('direccion'))->from(route('documentos.show', $documento))
             ->delete(route('documentos.destroy', $documento))
@@ -308,5 +324,14 @@ class DocumentosTest extends TestCase
 
         $this->get(route('documentos.show', $documento))->assertRedirect(route('login'));
         $this->get(route('documentos.archivo', $documento))->assertRedirect(route('login'));
+    }
+
+    public function test_los_formularios_indican_que_se_aceptan_fotos(): void
+    {
+        $this->actingAs($this->usuario('direccion'));
+
+        foreach (['correspondencia.create', 'convivencia.create'] as $ruta) {
+            $this->get(route($ruta))->assertOk()->assertSee('tómele una foto nítida')->assertSee('PDF, Word o foto (JPG o PNG)');
+        }
     }
 }

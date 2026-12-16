@@ -59,6 +59,11 @@ Toda instalación de esta fase y de las siguientes se rige por `CLAUDE.md`: se c
 ### Fase 1 — Validación con la directora (en paralelo, semanas 1 a 3)
 
 > **Cerrada sin respuesta de la contraparte (14-12-2026).** El equipo resolvió los pendientes después de investigar la normativa y las buenas prácticas (BRIEF §15, D1 a D18). No equivale a una validación de la directora. Las tareas siguientes quedan como registro.
+>
+> **Respuestas recibidas (revisadas el 16-12-2026).** La directora respondió un cuestionario. Lo que no admite dudas ya se aplicó (BRIEF §15, R1 a R7): docentes sin acceso, cuentas a cargo de Dirección, papelera de Dirección y Administración, derivaciones externas, fotos JPG y PNG, y portal de apoderados fuera de alcance. Para reconocer las fotos se usa la extensión Fileinfo de PHP, que recomienda [su documentación](https://www.php.net/manual/en/function.getimagesize.php); no se instalaron paquetes. No se reescriben las imágenes, como sugiere [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html), porque requiere la extensión GD, que no está habilitada: las fotos conservan sus metadatos, que pueden incluir la ubicación.
+>
+> - [ ] Aclarar con la directora los temas A1 a A5.
+> - [ ] Confirmar el plazo de 5 años (R7) y decidir la eliminación definitiva.
 
 Ya se hizo una entrevista (resultados en el Avance 1 del 08-11-2026 y en el BRIEF). Falta:
 
@@ -120,7 +125,7 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
 | 5 | Acuerdos con apoderados / Convivencia | HU-05 | **Alta (prioridad de la directora)** | Siempre confidencial; solo Convivencia y Dirección; búsqueda por nombre o RUN; incluye entrevistas, expedientes y activación de protocolos (D7) |
 | 5 | Citaciones a apoderados | HU-04 | Por determinar | Motivo y estado; adjuntar colilla firmada; cambio de estado con registro en bitácora |
 | 6 | Reuniones comunales | HU-06 | Por determinar | Implementado (14-12-2026). Tipo de red; compromisos con fecha límite y estado; visible para los 5 roles del equipo directivo. Si falta tiempo, es candidato a recortar junto con HU-09 |
-| — | Portal de apoderados (**segunda versión**, D14) | HU-09 | — | El apoderado ve solo a sus pupilos (Policy que verifica el vínculo apoderado ↔ estudiante, también por URL); datos del estudiante, citaciones, acuerdos firmados y solicitud de documentos con estado. Mensualidades fuera de alcance (D15). Revisar antes la posible duplicación con Lirmi Familia. |
+| — | Portal de apoderados (**fuera de alcance**, R6) | HU-09 | — | El apoderado ve solo a sus pupilos (Policy que verifica el vínculo apoderado ↔ estudiante, también por URL); datos del estudiante, citaciones, acuerdos firmados y solicitud de documentos con estado. Mensualidades fuera de alcance (D15). Revisar antes la posible duplicación con Lirmi Familia. |
 | 6 | Mantenedores | — | — | Funcionarios, estudiantes y apoderados (los administra Administración; Secretaría consulta, D11). Implementado (14-12-2026) |
 
 - [x] (14-12-2026) **Correspondencia (HU-02):** listado con filtros, registro en tres pasos, edición, números reservados y tarjeta de próximo folio en el inicio. El folio se sugiere (siguiente número por clase y año) y se puede cambiar, para continuar la numeración que la escuela ya usa en papel. Un folio reservado o de un documento eliminado no se reutiliza. El año es el año calendario de la fecha del documento. La restricción única de la base de datos evita duplicados cuando dos personas registran a la vez. Corregir un folio queda en la bitácora. Pruebas en `tests/Feature/CorrespondenciaTest.php`.
@@ -161,7 +166,7 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
   - Los listados de Personas muestran las fichas activas, con un filtro para ver las inactivas o todas.
 - [x] (14-12-2026) Validar el formato del RUN chileno (dígito verificador) en estudiantes, apoderados y funcionarios, con la regla `RunValido`. El RUN se normaliza antes de validar, para detectar duplicados escritos en otro formato.
 
-**Criterio de término:** se cumplen todos los criterios de aceptación de HU-02 a HU-06 del BRIEF (HU-09 pasa a una segunda versión).
+**Criterio de término:** se cumplen todos los criterios de aceptación de HU-02 a HU-06 del BRIEF (HU-09 quedó fuera de alcance, R6).
 
 ### Fase 5 — Búsqueda y auditoría (semana 7) · HU-07, HU-08
 
@@ -184,6 +189,7 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
 
 ### Fase 6 — Pruebas y validación (semana 8)
 
+- [x] (16-12-2026) Pruebas unitarias de la lógica aislada: enums, reglas de archivo y RUN, modelos, Policies según la matriz, días hábiles y middleware. Son 112 casos, sin usar la base de datos. Se introdujeron 25 errores a propósito y todos fueron detectados. La lógica que depende de MySQL (folios, saldos, restauración, gestión de roles) se prueba en `tests/Feature`, según la [documentación de Laravel](https://laravel.com/docs/13.x/testing). No se midió el porcentaje de cobertura: requiere Xdebug o PCOV, que no están instalados.
 - [x] (14-12-2026) Revisión final de las pruebas automáticas (PHPUnit). Las pruebas se escriben en cada fase junto con su funcionalidad (regla 12 de `CLAUDE.md`); aquí se verifica que exista al menos una por criterio de aceptación y que toda la suite pase.
 - [x] (14-12-2026) Reutilizar como casos de prueba las reglas de negocio de `simulacion.html` (carpeta `Evidencias técnicas/`, fuera del repositorio). Los casos se reproducen sobre la aplicación en `tests/Feature/SimulacionReglasTest.php`.
 - [x] (14-12-2026) Pruebas de seguridad:
@@ -213,7 +219,7 @@ Cada módulo incluye listado, formulario de carga, detalle, edición, descarga y
 - [ ] Definir el hosting con la directora o la Corporación Municipal (bajo costo, con HTTPS). Opciones, precios y preguntas preparados el 15-12-2026 en [ALOJAMIENTO.md](ALOJAMIENTO.md); falta decidir.
 - [ ] Desplegar en producción: `.env` de producción, `APP_DEBUG=false` y almacenamiento privado.
 - [ ] Respaldos automáticos de la base de datos y de los archivos, con una prueba de restauración. El programa `scripts/respaldar.sh` se escribió y se ensayó el 15-12-2026 en el equipo de desarrollo; falta programarlo y probarlo en el servidor.
-- [ ] Crear los usuarios reales del equipo directivo (las contraseñas las definen ellos). Las cuentas de docentes y apoderados se crean según el procedimiento que se defina con la directora (BRIEF §15, pregunta 6).
+- [ ] Crear los usuarios reales del equipo directivo (las contraseñas las definen ellos). No se crean cuentas para docentes ni apoderados (R1 y R6).
 - [ ] Entregar:
   - Manual de usuario por rol: breve, con capturas paso a paso y en lenguaje claro. Versión preliminar del 15-12-2026 en [MANUAL_USUARIO.md](MANUAL_USUARIO.md); se actualiza después de la prueba de usabilidad.
   - [x] (15-12-2026) Manual técnico (instalación, respaldo y restauración): [MANUAL_TECNICO.md](MANUAL_TECNICO.md). Se ensayaron la instalación en modo producción y el respaldo con su restauración en el equipo de desarrollo; falta comprobarlo en el servidor definitivo (sección 9 del manual). Incluye el comando `usuarios:crear-direccion`, que crea la primera cuenta de una instalación nueva. La política de respaldo (diaria, 30 días, cifrada) queda **[A validar]**.
@@ -258,7 +264,7 @@ tests/Feature/       Pruebas por HU (rutas, permisos por rol, bitácora, archivo
 | Zona horaria de almacenamiento | `America/Santiago` / UTC con conversión al mostrar | **Decidido (22-11-2026): `America/Santiago`** en `config/app.php`. Una sola escuela en Chile: se guarda y muestra en hora local sin conversiones. Riesgo aceptado: en el cambio de hora de abril una hora se repite, lo que solo afecta el orden de la bitácora en esa hora |
 | Traducción al español | Archivos propios / paquete Laravel-Lang | **Decidido (22-11-2026): archivos propios** publicados con `php artisan lang:publish` y traducidos en `lang/es/` ([Laravel 13: Localization](https://laravel.com/docs/13.x/localization)). Sin dependencias y con control del tono formal |
 | Rol emisor de un documento | Guardar el rol con que se registró / derivarlo del usuario | **Decidido (21-11-2026): guardarlo** en `documentos` (columna `rol_id`, junto a `user_id` de quien lo registró). Se asigna solo si el usuario tiene un único rol habilitado para ese tipo; si tiene varios, elige en el formulario. El Form Request valida que el rol elegido pertenezca al usuario y pueda cargar ese tipo |
-| Actualización de dependencias de PHP | Actualizar / posponer | **Decidido (14-12-2026): actualizar** con `composer update`. `composer audit` informaba 26 avisos de seguridad en 7 paquetes; después de actualizar no queda ninguno. Laravel 13.43.0 → 13.46.0 y Symfony 8.1 → 8.2, sin cambios de versión mayor. Se repite `composer audit` antes del despliegue (Fase 7) |
+| Actualización de dependencias de PHP | Actualizar / posponer | **Decidido (14-12-2026): actualizar** con `composer update`. `composer audit` informaba 26 avisos de seguridad en 7 paquetes; después de actualizar no queda ninguno. Laravel 13.43.0 → 13.46.0 y Symfony 8.1 → 8.2, sin cambios de versión mayor. El 16-12-2026 se actualizaron 11 paquetes de Symfony, 8.2.1 → 8.2.2, por 27 avisos publicados ese día (entre ellos [CVE-2026-149603](https://symfony.com/cve-2026-149603), sobre la carga de archivos); después no queda ninguno y las 454 pruebas se aprueban. Se repite `composer audit` antes del despliegue (Fase 7) |
 
 ## 6. Pendientes de validación y qué bloquean
 
@@ -294,7 +300,7 @@ Ninguno impide empezar: las Fases 0, 2 y 3 se pueden hacer sin respuestas de la 
 | Entorno no instalado en los equipos | Retrasa el inicio | **Resuelto (22-11-2026):** entorno instalado y verificado; pasos en el `README.md` |
 | Desarrollo a cargo de una sola persona (desde el 22-11-2026) | Menos capacidad para cumplir el cronograma | Priorizar las HU de prioridad alta (HU-01, HU-02, HU-03, HU-05 y HU-07) y dejar para el final las de prioridad media o por determinar |
 | Herramientas que pasan a ser de pago (ej.: Laragon 7 o superior) | Costos no previstos o incumplimiento de licencias | Revisar la licencia en la documentación oficial antes de instalar (CLAUDE.md, reglas 2 y 3); usar solo software libre y gratuito |
-| La directora no respondió las preguntas (al 14-12-2026) | Decisiones sin validar; posibles cambios posteriores | Decisiones investigadas y registradas como propias del equipo (BRIEF §15); roles y días de permiso configurables. El uso con datos reales requiere autorización |
+| La directora respondió en parte: cinco temas admiten más de una lectura (A1 a A5) | Posibles cambios en permisos administrativos, folios y acceso a Convivencia | Decisiones investigadas y registradas como propias del equipo (BRIEF §15); roles y días de permiso configurables. El uso con datos reales requiere autorización |
 | Traspaso de la escuela al SLEP Melipilla | Cambio de sostenedor y de hosting | Nombre del sostenedor configurable (D18); no depender de un servidor de la Corporación |
 | Sin hosting definido | No se puede entregar en producción | Plantear opciones de bajo costo desde la semana 3; respaldo: demo local |
 | Datos sensibles de menores | Riesgo legal y ético | Solo datos ficticios en desarrollo; archivos privados; pruebas de acceso |

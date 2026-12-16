@@ -166,14 +166,15 @@ class SimulacionReglasTest extends TestCase
         $this->assertTrue(Bitacora::where('documento_id', $oficio->id)->where('user_id', auth()->id())
             ->where('accion', AccionBitacora::DocumentoDescargado)->exists());
 
-        // Secretaría elimina un oficio registrado por error: primero sin motivo, luego con él
+        // Dirección elimina un oficio registrado por error: primero sin motivo, luego con él
         $error = $this->registrar('secretaria', 'correspondencia', $this->correspondencia('Oficio', 10));
+        $this->como('direccion');
         $this->delete(route('documentos.destroy', $error))->assertSessionHasErrors('motivo');
         $this->assertNotSoftDeleted($error, deletedAtColumn: 'eliminado_en');
         $this->delete(route('documentos.destroy', $error), ['motivo' => 'Registrado por error'])->assertSessionHasNoErrors();
         $this->assertSoftDeleted($error, deletedAtColumn: 'eliminado_en');
 
-        $this->get(route('papelera.index'))->assertForbidden();
+        $this->como('secretaria')->get(route('papelera.index'))->assertForbidden();
         foreach (['administracion', 'direccion'] as $usuario) {
             $this->como($usuario)->get(route('papelera.index'))->assertOk()->assertSee($error->titulo);
         }

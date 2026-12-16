@@ -71,7 +71,7 @@ class GuardarConvivenciaRequest extends FormRequest
             'fecha_firma.before_or_equal' => 'La fecha de firma no puede ser posterior a hoy.',
             'fecha_firma.prohibited' => 'Solo los acuerdos y las entrevistas tienen fecha de firma.',
             'rol_id.required' => 'Indique con qué rol se emite el documento.',
-            'archivo.required' => 'Adjunte el documento escaneado o en Word.',
+            'archivo.required' => 'Adjunte el documento escaneado, fotografiado o en Word.',
             'archivo.uploaded' => 'No fue posible recibir el archivo. Verifique que no pese más de '.ArchivoPermitido::MAXIMO_MB.' MB e intente nuevamente.',
         ];
     }

@@ -177,6 +177,7 @@ class ReunionesComunalesTest extends TestCase
         $this->compromiso($confidencial, 'Compromiso reservado ficticio', '2026-12-15');
         $eliminada = $this->registrar(['titulo' => 'Reunión eliminada ficticia']);
         $this->compromiso($eliminada, 'Compromiso eliminado ficticio', '2026-12-15');
+        $this->actingAs($this->usuario('direccion'));
         $this->delete(route('documentos.destroy', $eliminada), ['motivo' => 'Registro duplicado'])->assertRedirect(route('reuniones.index'));
 
         $this->actingAs($this->usuario('utp'));
@@ -215,5 +216,15 @@ class ReunionesComunalesTest extends TestCase
         $this->assertSame(1, $total(['desde' => '2026-12-01']));
         $this->assertSame(1, $total(['hasta' => '2026-11-30']));
         $this->get(route('reuniones.index', ['tipo_red' => 'Otra']))->assertRedirect(route('reuniones.index'));
+    }
+
+    public function test_administracion_elimina_una_reunion_y_quien_la_registro_no(): void
+    {
+        $reunion = $this->registrar();
+
+        $this->actingAs($this->usuario('utp'))->delete(route('documentos.destroy', $reunion), ['motivo' => 'x'])->assertForbidden();
+        $this->actingAs($this->usuario('administracion'))->delete(route('documentos.destroy', $reunion), ['motivo' => 'Registro duplicado'])
+            ->assertRedirect(route('reuniones.index'));
+        $this->assertSoftDeleted($reunion, deletedAtColumn: 'eliminado_en');
     }
 }

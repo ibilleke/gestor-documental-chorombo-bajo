@@ -7,8 +7,8 @@ use App\Models\Rol;
 use Illuminate\Database\Seeder;
 
 /**
- * Los 7 roles base (BRIEF §5) con sus permisos, decididos por el equipo
- * el 14-12-2026 (BRIEF §15).
+ * Los 7 roles base (BRIEF §5) con sus permisos, según BRIEF §15:
+ * decisiones del equipo (14-12-2026) y respuestas de la directora (16-12-2026).
  * Debe ejecutarse después de PermisoSeeder.
  */
 class RolSeeder extends Seeder
@@ -21,11 +21,9 @@ class RolSeeder extends Seeder
     public const ROLES_BASE = [
         'Dirección' => ['Supervisión transversal y aprobación institucional', '*'],
         'Administración' => ['Gestión operativa y técnica de la plataforma', [
-            'usuarios.ver', 'usuarios.crear', 'usuarios.editar',
-            'roles.asignar_no_delicados', 'roles.solicitar',
-            'permisos_administrativos.ver', 'permisos_administrativos.crear', 'permisos_administrativos.editar',
+            'permisos_administrativos.ver', 'permisos_administrativos.crear', 'permisos_administrativos.editar', 'permisos_administrativos.eliminar',
             'personas.ver', 'personas.gestionar',
-            'reuniones.ver', 'bitacora.ver', 'papelera.ver', 'papelera.restaurar',
+            'reuniones.ver', 'reuniones.eliminar', 'bitacora.ver', 'papelera.ver', 'papelera.restaurar',
         ]],
         'Secretaría' => ['Correspondencia oficial y citaciones', [
             'correspondencia.ver', 'correspondencia.crear', 'correspondencia.editar', 'correspondencia.reservar_folio',
@@ -42,7 +40,8 @@ class RolSeeder extends Seeder
             'acuerdos.ver', 'acuerdos.crear', 'acuerdos.editar',
             'permisos_administrativos.crear', 'reuniones.ver',
         ]],
-        'Docente' => ['Profesores que no integran el equipo directivo', ['permisos_administrativos.crear']],
+        // Sin permisos: la directora indicó que los docentes no necesitan acceso (BRIEF §15, R1)
+        'Docente' => ['Profesores que no integran el equipo directivo', []],
         'Apoderado' => ['Padres, madres o tutores', [
             'portal.ver_pupilos', 'portal.solicitar_documentos',
         ]],

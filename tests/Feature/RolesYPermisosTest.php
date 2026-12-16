@@ -74,15 +74,12 @@ class RolesYPermisosTest extends TestCase
         );
     }
 
-    public function test_direccion_tiene_todo_el_catalogo_y_docente_solo_solicita_permisos(): void
+    public function test_direccion_tiene_todo_el_catalogo_y_docente_ninguno(): void
     {
         $this->seed([PermisoSeeder::class, RolSeeder::class]);
 
         $this->assertSame(Permiso::count(), Rol::firstWhere('nombre', 'Dirección')->permisos()->count());
-        $this->assertSame(
-            ['permisos_administrativos.crear'],
-            Rol::firstWhere('nombre', 'Docente')->permisos()->pluck('permisos.nombre')->all()
-        );
+        $this->assertSame(0, Rol::firstWhere('nombre', 'Docente')->permisos()->count());
     }
 
     public function test_todos_los_usuarios_de_prueba_tienen_al_menos_un_rol(): void

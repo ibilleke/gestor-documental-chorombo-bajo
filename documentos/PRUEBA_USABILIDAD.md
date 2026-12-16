@@ -9,7 +9,7 @@ Se evalúa la plataforma, no a las personas. Cada dificultad indica algo que se 
 
 ## 1. Participantes y duración
 
-- La directora y, al menos, dos futuros usuarios: idealmente Secretaría y Convivencia Escolar, que registran documentos con más frecuencia. Si es posible, también Jefatura de UTP y un docente.
+- La directora y, al menos, dos futuros usuarios: idealmente Secretaría y Convivencia Escolar, que registran documentos con más frecuencia. Si es posible, también Jefatura de UTP. Los docentes no participan, porque no tendrán acceso (BRIEF §15, R1).
 - Sesiones **individuales** de 30 minutos. Si otra persona observa, no interviene.
 - Para un solo grupo de usuarios, [Nielsen Norman Group](https://www.nngroup.com/articles/how-many-test-users/) recomienda 5 participantes, y de 3 a 4 por grupo si los perfiles son distintos pero parecidos. Con menos personas la prueba sirve para detectar problemas, pero no demuestra que no existan otros.
 
@@ -68,7 +68,6 @@ Imprimir solo el texto de cada tarea, sin el resultado esperado. Los textos no n
 | Secretaría | `oficio-escaneado.pdf` | 1A, 2A y 3A |
 | Convivencia Escolar | `entrevista-escaneada.pdf` | 1B, 2A y 3B |
 | Jefatura de UTP | `minuta-escaneada.pdf` | 1C, 2B y 3A |
-| Docente | Ninguno | 5 |
 
 Para todos, la **tarea inicial** es: "Ingrese a la plataforma con los datos de esta tarjeta".
 
@@ -99,7 +98,7 @@ Para todos, la **tarea inicial** es: "Ingrese a la plataforma con los datos de e
 - "Un docente pidió un día de permiso. Revise la solicitud y autorícela."
   *Resultado esperado:* el permiso queda en estado "Aprobado".
 
-**Tarea 5 — Solicitar** (solo Docente)
+**Tarea 5 — Solicitar** (suspendida: los docentes no tendrán acceso, R1, y falta aclarar quién solicita los permisos, A3)
 
 - "Necesita ausentarse un día completo la próxima semana por un trámite personal. Pida la autorización y luego revise en qué estado quedó."
   *Resultado esperado:* la solicitud queda en estado "Pendiente de V°B°" y la persona lo sabe decir. En los datos ya existe otra solicitud suya para el próximo día hábil: si elige esa fecha, la plataforma lo rechaza. Observar si comprende el mensaje.

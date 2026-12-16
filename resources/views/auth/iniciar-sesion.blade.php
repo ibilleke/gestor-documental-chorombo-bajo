@@ -6,7 +6,7 @@
         <h1 class="text-center text-2xl font-semibold text-marino">Gestor Documental</h1>
         <p class="mb-6 text-center text-ayuda">
             Escuela Básica G733 Chorombo Bajo<br>
-            Se ingresa con el correo y la contraseña entregados por Administración.
+            Se ingresa con el correo y la contraseña entregados por Dirección.
         </p>
 
         @if ($errors->any())
@@ -42,7 +42,7 @@
             </button>
         </form>
 
-        <p class="mt-5 text-center text-sm text-ayuda">¿Problemas para ingresar? Contactar a Administración.</p>
+        <p class="mt-5 text-center text-sm text-ayuda">¿Problemas para ingresar? Contactar a Dirección.</p>
         @if (App\Support\ProteccionDatos::visible())
             <p class="mt-2 text-center text-sm"><a href="{{ route('proteccion-datos') }}" class="text-primario underline">Protección de datos personales</a></p>
         @endif

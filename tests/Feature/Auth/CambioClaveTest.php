@@ -32,7 +32,7 @@ class CambioClaveTest extends TestCase
     public function test_una_cuenta_creada_por_otra_persona_debe_cambiar_la_clave(): void
     {
         $this->seed();
-        $this->actingAs(User::firstWhere('email', 'administracion@ejemplo.cl'))->post(route('usuarios.store'), [
+        $this->actingAs(User::firstWhere('email', 'direccion@ejemplo.cl'))->post(route('usuarios.store'), [
             'name' => 'Persona Nueva', 'email' => 'nueva@ejemplo.cl',
             'password' => 'Clave-Inicial-2026', 'password_confirmation' => 'Clave-Inicial-2026',
             'roles' => [Rol::firstWhere('nombre', 'Docente')->id],
@@ -117,7 +117,7 @@ class CambioClaveTest extends TestCase
     {
         $this->seed();
         $docente = User::firstWhere('email', 'docente@ejemplo.cl');
-        $this->actingAs(User::firstWhere('email', 'administracion@ejemplo.cl'));
+        $this->actingAs(User::firstWhere('email', 'direccion@ejemplo.cl'));
 
         // Editar solo el nombre no lo exige
         $this->put(route('usuarios.update', $docente), ['name' => 'Otro Nombre', 'email' => $docente->email]);
@@ -133,16 +133,16 @@ class CambioClaveTest extends TestCase
     public function test_la_clave_propia_no_se_cambia_desde_usuarios_sin_indicar_la_actual(): void
     {
         $this->seed();
-        $administracion = User::firstWhere('email', 'administracion@ejemplo.cl');
-        $this->actingAs($administracion);
+        $direccion = User::firstWhere('email', 'direccion@ejemplo.cl');
+        $this->actingAs($direccion);
 
-        $this->get(route('usuarios.edit', $administracion))->assertOk()->assertDontSee('Repetir contraseña nueva');
-        $this->put(route('usuarios.update', $administracion), [
-            'name' => $administracion->name, 'email' => $administracion->email,
+        $this->get(route('usuarios.edit', $direccion))->assertOk()->assertDontSee('Repetir contraseña nueva');
+        $this->put(route('usuarios.update', $direccion), [
+            'name' => $direccion->name, 'email' => $direccion->email,
             'password' => self::CLAVE_NUEVA, 'password_confirmation' => self::CLAVE_NUEVA,
         ])->assertSessionHasErrors('password');
 
-        $this->assertSame($administracion->password, $administracion->fresh()->password);
+        $this->assertSame($direccion->password, $direccion->fresh()->password);
     }
 
     public function test_un_invitado_no_accede_al_cambio_de_clave(): void

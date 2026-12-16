@@ -37,7 +37,7 @@ document.querySelectorAll('[data-archivo]').forEach((campo) => {
         let error = '';
 
         if (archivo && !campo.accept.split(',').some((extension) => archivo.name.toLowerCase().endsWith(extension))) {
-            error = 'Solo se aceptan archivos PDF o Word.';
+            error = 'Solo se aceptan archivos PDF, Word o fotos JPG y PNG.';
         } else if (mb > Number(campo.dataset.maximoMb)) {
             error = `El archivo pesa ${peso} MB. El máximo es ${campo.dataset.maximoMb} MB.`;
         }

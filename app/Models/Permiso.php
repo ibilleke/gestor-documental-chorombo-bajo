@@ -29,7 +29,7 @@ class Permiso extends Model
         'documentos' => 'Documentos confidenciales',
         'bitacora' => 'Bitácora',
         'papelera' => 'Papelera',
-        'portal' => 'Portal de apoderados (segunda versión)',
+        'portal' => 'Portal de apoderados (fuera de alcance)',
     ];
 
     protected function casts(): array

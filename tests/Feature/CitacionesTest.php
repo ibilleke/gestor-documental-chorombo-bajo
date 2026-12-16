@@ -238,12 +238,14 @@ class CitacionesTest extends TestCase
         $this->get(route('citaciones.index', ['estado' => 'Otro']))->assertRedirect(route('citaciones.index'));
     }
 
-    public function test_solo_direccion_o_el_autor_elimina(): void
+    public function test_solo_direccion_elimina(): void
     {
         $documento = $this->registrar();
 
-        $this->actingAs($this->usuario('convivencia'))->delete(route('documentos.destroy', $documento), ['motivo' => 'x'])->assertForbidden();
-        $this->actingAs($this->usuario('secretaria'))->delete(route('documentos.destroy', $documento), ['motivo' => 'Registro duplicado'])
+        foreach (['convivencia', 'secretaria'] as $otro) {
+            $this->actingAs($this->usuario($otro))->delete(route('documentos.destroy', $documento), ['motivo' => 'x'])->assertForbidden();
+        }
+        $this->actingAs($this->usuario('direccion'))->delete(route('documentos.destroy', $documento), ['motivo' => 'Registro duplicado'])
             ->assertRedirect(route('citaciones.index'));
         $this->assertSame(0, $this->get(route('citaciones.index'))->viewData('citaciones')->total());
     }

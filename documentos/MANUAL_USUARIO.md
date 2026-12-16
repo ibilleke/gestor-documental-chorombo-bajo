@@ -11,9 +11,8 @@ Gestor Documental · Escuela Básica G733 Chorombo Bajo. Versión preliminar del
 | Secretaría | 2 |
 | Convivencia Escolar | 3 |
 | Jefatura de UTP | 4 |
-| Docente | 5 |
-| Administración | 6 |
-| Dirección | 7 |
+| Administración | 5 |
+| Dirección | 6 |
 
 Si algo no resulta, revise la sección 8. En la pantalla aparece solo lo que su rol puede usar: si no ve una opción de este manual, su rol no la incluye.
 
@@ -44,8 +43,6 @@ En computadores compartidos, presione siempre **Cerrar sesión** al terminar.
 
 ### Buscar un documento
 
-*Docentes no usan el buscador: encuentran sus solicitudes en Permisos administrativos.*
-
 1. Escriba una o más palabras en **Buscar documentos** (arriba) y presione **Buscar**. Sirven el asunto, el número de folio, el emisor, el destinatario o el motivo.
 2. Si aparecen muchos resultados, abra **Más filtros** y elija el tipo, las fechas u otro dato.
 3. Presione **Ver** para abrirlo o **Descargar** para obtener el archivo.
@@ -63,13 +60,13 @@ Desde aquí puede, según su rol:
 - **Descargar** el archivo.
 - **Editar** los datos.
 - **Reemplazar el archivo**, si adjuntó uno equivocado.
-- **Eliminar** el documento. Se pide un motivo y el documento va a la papelera, desde donde Administración puede recuperarlo.
+- **Eliminar** el documento (solo Dirección y Administración). Se pide un motivo y el documento va a la papelera, desde donde Administración puede recuperarlo.
 
 ![Confirmación para eliminar un documento, con el motivo](capturas/20-eliminar.png)
 
 ### Archivos y datos personales
 
-- Se aceptan archivos **PDF o Word de hasta 15 MB**. Los documentos en papel se escanean en PDF, y las fotos y presentaciones se convierten antes a PDF.
+- Se aceptan archivos **PDF, Word o fotos (JPG o PNG) de hasta 15 MB**. Los documentos en papel se pueden escanear en PDF o fotografiar. Las presentaciones se convierten antes a PDF.
 - **No adjunte certificados médicos ni otros datos de salud.**
 - No escriba nombres ni datos personales en los campos "Motivo".
 - Todo lo que se registra, descarga, modifica o elimina queda anotado en la bitácora con el nombre de quien lo hizo.
@@ -175,40 +172,7 @@ El inicio muestra los compromisos vencidos y los que vencen en los próximos 7 d
 
 También puede consultar la correspondencia, sin modificarla.
 
-## 5. Docente
-
-Su cuenta sirve para **solicitar permisos administrativos** y revisar su estado (sección 1). Cada docente ve solo sus propias solicitudes.
-
-Si aparece el mensaje "Su cuenta no está vinculada con una ficha de funcionario", pida a Administración que la vincule.
-
-## 6. Administración
-
-### Crear una cuenta
-
-1. En **Usuarios**, presione **Crear usuario**.
-2. Escriba el nombre, el correo y una contraseña inicial. La persona deberá cambiarla en su primer ingreso.
-3. Marque al menos un rol y presione **Guardar**.
-
-![Formulario para crear un usuario y elegir sus roles](capturas/14-crear-usuario.png)
-
-Si elige un rol marcado como **Delicado**, la cuenta queda **Pendiente de aprobación** hasta que Dirección la autorice.
-
-![Listado de usuarios, con una cuenta pendiente de aprobación](capturas/15-usuarios.png)
-
-Entregue la contraseña inicial en persona, nunca por un grupo de mensajería.
-
-### Cuando una persona deja la escuela
-
-Son dos pasos separados:
-
-1. En **Usuarios**, abra su cuenta y presione **Desactivar cuenta**.
-2. En **Personas**, edite su ficha y desmarque **Ficha activa**.
-
-Sus registros se conservan. Las fichas no se eliminan.
-
-### Cuando alguien olvida su contraseña
-
-En **Usuarios**, abra la cuenta, escriba una contraseña nueva y presione **Guardar datos**. Las cuentas con un rol delicado solo las puede modificar Dirección.
+## 5. Administración
 
 ### Mantener las fichas de personas
 
@@ -229,7 +193,7 @@ En **Usuarios**, abra la cuenta, escriba una contraseña nueva y presione **Guar
 - En **Bitácora** se consulta quién hizo cada acción. No se puede modificar.
 - De los documentos confidenciales no verá el título ni el motivo.
 
-## 7. Dirección
+## 6. Dirección
 
 Dirección puede hacer todo lo descrito en las secciones anteriores. Además, resuelve lo siguiente.
 
@@ -247,7 +211,34 @@ Los avisos amarillos de la barra superior indican lo que espera su decisión. Pr
 
 Una vez resuelto, el permiso no se puede modificar. Nadie puede aprobar su propia solicitud. El permiso de quien dirige la escuela lo autoriza el sostenedor: se registra marcando **Ya fue autorizado por el sostenedor**, con el respaldo adjunto.
 
+### Crear una cuenta
+
+1. En **Usuarios**, presione **Crear usuario**.
+2. Escriba el nombre, el correo y una contraseña inicial. La persona deberá cambiarla en su primer ingreso.
+3. Marque al menos un rol y presione **Guardar**.
+
+![Formulario para crear un usuario y elegir sus roles](capturas/14-crear-usuario.png)
+
+La cuenta queda activa de inmediato, también con un rol marcado como **Delicado**. No se crean cuentas para docentes ni apoderados.
+
+Entregue la contraseña inicial en persona, nunca por un grupo de mensajería.
+
+### Cuando una persona deja la escuela
+
+Son dos pasos separados:
+
+1. En **Usuarios**, abra su cuenta y presione **Desactivar cuenta**.
+2. En **Personas**, edite su ficha y desmarque **Ficha activa**. También puede hacerlo Administración.
+
+Sus registros se conservan. Las fichas no se eliminan.
+
+### Cuando alguien olvida su contraseña
+
+En **Usuarios**, abra la cuenta, escriba una contraseña nueva y presione **Guardar datos**.
+
 ### Aprobar un rol delicado
+
+Solo aplica si Dirección permitió que otro rol solicite cambios de roles.
 
 1. Presione el aviso **Solicitudes de rol pendientes**.
 2. Compruebe que la persona necesita ese acceso y presione **Aprobar** o **Rechazar**.
@@ -262,14 +253,14 @@ En **Roles**, presione **Configurar**. El cambio afecta de inmediato a todas las
 
 Al registrar un documento puede marcar **Documento confidencial**. Solo lo verán las personas autorizadas a consultarlos: al comienzo, únicamente Dirección.
 
-## 8. Problemas frecuentes
+## 7. Problemas frecuentes
 
 | Qué ocurre | Qué hacer |
 |---|---|
-| No puedo ingresar | Revise el correo y las mayúsculas. Después de 5 intentos fallidos, espere un minuto. Si no recuerda la contraseña, contacte a Administración |
-| Dice que la cuenta está pendiente o desactivada | Contacte a Administración |
+| No puedo ingresar | Revise el correo y las mayúsculas. Después de 5 intentos fallidos, espere un minuto. Si no recuerda la contraseña, contacte a Dirección |
+| Dice que la cuenta está pendiente o desactivada | Contacte a Dirección |
 | Aparece "La página caducó" | Pasaron más de dos horas sin actividad. Ingrese de nuevo; lo que no se guardó debe escribirse otra vez |
-| No acepta el archivo | Debe ser PDF o Word, de hasta 15 MB, sin contraseña ni macros |
+| No acepta el archivo | Debe ser PDF, Word o foto JPG o PNG, de hasta 15 MB, sin contraseña ni macros |
 | El folio ya existe | Use el número que sugiere el mensaje |
 | No encuentro un documento | Limpie los filtros y use menos palabras. Puede estar eliminado o ser confidencial: consulte a Administración o a Dirección |
 | Guardé un dato equivocado | Abra el documento y presione **Editar**. El cambio queda en la bitácora |
